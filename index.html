@@ -754,6 +754,7 @@ body.cheia.editando .sheet{display:block;max-height:40%}body.cheia.editando #b-s
 .idt-st{font-size:12px!important;color:#57534e;margin:8px 0 6px!important}.st-ok{color:#15803d}.st-falhou{color:#b91c1c}.st-consultando{color:#a16207}
 .idt-bt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.idt-bt button{min-height:42px;font-size:13px;padding:0 6px;width:auto}.idt-bt .prim{grid-column:1/3;font-size:14.5px}
 body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
+.carpub .grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.carpub .item{background:#f7f5ef;border-radius:10px;padding:10px}.carpub .rot{font-size:11px;text-transform:uppercase;color:#687268}.carpub .val{font-size:16px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}.carpub label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}.carpub .erro{color:#9b2c2c;font-weight:700}@media(max-width:520px){.carpub .grade{grid-template-columns:1fr}}
 #impressao{display:none}
 @media print{html,body{height:auto;background:#fff}body>*{display:none!important}body>#impressao{display:block!important}}
 </style>
@@ -870,7 +871,7 @@ body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.3.0';
+  R.VERSAO = '0.3.1';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -2362,6 +2363,7 @@ body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
         return false;
       };
     }
+    ligarConsultaCar();
     var im = $('mapa-img');
     if (im) { im.onclick = function () { aba('mapa'); if (estado.atual) { desenharNoMapa(estado.atual); } telaCheia(true); }; }
   }
@@ -2423,6 +2425,73 @@ body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
     } catch (e) { /* nada */ }
   }
 
+  // -------------------------------------------------- consulta publica do CAR (SICAR)
+  var CH_PROP = 'raiox_car_proprietarios';
+  function codigoCarDe(res) {
+    if (res.car_entrada && res.car_entrada.atributos && res.car_entrada.atributos.cod_imovel) { return res.car_entrada.atributos.cod_imovel; }
+    var i, a;
+    for (i = 0; i < (res.achados || []).length; i++) { a = res.achados[i]; if (a.fonte === 'sicar' && a.atributos && a.atributos.cod_imovel) { return a.atributos.cod_imovel; } }
+    return '';
+  }
+  function blocoConsultaCar(res) {
+    var cod = codigoCarDe(res), dono = cod ? (lerLS(CH_PROP, {})[cod] || '') : '';
+    return '<div class="bloco carpub"><h3>Consulta pública do CAR (SICAR)</h3>' +
+      '<p class="sub">Dados públicos do imóvel pelo código. O nome do proprietário não vem na consulta pública; anote abaixo o que você conhece, fica salvo só neste aparelho.</p>' +
+      '<div class="linha"><input id="cp-codigo" placeholder="Código CAR (PA-…)" autocomplete="off" value="' + esc(cod) + '"><button id="cp-consultar" class="prim">Consultar</button></div>' +
+      '<p class="sub" id="cp-status"></p><div id="cp-dados"></div>' +
+      '<label for="cp-prop">Proprietário conhecido por você</label>' +
+      '<div class="linha"><input id="cp-prop" placeholder="Preencha uma vez; fica salvo neste aparelho" value="' + esc(dono) + '"><button id="cp-salvar">Salvar</button></div>' +
+      '<p class="sub" id="cp-mapa"></p>' +
+      '<p class="sub">Fonte: Consulta Pública do CAR/SICAR. Cadastro autodeclarado; não comprova domínio nem substitui matrícula, demonstrativo oficial ou análise do órgão ambiental.</p></div>';
+  }
+  function dmsParaDecimal(v) {
+    var m = String(v || '').match(/(\d+)[^\d]+(\d+)[^\d]+([\d.,]+)[^\d]*([NSEW])/i);
+    if (!m) { return null; }
+    var x = Number(m[1]) + Number(m[2]) / 60 + Number(m[3].replace(',', '.')) / 3600;
+    return /[SW]/i.test(m[4]) ? -x : x;
+  }
+  function ligarConsultaCar() {
+    var bc = $('cp-consultar'), bs = $('cp-salvar');
+    if (!bc || !bs) { return; }
+    function codigo() { return $('cp-codigo').value.toUpperCase().replace(/\s+/g, '').replace(/\./g, ''); }
+    function item(rot, val) { return '<div class="item"><div class="rot">' + rot + '</div><div class="val">' + (val || '—') + '</div></div>'; }
+    bc.onclick = function () {
+      var cod = codigo(); $('cp-codigo').value = cod;
+      if (!/^[A-Z]{2}-\d{7}-[0-9A-F]{32}$/.test(cod)) { $('cp-status').innerHTML = '<span class="erro">Confira o código: UF, 7 dígitos do município e 32 caracteres, separados por hífen.</span>'; return; }
+      $('cp-status').textContent = 'Consultando o SICAR…';
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'https://consulta.car.gov.br/api/totalizer/getDeatilsByIdentifier/' + encodeURIComponent(cod), true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        if (xhr.status < 200 || xhr.status >= 300) { $('cp-status').innerHTML = '<span class="erro">Não consegui consultar agora. Confira a internet ou use a consulta oficial do CAR.</span>'; return; }
+        if (!xhr.responseText) { $('cp-status').innerHTML = '<span class="erro">Código não encontrado na consulta pública.</span>'; return; }
+        var d;
+        try { d = JSON.parse(xhr.responseText); } catch (e) { $('cp-status').innerHTML = '<span class="erro">A fonte respondeu em formato inesperado.</span>'; return; }
+        var codFinal = d.codeProperty || cod;
+        $('cp-dados').innerHTML = '<div class="grade">' +
+          item('Município / UF', esc((d.nameCity || '') + (d.idState ? ' / ' + d.idState : ''))) +
+          item('Área cadastrada', d.haRegisteredArea === null || d.haRegisteredArea === undefined ? '' : R.br(d.haRegisteredArea, 2) + ' ha') +
+          item('Módulos fiscais', d.fiscalModules === null || d.fiscalModules === undefined ? '' : R.br(d.fiscalModules, 2)) +
+          item('Cadastro', dataBR(d.createdAt)) +
+          item('Última retificação', dataBR(d.lastRectification)) +
+          item('Latitude', esc(d.latitude)) +
+          item('Longitude', esc(d.longitude)) +
+          item('Código', esc(codFinal)) + '</div>';
+        $('cp-prop').value = lerLS(CH_PROP, {})[codFinal] || '';
+        var lat = dmsParaDecimal(d.latitude), lon = dmsParaDecimal(d.longitude);
+        $('cp-mapa').innerHTML = (lat !== null && lon !== null) ? '<a target="_blank" href="https://www.google.com/maps?q=' + lat + ',' + lon + '">Abrir o ponto no mapa</a>' : '';
+        $('cp-status').textContent = 'Consulta concluída.';
+      };
+      xhr.onerror = function () { $('cp-status').innerHTML = '<span class="erro">Sem conexão com a consulta pública neste momento.</span>'; };
+      xhr.send();
+    };
+    bs.onclick = function () {
+      var cod = codigo();
+      if (!/^[A-Z]{2}-\d{7}-[0-9A-F]{32}$/.test(cod)) { $('cp-status').innerHTML = '<span class="erro">Informe o código do CAR para salvar o proprietário.</span>'; return; }
+      var salvos = lerLS(CH_PROP, {}); salvos[cod] = $('cp-prop').value;
+      $('cp-status').textContent = gravarLS(CH_PROP, salvos) ? 'Proprietário salvo neste aparelho para este CAR.' : 'Este aparelho não permitiu salvar localmente.';
+    };
+  }
   function blocoCar(res) {
     var c = res.car_entrada; if (!c) { return ''; }
     var at = c.atributos, reg = Number(at.area), calc = c.geom ? G.areaGeom(c.geom) : null, t;
@@ -2453,6 +2522,7 @@ body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
       '<button data-acao="mapa">Ver no mapa</button><button data-acao="kml">Baixar KML</button><button data-acao="copiar" class="largo">Copiar resumo</button></div>');
     h.push('<h3>Próximos passos</h3><ol class="passos">' + res.proximos_passos.map(function (p) { return '<li>' + esc(p.acao) + ' <small>' + esc(p.orgao) + '</small></li>'; }).join('') + '</ol>');
     var bc = blocoCar(res); if (bc) { h.push('<p class="box">' + bc + '</p>'); }
+    h.push(blocoConsultaCar(res));
     if (res.candidatos && res.candidatos.length) { h.push('<p class="box"><b>Imóveis que contêm o ponto:</b> ' + res.candidatos.map(function (c) { return esc(c.tema + ': ' + c.rotulo); }).join('; ') + '</p>'); }
     h.push('<h3>Achados (' + res.achados.length + ')</h3>');
     if (!res.achados.length) { h.push('<p class="box">Nada encontrado nas bases consultadas. Isso não significa que a área esteja regular.</p>'); }
