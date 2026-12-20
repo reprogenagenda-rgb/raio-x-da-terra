@@ -1,8 +1,7 @@
 {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "changes": [
-    "Ajustes dos controles de medição",
-    "Cadastro multi-CAR e migração de registros",
-    "GPS, formas e navegação por abas"
+    "Painel CAR independente da rotação e da escala do mapa",
+    "Melhoria de leitura e rolagem em celulares"
   ]
 }
