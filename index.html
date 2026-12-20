@@ -765,7 +765,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 #impressao{display:none}
 @media print{html,body{height:auto;background:#fff}body>*{display:none!important}body>#impressao{display:block!important}}
 </style>
-<style>header{background:#124326}nav{height:64px}nav button{font-size:12px;padding:7px 2px;min-width:0}nav button.ativa{color:#174a2e;background:#edf6ee;box-shadow:inset 0 3px 0 #e9a91e}
+<style>[hidden]{display:none!important}header{background:#124326}nav{height:64px}nav button{font-size:12px;padding:7px 2px;min-width:0}nav button.ativa{color:#174a2e;background:#edf6ee;box-shadow:inset 0 3px 0 #e9a91e}
 .vista{bottom:64px}.prim,#b-atualizar{background:#f4ae24!important;color:#17221a!important;font-weight:700}.rx-tools{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.rx-tools button{flex:1;min-height:42px;padding:6px;font-weight:700;font-size:13px}.rx-tools button.ativa{background:#f4ae24;border-color:#d28e17;color:#17221a}.rx-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rx-entry button{min-height:64px}.rx-car{border-top:1px solid #e3e7de;padding:10px 0;overflow-wrap:anywhere}.rx-total{padding:10px;border-radius:10px;background:#e8f3e9;margin:8px 0;font-weight:700}.rx-vertex{background:white;border:2px solid #b87315;border-radius:50%;text-align:center;color:#14351c;font-size:11px;font-weight:bold;line-height:20px}.rx-label{background:#18281d;color:white;padding:3px 5px;border-radius:5px;white-space:nowrap;width:max-content!important}.sheet{max-height:55%;overflow:auto}.sheet.min{overflow:hidden}.rx-map-note{font-size:12px;color:#3e4b40}#gps-status{font-weight:700}#sv-car-prev{background:#e8f3e9;padding:10px;overflow-wrap:anywhere}
 @media(min-width:720px) and (orientation:landscape){.sheet{max-width:450px;right:auto;width:44%;max-height:84%}.rx-entry{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
@@ -906,7 +906,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.5.0';
+  R.VERSAO = '0.5.1';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -3708,7 +3708,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
   $('med-export').onclick=function(){exportMed(false);};$('med-kml').onclick=function(){exportMed(true);};$('med-gpx').onclick=function(){var g=geoAtual();if(!gpsMed||tipoMed!=='gps'||!g)return aviso('Finalize o trajeto primeiro.');var seg=g.type==='LineString'?[g.coordinates]:g.coordinates;var xml='<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Raio-X da Terra" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Trajeto GPS</name>'+seg.map(function(s){return '<trkseg>'+s.map(function(p){return '<trkpt lat="'+p[1]+'" lon="'+p[0]+'"/>';}).join('')+'</trkseg>';}).join('')+'</trk></gpx>';baixar('trajeto.gpx',xml,'application/gpx+xml');};
   textoMedida=function(m){var g=geomSalva(m);return (m.tipo?m.tipo+' · ':'')+(m.area_ha?R.br(m.area_ha,3)+' ha · ':'')+(m.dist_m?fmtDist(m.dist_m):g&&g.type==='Point'?R.coord(g.coordinates[1],g.coordinates[0]).br:'');};
   var medOld=desenharMedidas;desenharMedidas=function(){medOld();$('medidas-lista').querySelectorAll('[data-med-ver]').forEach(function(b){b.onclick=function(){var m=lerMedidas().find(function(x){return x.id===b.dataset.medVer;}),g=m&&geomSalva(m);if(!g)return;aba('mapa');modo('padrao');camadaFaz.clearLayers();var l=L.geoJSON(g,{style:{color:'#ffb51e',weight:4}}).addTo(camadaFaz);setTimeout(function(){mapa.fitBounds(l.getBounds(),{maxZoom:18,padding:[30,30]});},100);};});};
-  (function(){var old=lerLS('raiox.propriedades.v1',[]),ps=lerProps(),ms=lerMedidas();if(!Array.isArray(old)||!old.length)return;var c=false,d=false;old.forEach(function(p){if(!p.id)return;if(!ps.some(function(x){return x.id===p.id;})){ps.push({id:p.id,nome:p.nome,municipio:p.municipio,proprietario:p.responsavel,car:p.car,geom:p.geom,notas:p.notas,itens:[],criado:p.criado});c=true;}(p.medidas||[]).forEach(function(m){if(!ms.some(function(x){return x.id===m.id;})){ms.push({id:m.id,nome:m.nome,geom:m.geom,tipo:m.tipoMedicao,propriedadeId:p.id,quando:p.criado||new Date().toISOString()});d=true;}});});if(c)gravarLS(CH_PROPS,ps);if(d)gravarLS(CH_MED,ms);}());
+  (function(){if(lerLS('raiox.migracao050',false))return;var old=lerLS('raiox.propriedades.v1',[]),ps=lerProps(),ms=lerMedidas();if(!Array.isArray(old)||!old.length)return;var c=false,d=false;old.forEach(function(p){if(!p.id)return;if(!ps.some(function(x){return x.id===p.id;})){ps.push({id:p.id,nome:p.nome,municipio:p.municipio,proprietario:p.responsavel,car:p.car,geom:p.geom,notas:p.notas,itens:[],criado:p.criado});c=true;}(p.medidas||[]).forEach(function(m){if(!ms.some(function(x){return x.id===m.id;})){ms.push({id:m.id,nome:m.nome,geom:m.geom,tipo:m.tipoMedicao,propriedadeId:p.id,quando:p.criado||new Date().toISOString()});d=true;}});});var ok1=!c||gravarLS(CH_PROPS,ps),ok2=!d||gravarLS(CH_MED,ms);if(ok1&&ok2)gravarLS('raiox.migracao050',true);}());
 
   // ------------------------------------------------------------ início
   function rede() { var on = navigator.onLine; $('rede').textContent = on ? 'online' : 'sem internet'; $('rede').className = on ? 'on' : 'off'; }
