@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1f2b22">
-<link rel="manifest" href="./manifest.webmanifest">
 <title>Raio-X da Terra — Campo</title>
 <style>/* required styles */
 
@@ -756,64 +755,34 @@ body.cheia.editando .sheet{display:block;max-height:40%}body.cheia.editando #b-s
 .idt-bt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.idt-bt button{min-height:42px;font-size:13px;padding:0 6px;width:auto}.idt-bt .prim{grid-column:1/3;font-size:14.5px}
 body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
 .carpub .grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.carpub .item{background:#f7f5ef;border-radius:10px;padding:10px}.carpub .rot{font-size:11px;text-transform:uppercase;color:#687268}.carpub .val{font-size:16px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}.carpub label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}.carpub .erro{color:#9b2c2c;font-weight:700}@media(max-width:520px){.carpub .grade{grid-template-columns:1fr}}
+nav button{font-size:11.5px;padding-left:2px;padding-right:2px}
+select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;padding:0 10px;width:100%;background:#fff}
+#salvar-box{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(20,25,20,.55);z-index:2100;display:flex;align-items:center;justify-content:center;padding:16px}
+#salvar-box[hidden]{display:none}#salvar-box label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}
+.prop-sub{font-size:13px;color:#44403c;margin-top:4px;overflow-wrap:anywhere}
 #impressao{display:none}
 @media print{html,body{height:auto;background:#fff}body>*{display:none!important}body>#impressao{display:block!important}}
 </style>
-<style>
-#v-mapa .controles-fixos{position:absolute;inset:0;pointer-events:none;z-index:490}
-.controles-fixos .leaflet-control{pointer-events:auto}.controles-fixos .leaflet-control-attribution{background:#fff;color:#333;font-size:10px;padding:2px 5px}
-.controles-fixos .leaflet-bottom{bottom:0}.controles-fixos .leaflet-control-scale{margin-bottom:5px}#raiox-creditos{position:absolute;bottom:1px;right:2px;background:#fff;color:#444;font:10px sans-serif;padding:2px 4px;z-index:520;pointer-events:none}
-.giro{position:absolute;z-index:510;top:56px;left:10px;display:flex;align-items:center;gap:3px;background:#fff;border-radius:9px;padding:3px;box-shadow:0 1px 4px #0005}
-.giro button{font-size:14px;min-height:40px;padding:5px 9px;border:0;background:#f5f3ef;border-radius:6px;font-weight:700}
-#prop-ativa{font-size:12px;color:#275438;font-weight:700;margin:0 0 5px}
-#v-prop label.campo{display:block;font-size:13px;color:#57534e;margin:10px 0 3px}
-#v-prop input,#v-prop select,#v-prop textarea,#modo-medir input,#modo-medir select{box-sizing:border-box;min-width:0;width:100%;font:inherit;border:1px solid #c6c8c0;border-radius:8px;padding:9px;background:#fff;color:#1b1f1a}
-#v-prop .linha{flex-wrap:wrap}#v-prop .linha button{min-width:100px}
-.med-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
-.med-kpis div{border:1px solid #e1e4db;padding:7px;border-radius:8px;background:#f6f7f3}
-.med-kpis b{display:block;font-size:19px;color:#22563d}.med-kpis small{display:block;color:#57534e;font-size:11px}
-#med-erro{color:#b91c1c;font-weight:700}
-.med-vertice{background:#fde047;color:#111;border:2px solid #111;border-radius:50%;font:700 13px/23px sans-serif;text-align:center;box-shadow:0 1px 3px #0007}
-.med-vertice.selecionado{background:#38bdf8;border-color:#fff}
-.med-rotulo{white-space:nowrap;font:700 11px sans-serif;color:#fff;text-shadow:0 1px 3px #000,1px 0 2px #000,-1px 0 2px #000}
-#modo-medir .linha{margin:5px 0;gap:5px;flex-wrap:wrap}#modo-medir .linha button{min-height:38px;padding:6px 8px}
-#modo-medir .linha button.prim{width:auto;flex:1}
-#modo-medir .sub{font-size:12px}
-#instalar{color:#fff;background:#345740;border:0;border-radius:6px;padding:4px 8px}
-nav button{font-size:12px;min-width:0}
-body.idt-aberto .giro{display:none}
-#b-atualizar-app{font-size:12px;font-weight:700;color:#fff;background:#365540;border:1px solid #73937b;border-radius:6px;padding:5px 7px;white-space:nowrap}
-#b-atualizar-app:disabled{opacity:.65}
-header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-space:nowrap}
-.med-toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:6px}
-.med-toolbar button{min-width:0;font-size:11px;padding:8px 2px;white-space:nowrap;min-height:40px;border:1px solid #c9cdc5;background:#f2f4ef;border-radius:7px;color:#243b2b;font-weight:700}
-.med-toolbar button.ativa{background:#22563d;color:white;border-color:#22563d}
-.med-hint{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.25;margin-bottom:4px}.med-hint b{white-space:nowrap}.med-hint span{color:#57534e}
-#med-dimensoes{font-weight:600;color:#22563d}
-#med-total,#med-area{overflow-wrap:anywhere}
-@media(max-width:420px){header b{font-size:13px}header small,#rede{font-size:10px}#b-atualizar-app{font-size:11px;padding:5px 5px}nav button{font-size:10px}.med-toolbar button{font-size:10px}}
-</style>
 </head>
 <body>
-<header><b>Raio-X da Terra</b><small id="versao"></small><button id="instalar" hidden>Instalar</button><span id="rede"></span><button id="b-atualizar-app" title="Verificar atualizações" aria-label="Verificar atualizações">↻ Atualizar</button></header>
+<header><b>Raio-X da Terra</b><small id="versao"></small><span id="rede"></span></header>
 
 <section id="v-mapa" class="vista ativa">
   <div id="mapa"></div>
-  <div class="giro" aria-label="Rotação do mapa"><button id="giro-esq" title="Girar 15 graus à esquerda">↶</button><button id="giro-norte" title="Voltar ao norte">N 0°</button><button id="giro-dir" title="Girar 15 graus à direita">↷</button></div>
   <span id="gps" class="gps off">GPS buscando…</span>
   <div class="fabs"><button id="b-centro" title="Centralizar no GPS" aria-label="Centralizar no GPS">◎</button>
     <button id="b-camadas" title="Camadas e legenda" aria-label="Camadas e legenda"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3 2 8.5l10 5.5 10-5.5z" fill="#1b1f1a"/><path d="m2 12.5 10 5.5 10-5.5M2 16.5 12 22l10-5.5" fill="none" stroke="#1b1f1a" stroke-width="2"/></svg></button>
     <button id="b-cheia" title="Mapa em tela cheia" aria-label="Mapa em tela cheia"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#1b1f1a" stroke-width="2.6"/></svg></button></div>
-  <span id="raiox-creditos">Imagem: Esri, Maxar, Earthstar · Ruas: © OpenStreetMap</span><div id="camadas" hidden></div>
+  <div id="camadas" hidden></div>
   <div id="navbar" hidden></div>
   <div id="alerta" hidden></div>
   <button id="b-sair-cheia">Sair da tela cheia</button>
   <div class="sheet" id="sheet">
     <button id="b-recolher" class="alca" aria-label="Recolher ou abrir o painel">recolher ▾</button>
-    <div id="modo-padrao"><p id="prop-ativa"></p>
-      <p class="dica">👆 Toque em qualquer ponto do mapa para ver na hora o que existe ali.</p>
+    <div id="modo-padrao">
+      <p class="dica">👆 Toque duas vezes num ponto do mapa para ver o que existe ali. Para girar o mapa, pressione a tela e gire, ou torça com dois dedos.</p>
       <button id="b-aqui" class="prim">Analisar onde estou</button>
-      <div class="linha"><button id="b-ponto">Ponto no mapa</button><button id="b-desenhar">Desenhar área</button><button id="b-medir-mapa">Medir</button></div>
+      <div class="linha"><button id="b-ponto">Ponto no mapa</button><button id="b-desenhar">Desenhar área</button></div>
       <div class="linha"><input id="i-car" placeholder="Código CAR (PA-…)" autocomplete="off"><button id="b-car">Buscar</button></div>
       <div class="linha"><input id="i-coord" placeholder="Coordenada: decimal, graus ou UTM" autocomplete="off"><button id="b-coord">Ir</button></div>
       <label class="btn">Abrir arquivo KML ou GeoJSON<input type="file" id="i-arq" accept=".kml,.geojson,.json,application/vnd.google-earth.kml+xml"></label>
@@ -828,19 +797,9 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
       <div class="linha"><button id="b-desfazer">Desfazer ponto</button><button class="cancelar">Cancelar</button></div>
     </div>
     <div id="modo-medir" hidden>
-      
-      <div class="med-toolbar" role="group" aria-label="Ferramentas de medição">
-        <button data-med-tipo="ponto">● Ponto</button><button data-med-tipo="dist">╱ Linha</button><button data-med-tipo="area">⬠ Área</button><button data-med-tipo="retangulo">▭ Retângulo</button><button data-med-tipo="quadrado">□ Quadrado</button>
-      </div>
-      <div class="med-hint"><b id="medir-info"></b><span id="med-instrucao"></span></div>
-      <div class="med-kpis"><div><small id="med-total-label">Perímetro</small><b id="med-total">0 m</b></div><div><small id="med-area-label">Área</small><b id="med-area">—</b><small id="med-m2"></small></div></div><p id="med-dimensoes" class="sub"></p>
-      <p class="sub" id="med-erro"></p><p class="sub" id="med-mover"></p>
-      <div class="linha"><button id="med-gps">+ GPS</button><button id="b-medir-desfazer">Desfazer</button><button id="med-excluir-v">Excluir vértice</button><button id="b-medir-limpar">Limpar</button></div>
-      <input id="med-nome" placeholder="Nome da medição (ex.: piquete 1)">
-      <p class="sub" id="med-prop"></p>
-      <div class="linha"><button id="med-salvar" class="prim">Salvar medição</button><button id="med-perimetro">Salvar como perímetro</button></div>
-      <div class="linha"><button id="b-med-prop">Fazendas</button><button id="med-exportar">GeoJSON</button><button id="med-kml">KML</button><button class="cancelar">Sair</button></div>
-      <p class="sub">Estimativas de campo em SIRGAS 2000 / UTM; não substituem levantamento certificado.</p>
+      <p>Medição: toque no mapa. <b id="medir-info"></b></p>
+      <div class="linha"><button id="b-medir-salvar" class="prim">Salvar medida em uma propriedade</button></div>
+      <div class="linha"><button id="b-medir-desfazer">Desfazer</button><button id="b-medir-limpar">Limpar</button><button class="cancelar">Sair</button></div>
     </div>
   </div>
 </section>
@@ -872,28 +831,22 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     <p class="sub">Salvo no aparelho e incluído no relatório completo da consulta.</p></div>
 </div></section>
 
-<section id="v-prop" class="vista"><div class="pag">
-  <div class="bloco"><h3>Cadastro de propriedades</h3><div class="linha"><select id="prop-seletor" aria-label="Propriedade ativa"></select><button id="prop-nova">+ Nova</button></div>
-    <label class="campo" for="prop-nome">Nome da propriedade *</label><input id="prop-nome" placeholder="Fazenda ou sítio">
-    <label class="campo" for="prop-municipio">Município / UF</label><input id="prop-municipio" placeholder="Irituia – PA">
-    <label class="campo" for="prop-resp">Responsável / proprietário (opcional)</label><input id="prop-resp" placeholder="Nome">
-    <label class="campo" for="prop-car">Código CAR (opcional)</label><input id="prop-car" placeholder="PA-…">
-    <label class="campo" for="prop-notas">Observações</label><textarea id="prop-notas" placeholder="Acesso, referência ou identificação"></textarea>
-    <div class="linha"><button id="prop-salvar" class="prim">Salvar propriedade</button></div>
-    <p class="sub">Dados privados, armazenados neste aparelho. Exporte uma cópia regularmente.</p>
-  </div>
-  <div id="prop-dados" hidden>
-    <div class="bloco"><h3>Perímetro da propriedade</h3><p id="prop-resumo"></p>
-      <div class="linha"><button id="prop-desenhar">Desenhar no mapa</button><button id="prop-mapa">Ver no mapa</button><button id="prop-editar-perim">Editar perímetro</button></div>
-      <div class="linha"><button id="prop-consulta">Usar área da última consulta</button></div>
-      <label class="btn">Importar KML ou GeoJSON<input type="file" id="prop-importar" accept=".kml,.geojson,.json,application/vnd.google-earth.kml+xml"></label>
-      <p class="sub">Cadastro e limite informado não comprovam titularidade ou regularidade.</p>
-    </div>
-    <div class="bloco"><h3>Medições salvas</h3><div id="prop-medidas"></div><div class="linha"><button id="prop-kml">Exportar KML</button><button id="prop-geojson">Exportar GeoJSON</button></div></div>
-    <div class="bloco"><button id="prop-excluir">Excluir propriedade</button></div>
-  </div>
-  <div class="bloco"><button id="prop-backup">Exportar cadastro completo (JSON)</button></div>
+<section id="v-medidas" class="vista"><div class="pag">
+  <h3>Medidas</h3><p class="sub">Distâncias e áreas medidas tocando pontos no mapa, separadas das propriedades. Depois de medir, salve a medida direto no cadastro de uma propriedade.</p>
+  <div class="linha"><button id="b-nova-medida" class="prim">Nova medida no mapa</button></div>
+  <p class="sub" id="medidas-info"></p><div id="medidas-lista"></div>
 </div></section>
+
+<section id="v-props" class="vista"><div class="pag">
+  <h3>Propriedades</h3><p class="sub">Cadastro das propriedades neste aparelho. Medidas e CARs salvos entram aqui, na pasta de cada propriedade.</p>
+  <div class="bloco"><h3>Nova propriedade</h3>
+    <input id="np-nome" placeholder="Nome da propriedade">
+    <div class="linha"><input id="np-car" placeholder="Código CAR (opcional)" autocomplete="off"></div>
+    <div class="linha"><input id="np-dono" placeholder="Proprietário conhecido (opcional)"></div>
+    <div class="linha"><button id="b-nova-prop" class="prim">Cadastrar propriedade</button></div></div>
+  <p class="sub" id="props-info"></p><div id="props-lista"></div>
+</div></section>
+
 <section id="v-hist" class="vista"><div class="pag">
   <h3>Consultas salvas</h3><p class="sub" id="hist-info"></p>
   <div id="hist-lista"></div>
@@ -901,11 +854,18 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
   <p class="sub">As consultas, trajetos e notas ficam só neste aparelho. A sincronização com o banco central entra na Fase 1.</p>
 </div></section>
 
-<nav><button id="t-mapa" class="ativa">Mapa</button><button id="t-medidas">Medidas</button><button id="t-result">Resultado</button><button id="t-campo">Campo</button><button id="t-prop">Fazendas</button><button id="t-hist">Consultas</button></nav>
+<nav><button id="t-mapa" class="ativa">Mapa</button><button id="t-result">Resultado</button><button id="t-medidas">Medidas</button><button id="t-props">Propriedades</button><button id="t-campo">Campo</button><button id="t-hist">Consultas</button></nav>
 
 <div id="progresso" hidden><div class="caixa"><b>Consultando as bases oficiais…</b> <span id="prog-tempo" class="sub"></span><ul id="prog-lista"></ul>
   <p class="sub">Leva de 10 a 60 segundos, conforme o sinal. Nome e CPF/CNPJ de terceiros não são consultados.</p></div></div>
 <div id="dialogo" hidden><div class="caixa"><div id="dlg-corpo"></div><div class="dlg-bar"><button id="dlg-baixar">Baixar</button><button id="dlg-pdf" hidden>PDF</button><button id="dlg-fechar" class="prim">Fechar</button></div></div></div>
+<div id="salvar-box" hidden><div class="caixa"><b id="sv-titulo">Salvar em propriedade</b>
+  <label for="sv-nome">Nome</label><input id="sv-nome">
+  <label for="sv-prop">Propriedade</label><select id="sv-prop"></select>
+  <div id="sv-nova-wrap"><label for="sv-nova">Nome da nova propriedade</label><input id="sv-nova"></div>
+  <label for="sv-dono">Proprietário conhecido por você (opcional)</label><input id="sv-dono">
+  <div class="linha"><button id="sv-cancelar">Cancelar</button><button id="sv-ok" class="prim">Salvar</button></div>
+</div></div>
 <div id="aviso" hidden></div>
 <div id="impressao"></div>
 
@@ -940,7 +900,7 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.4.1';
+  R.VERSAO = '0.3.2';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -1810,6 +1770,7 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
   var $ = function (id) { return document.getElementById(id); };
   var CH_CONS = 'raiox.v1.consultas', CH_TRAJ = 'raiox.v1.trajetos', CH_NOTAS = 'raiox.v1.notas';
   var CH_PONTOS = 'raiox.v1.pontos', CH_VIST = 'raiox.v1.vistoria', CH_CAM = 'raiox.v1.camadas';
+  var CH_PROPS = 'raiox.v1.propriedades', CH_MED = 'raiox.v1.medidas';
   var COR = { vermelho: '#c0392b', amarelo: '#c99700', verde: '#2e8b57', cinza: '#7f8c8d' };
   var NAT = { Declarado: '#6b7280', Oficial: '#1d4ed8', Interpretado: '#c2410c' };
   var ESTILO = {
@@ -1848,7 +1809,7 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     ['posse', 'Ocupante relata posse mansa e pacífica (relato, não prova)']
   ];
   var RESP = { sim: 'Sim', nao: 'Não', nv: 'Não verificado' };
-  var estado = { atual: null, modo: 'padrao', ponto: null, vertices: [], gps: null, trilha: null, alvo: null, media: null };
+  var estado = { atual: null, modo: 'padrao', ponto: null, vertices: [], gps: null, trilha: null, alvo: null, media: null, rotacao: 0 };
 
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dataBR(d) { return (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d)) ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : esc(d); }
@@ -1877,21 +1838,20 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
 
   // ------------------------------------------------------------ abas
   function aba(nome) {
-    ['mapa', 'result', 'campo', 'prop', 'hist'].forEach(function (n) {
+    ['mapa', 'result', 'medidas', 'props', 'campo', 'hist'].forEach(function (n) {
       $('v-' + n).className = 'vista' + (n === nome ? ' ativa' : '');
       $('t-' + n).className = n === nome ? 'ativa' : '';
     });
-    $('t-medidas').className=nome==='mapa'&&estado.modo==='medir'?'ativa':'';
-    if(nome==='mapa'&&estado.modo==='medir')$('t-mapa').className='';
-    if (nome === 'mapa') { setTimeout(function () { mapa.invalidateSize(); ajustarRotacao(); }, 50); }
+    if (nome === 'mapa') { setTimeout(function () { mapa.invalidateSize(); }, 50); }
     if (nome === 'hist') { desenharHistorico(); }
-    if (nome === 'prop') { renderProps(); }
+    if (nome === 'medidas') { desenharMedidas(); }
+    if (nome === 'props') { desenharPropriedades(); }
     if (nome === 'campo') { desenharFotos(); desenharPontos(); desenharChecklist(); }
   }
-  ['mapa', 'result', 'campo', 'prop', 'hist'].forEach(function (n) { $('t-' + n).onclick = function () { aba(n); }; });
+  ['mapa', 'result', 'medidas', 'props', 'campo', 'hist'].forEach(function (n) { $('t-' + n).onclick = function () { aba(n); }; });
 
   // ------------------------------------------------------------ mapa ao vivo
-  var mapa = L.map('mapa', { zoomControl: false, attributionControl: true, maxZoom: 20 }).setView([-1.77, -47.44], 12);
+  var mapa = L.map('mapa', { zoomControl: false, attributionControl: true, maxZoom: 20, doubleClickZoom: false }).setView([-1.77, -47.44], 12);
   // A imagem da Esri no interior do Pará costuma ir só até o zoom 17; acima disso o Leaflet amplia o 17.
   var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, maxZoom: 20, attribution: 'Imagem: Esri, Maxar, Earthstar' });
   var rotulosSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, maxZoom: 20 });
@@ -2218,7 +2178,8 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     }
     h.push('<div class="idt-bt">' + (principal ? '<button class="prim" data-idt="area">Analisar ' + (grupoDe(principal.tema) === 'car' ? 'este CAR' : 'esta parcela') + '</button>' : '') +
       '<button data-idt="ponto"' + (principal ? '' : ' class="prim"') + '>Analisar o ponto (1 km)</button><button data-idt="ir">Ir até aqui</button><button data-idt="copiar">Copiar coordenada</button>' +
-      (principal ? '<button data-idt="kml">Perímetro em KML</button>' : '') + '</div></div>');
+      (principal ? '<button data-idt="kml">Perímetro em KML</button>' : '') +
+      (principal && grupoDe(principal.tema) === 'car' ? '<button data-idt="salvarprop">Salvar este CAR em uma propriedade</button>' : '') + '</div></div>');
     por(h.join(''));
   }
   function por(html) {
@@ -2248,6 +2209,7 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
             analisar({ tipo: 'poligono', geom: p.geom, origem: 'perímetro de ' + p.tema + ' ' + p.rotulo, rotulo: p.rotulo });
           }
         }
+        if (acao === 'salvarprop' && p) { abrirSalvarCar(p, [idt.lon, idt.lat]); }
         if (acao === 'ir') { irPara(idt.lat, idt.lon, 'Ponto tocado no mapa'); }
         if (acao === 'copiar') { var k = R.coord(idt.lat, idt.lon); copiar(k.dec + ' | ' + k.gms + ' | ' + k.utm, 'Coordenada copiada.'); }
         if (acao === 'kml' && p) {
@@ -2316,11 +2278,10 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
   };
   function modo(m) {
     estado.modo = m;
-    if($('v-mapa').className.indexOf('ativa')>=0){$('t-medidas').className=m==='medir'?'ativa':'';$('t-mapa').className=m==='medir'?'':'ativa';}
     classe(document.body, 'editando', m !== 'padrao');
     if (m !== 'padrao') { $('sheet').className = 'sheet'; $('b-recolher').textContent = 'recolher ▾'; }
     ['padrao', 'ponto', 'desenho', 'medir'].forEach(function (n) { $('modo-' + n).hidden = n !== m; });
-    if (m === 'padrao') { gEdicao.clearLayers(); estado.vertices = []; verticeAtivo=-1; editarMedida=null; }
+    if (m === 'padrao') { gEdicao.clearLayers(); estado.vertices = []; }
   }
   var cancelar = document.querySelectorAll('.cancelar');
   for (var ci = 0; ci < cancelar.length; ci++) { cancelar[ci].onclick = function () { modo('padrao'); }; }
@@ -2332,7 +2293,6 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     $('ponto-info').innerHTML = esc(k.br) + '<br><span class="k">' + esc(k.utm) + '</span>';
   }
   function redesenharVertices() {
-    if(estado.modo==='medir'){desenharMedicao();return;}
     gEdicao.clearLayers();
     var ll = estado.vertices.map(function (v) { return [v[1], v[0]]; });
     ll.forEach(function (p) { L.circleMarker(p, { radius: 5, color: '#111', weight: 1, fillColor: '#fde047', fillOpacity: 1 }).addTo(gEdicao); });
@@ -2350,10 +2310,21 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     if (vs.length >= 3) { ha = G.areaPolys([[u.concat([u[0]])]]) / 10000; }
     return { dist: d, ha: ha };
   }
+  var ultimoToque = null, suprimirCliqueAte = 0;
   mapa.on('click', function (e) {
+    if (Date.now() < suprimirCliqueAte) { return; }
     if (!$('camadas').hidden) { $('camadas').hidden = true; return; }
-    if (estado.modo === 'padrao') { identificar(e.latlng.lat, e.latlng.lng); return; }
-    if (estado.modo === 'ponto') { marcarPonto(e.latlng.lat, e.latlng.lng); } else if (estado.modo === 'medir') { pontoMed([e.latlng.lng,e.latlng.lat]); } else if (estado.modo === 'desenho') { estado.vertices.push([e.latlng.lng, e.latlng.lat]); redesenharVertices(); }
+    var ll = corrigirLatLng(e);
+    if (estado.modo === 'padrao') {
+      // caixa de informacoes fundiarias so no duplo toque/clique
+      var agora = Date.now(), cp = e.containerPoint || { x: 0, y: 0 };
+      if (ultimoToque && agora - ultimoToque.t < 400 && Math.abs(cp.x - ultimoToque.x) < 56 && Math.abs(cp.y - ultimoToque.y) < 56) {
+        ultimoToque = null; identificar(ll.lat, ll.lng);
+      } else { ultimoToque = { t: agora, x: cp.x, y: cp.y }; }
+      return;
+    }
+    ultimoToque = null;
+    if (estado.modo === 'ponto') { marcarPonto(ll.lat, ll.lng); } else if (estado.modo === 'desenho' || estado.modo === 'medir') { estado.vertices.push([ll.lng, ll.lat]); redesenharVertices(); }
   });
   $('b-ponto').onclick = function () { modo('ponto'); var c = mapa.getCenter(); marcarPonto(c.lat, c.lng); aviso('Toque no mapa para mudar o ponto.'); };
   $('b-desenhar').onclick = function () { modo('desenho'); redesenharVertices(); aviso('Toque nos cantos da área, em ordem.'); };
@@ -2402,7 +2373,6 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
 
   // ------------------------------------------------------------ análise
   function analisar(ent) {
-    var propriedadeDaConsulta=ativa();
     if (!navigator.onLine) { return aviso('Sem internet: a análise consulta as bases oficiais. As consultas salvas continuam disponíveis.', 6000); }
     var nomes = { iterpa: 'ITERPA (23 camadas fundiárias e ambientais)', sicar: 'SICAR — CAR', ibama: 'IBAMA — embargos e autos', inpe: 'INPE — PRODES e DETER (o mais lento)' };
     $('prog-lista').innerHTML = Object.keys(nomes).map(function (n) { return '<li id="p-' + n + '"><span class="pt"></span>' + nomes[n] + ' <em>aguardando</em></li>'; }).join('');
@@ -2419,7 +2389,6 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
       var fs = Object.keys(res.fontes || {}), ruins = fs.filter(function (k) { return !res.fontes[k].ok; });
       if (fs.length && ruins.length === fs.length) { alerta('rede', '<b>Nenhuma base respondeu.</b> Se o sinal está bom, o problema é o visualizador: ' + MSG_VISUALIZADOR); }
       res.notas = '';
-      if(propriedadeDaConsulta){res.propriedade_id=propriedadeDaConsulta.id;res.propriedade_nome=propriedadeDaConsulta.nome;}
       salvarConsulta(res);
       mostrar(res);
       modo('padrao');
@@ -2517,6 +2486,7 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
       '<p class="sub" id="cp-status"></p><div id="cp-dados"></div>' +
       '<label for="cp-prop">Proprietário conhecido por você</label>' +
       '<div class="linha"><input id="cp-prop" placeholder="Preencha uma vez; fica salvo neste aparelho" value="' + esc(dono) + '"><button id="cp-salvar">Salvar</button></div>' +
+      '<div class="linha"><button id="cp-salvar-prop">Salvar este CAR em uma propriedade</button></div>' +
       '<p class="sub" id="cp-mapa"></p>' +
       '<p class="sub">Fonte: Consulta Pública do CAR/SICAR. Cadastro autodeclarado; não comprova domínio nem substitui matrícula, demonstrativo oficial ou análise do órgão ambiental.</p></div>';
   }
@@ -2529,6 +2499,8 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
   function ligarConsultaCar() {
     var bc = $('cp-consultar'), bs = $('cp-salvar');
     if (!bc || !bs) { return; }
+    var bp = $('cp-salvar-prop');
+    if (bp) { bp.onclick = function () { abrirSalvarCarResultado(); }; }
     function codigo() { return $('cp-codigo').value.toUpperCase().replace(/\s+/g, '').replace(/\./g, ''); }
     function item(rot, val) { return '<div class="item"><div class="rot">' + rot + '</div><div class="val">' + (val || '—') + '</div></div>'; }
     bc.onclick = function () {
@@ -3157,7 +3129,7 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     }
   }
   $('b-exportar').onclick = function () {
-    baixar('raiox_consultas_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ versao: R.VERSAO, consultas: lerLS(CH_CONS, []), trajetos: lerLS(CH_TRAJ, []), notas: lerLS(CH_NOTAS, {}), pontos: lerLS(CH_PONTOS, []), vistoria: lerLS(CH_VIST, {}), propriedades: props }), 'application/json');
+    baixar('raiox_consultas_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ versao: R.VERSAO, consultas: lerLS(CH_CONS, []), trajetos: lerLS(CH_TRAJ, []), notas: lerLS(CH_NOTAS, {}), pontos: lerLS(CH_PONTOS, []), vistoria: lerLS(CH_VIST, {}), propriedades: lerLS(CH_PROPS, []), medidas: lerLS(CH_MED, []) }), 'application/json');
   };
   $('b-exportar-kml').onclick = function () {
     todasFotos(function (fs) {
@@ -3371,233 +3343,297 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
   }
 
 
-  // v0.4.0 — propriedades, rotação e medições de campo
-  var CH_PROPS='raiox.propriedades.v1', CH_ACTIVE='raiox.propriedade.ativa.v1';
-  var propsLayer=L.layerGroup().addTo(mapa), medidaTipo='area', verticeAtivo=-1, editarMedida=null;
-  var props=lerLS(CH_PROPS,[]), activeID=lerLS(CH_ACTIVE,null);
-  function ativa(){return props.find(function(p){return p.id===activeID;})||null;}
-  function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);}
-  function armazenar(nova, id){
-    if(!gravarLS(CH_PROPS,nova)){aviso('Não foi possível salvar: confira o espaço disponível.');return false;}
-    props=nova;activeID=id||null;gravarLS(CH_ACTIVE,activeID);renderProps();return true;
+  // ------------------------------------------------------------ girar o mapa ao toque (sem botao)
+  function escalaRotacao() {
+    var sz = mapa.getSize(), rad = Math.abs(estado.rotacao) * Math.PI / 180;
+    var c = Math.cos(rad), sn = Math.sin(rad);
+    var esc2 = Math.max((sz.x * c + sz.y * sn) / sz.x, (sz.x * sn + sz.y * c) / sz.y);
+    return Math.min(esc2, 1.35);
   }
-  function atualizarProp(p){
-    return armazenar(props.map(function(x){return x.id===p.id?p:x;}),p.id);
+  function aplicarRotacao() {
+    var pane = mapa.getPane ? mapa.getPane('mapPane') : null;
+    if (!pane) { return; }
+    var base = String(pane.style.transform || '').replace(/ rotate\([^)]*\) scale\([^)]*\)/g, '');
+    if (!estado.rotacao) { pane.style.transformOrigin = ''; if (base !== pane.style.transform) { pane.style.transform = base; } return; }
+    var sz = mapa.getSize(), pan = mapa._getMapPanePos ? mapa._getMapPanePos() : { x: 0, y: 0 };
+    pane.style.transformOrigin = (sz.x / 2 - pan.x) + 'px ' + (sz.y / 2 - pan.y) + 'px';
+    pane.style.transform = base + ' rotate(' + estado.rotacao + 'deg) scale(' + escalaRotacao().toFixed(3) + ')';
   }
-  function resumoMed(g){
-    if(!g)return 'Sem perímetro';
-    if(g.type==='Point')return R.coord(g.coordinates[1],g.coordinates[0]).br;
-    if(g.type==='LineString')return fmtDist(medidas(g.coordinates).dist||0);
-    var c=G.centro(g), pp=G.projPolys(G.polys(g),G.zona(c[0]));
-    return R.br(G.areaPolys(pp)/10000,3)+' ha · '+fmtDist(G.perimetro(pp));
+  mapa.on('move zoomend resize viewreset', aplicarRotacao);
+  function corrigirLatLng(e) {
+    if (!estado.rotacao || !e.originalEvent || e.originalEvent.clientX === undefined) { return e.latlng; }
+    var r = mapa.getContainer().getBoundingClientRect();
+    var cx = r.width / 2, cy = r.height / 2, esc2 = escalaRotacao();
+    var dx = (e.originalEvent.clientX - r.left - cx) / esc2, dy = (e.originalEvent.clientY - r.top - cy) / esc2;
+    var rad = estado.rotacao * Math.PI / 180, c = Math.cos(rad), sn = Math.sin(rad);
+    return mapa.containerPointToLatLng(L.point(cx + dx * c + dy * sn, cy - dx * sn + dy * c));
   }
-  function enquadrar(g){
-    var l=L.geoJSON(g);
-    if(l.getBounds().isValid()){aba('mapa');setTimeout(function(){ajustarRotacao();mapa.fitBounds(l.getBounds(),{padding:[65,65],maxZoom:18});},90);}
-  }
-  function renderProps(){
-    var p=ativa();
-    $('prop-ativa').textContent=p?'Propriedade: '+p.nome:'Nenhuma propriedade selecionada';
-    $('prop-seletor').innerHTML='<option value="">Selecionar propriedade</option>'+props.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.nome)+'</option>';}).join('');
-    $('prop-seletor').value=p?p.id:'';
-    $('prop-nome').value=p?p.nome:'';$('prop-municipio').value=p?p.municipio:'';$('prop-resp').value=p?p.responsavel:'';$('prop-car').value=p?p.car:'';$('prop-notas').value=p?p.notas:'';
-    $('prop-dados').hidden=!p;$('prop-resumo').textContent=p?resumoMed(p.geom):'';
-    $('prop-medidas').innerHTML=p&&p.medidas.length?p.medidas.map(function(m){return '<div class="hitem"><div><b>'+esc(m.nome)+'</b><br><small>'+esc(resumoMed(m.geom))+'</small></div><div class="hbt"><button data-medver="'+esc(m.id)+'">Mapa</button><button data-mededitar="'+esc(m.id)+'">Editar</button><button data-medapagar="'+esc(m.id)+'">Excluir</button></div></div>';}).join(''):'<p class="sub">Nenhuma medição guardada.</p>';
-    propsLayer.clearLayers();
-    if(p){
-      if(p.geom)L.geoJSON(p.geom,{interactive:false,style:{color:'#34d399',fillOpacity:0.10,weight:4}}).addTo(propsLayer);
-      p.medidas.forEach(function(m){L.geoJSON(m.geom,{interactive:false,pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:7,color:'#111',weight:2,fillColor:'#fde047',fillOpacity:1,interactive:false});},style:{color:'#fde047',weight:3,dashArray:'7 5',fillOpacity:0.08}}).addTo(propsLayer);});
+  function anguloNorm(a) { while (a > 180) { a -= 360; } while (a <= -180) { a += 360; } return a; }
+  (function () {
+    var el = mapa.getContainer(), gesto = null;
+    function centro() { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    function angDe(x, y) { var c = centro(); return Math.atan2(y - c.y, x - c.x) * 180 / Math.PI; }
+    function comecar(x, y, nToques, angDois) {
+      gesto = { x: x, y: y, t: Date.now(), girando: false, dois: nToques >= 2, angDois: angDois || 0, angBase: 0, rotBase: estado.rotacao, timer: null };
+      if (!gesto.dois) {
+        gesto.timer = setTimeout(function () {
+          if (gesto && !gesto.girando) {
+            gesto.girando = true; gesto.angBase = angDe(gesto.x, gesto.y); gesto.rotBase = estado.rotacao;
+            try { mapa.dragging.disable(); } catch (e) { /* nada */ }
+            try { if (navigator.vibrate) { navigator.vibrate(30); } } catch (e) { /* nada */ }
+            aviso('Girando o mapa: arraste em volta do centro. Solte para parar.', 2200);
+          }
+        }, 450);
+      }
     }
-    $('prop-medidas').querySelectorAll('[data-medver]').forEach(function(b){b.onclick=function(){var m=ativa().medidas.find(function(x){return x.id===b.dataset.medver;});if(m)enquadrar(m.geom);};});
-    $('prop-medidas').querySelectorAll('[data-mededitar]').forEach(function(b){b.onclick=function(){var m=ativa().medidas.find(function(x){return x.id===b.dataset.mededitar;});if(m)abrirMedicao(m.tipoMedicao&&m.pontosControle?m.tipoMedicao:m.geom.type==='Point'?'ponto':m.geom.type==='LineString'?'dist':'area',m);};});
-    $('prop-medidas').querySelectorAll('[data-medapagar]').forEach(function(b){b.onclick=function(){if(!confirm('Excluir somente esta medição?'))return;var x=ativa();atualizarProp(Object.assign({},x,{medidas:x.medidas.filter(function(m){return m.id!==b.dataset.medapagar;})}));};});
-    $('med-prop').textContent=p?'Salvar em: '+p.nome:'Cadastre ou selecione uma propriedade para salvar';
+    function mover(x, y, nToques, angDois, ev) {
+      if (!gesto) { return; }
+      if (nToques >= 2) {
+        if (!gesto.dois) { gesto.dois = true; gesto.angDois = angDois; if (gesto.timer) { clearTimeout(gesto.timer); } return; }
+        var d = anguloNorm(angDois - gesto.angDois); gesto.angDois = angDois;
+        if (d) { estado.rotacao = anguloNorm(estado.rotacao + d); aplicarRotacao(); gesto.girando = true; }
+        return;
+      }
+      if (gesto.girando) {
+        estado.rotacao = anguloNorm(gesto.rotBase + anguloNorm(angDe(x, y) - gesto.angBase));
+        aplicarRotacao();
+        if (ev && ev.preventDefault) { ev.preventDefault(); }
+      } else if (Math.abs(x - gesto.x) > 14 || Math.abs(y - gesto.y) > 14) {
+        if (gesto.timer) { clearTimeout(gesto.timer); gesto.timer = null; }
+        gesto.x = x; gesto.y = y;
+      }
+    }
+    function terminar() {
+      if (!gesto) { return; }
+      if (gesto.timer) { clearTimeout(gesto.timer); }
+      if (gesto.girando) {
+        suprimirCliqueAte = Date.now() + 450; ultimoToque = null;
+        if (Math.abs(estado.rotacao) < 3) { estado.rotacao = 0; }
+        aplicarRotacao();
+        try { mapa.dragging.enable(); } catch (e) { /* nada */ }
+      }
+      gesto = null;
+    }
+    function angDoisToques(ts) { return Math.atan2(ts[1].clientY - ts[0].clientY, ts[1].clientX - ts[0].clientX) * 180 / Math.PI; }
+    el.addEventListener('touchstart', function (ev) {
+      var ts = ev.touches;
+      if (ts.length >= 2) { if (!gesto) { comecar(ts[0].clientX, ts[0].clientY, 2, angDoisToques(ts)); } else { gesto.dois = true; gesto.angDois = angDoisToques(ts); if (gesto.timer) { clearTimeout(gesto.timer); } } }
+      else if (ts.length === 1) { comecar(ts[0].clientX, ts[0].clientY, 1, 0); }
+    }, { passive: true });
+    el.addEventListener('touchmove', function (ev) {
+      var ts = ev.touches;
+      if (ts.length >= 2) { mover(0, 0, 2, angDoisToques(ts), ev); }
+      else if (ts.length === 1) { mover(ts[0].clientX, ts[0].clientY, 1, 0, ev); }
+    }, { passive: false });
+    el.addEventListener('touchend', terminar, { passive: true });
+    el.addEventListener('touchcancel', terminar, { passive: true });
+    el.addEventListener('mousedown', function (ev) { comecar(ev.clientX, ev.clientY, 1, 0); });
+    document.addEventListener('mousemove', function (ev) { if (gesto && !gesto.dois) { mover(ev.clientX, ev.clientY, 1, 0, ev); } });
+    document.addEventListener('mouseup', terminar);
+    el.addEventListener('contextmenu', function (ev) { if (ev.preventDefault) { ev.preventDefault(); } });
+  }());
+
+  // ------------------------------------------------------------ propriedades e medidas (cadastro)
+  function novoId(pre) { return pre + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function lerProps() { var l = lerLS(CH_PROPS, []); return Object.prototype.toString.call(l) === '[object Array]' ? l : []; }
+  function lerMedidas() { var l = lerLS(CH_MED, []); return Object.prototype.toString.call(l) === '[object Array]' ? l : []; }
+  function propPorId(id) { var l = lerProps(), i; for (i = 0; i < l.length; i++) { if (l[i].id === id) { return l[i]; } } return null; }
+  var salvarCtx = null;
+  function abrirSalvar(titulo, nomeSugerido, donoSugerido, dados, aoSalvar) {
+    salvarCtx = { dados: dados || {}, aoSalvar: aoSalvar };
+    $('sv-titulo').textContent = titulo;
+    $('sv-nome').value = nomeSugerido || '';
+    $('sv-nova').value = nomeSugerido || '';
+    $('sv-dono').value = donoSugerido || '';
+    var sel = $('sv-prop'), props = lerProps();
+    sel.innerHTML = '<option value="">Nova propriedade…</option>' + props.map(function (pr) {
+      return '<option value="' + esc(pr.id) + '">' + esc(pr.nome) + (pr.car ? ' · CAR ' + esc(curtoCAR(pr.car)) : '') + '</option>';
+    }).join('');
+    $('sv-nova-wrap').style.display = '';
+    sel.onchange = function () { $('sv-nova-wrap').style.display = sel.value ? 'none' : ''; };
+    $('salvar-box').hidden = false;
   }
-  $('prop-seletor').onchange=function(){activeID=this.value||null;gravarLS(CH_ACTIVE,activeID);renderProps();};
-  $('prop-nova').onclick=function(){activeID=null;gravarLS(CH_ACTIVE,null);renderProps();$('prop-nome').focus();};
-  $('prop-salvar').onclick=function(){
-    var nome=$('prop-nome').value.trim();if(!nome)return aviso('Informe o nome da propriedade.');
-    var p=ativa(), novo=Object.assign({},p||{id:uid(),geom:null,medidas:[],criado:new Date().toISOString()},{nome:nome,municipio:$('prop-municipio').value.trim(),responsavel:$('prop-resp').value.trim(),car:$('prop-car').value.trim(),notas:$('prop-notas').value.trim(),atualizado:new Date().toISOString()});
-    if(armazenar(p?props.map(function(x){return x.id===p.id?novo:x;}):props.concat([novo]),novo.id))aviso('Propriedade salva neste aparelho.');
+  function fecharSalvar() { $('salvar-box').hidden = true; salvarCtx = null; }
+  $('sv-cancelar').onclick = fecharSalvar;
+  $('sv-ok').onclick = function () {
+    if (!salvarCtx) { return fecharSalvar(); }
+    var props = lerProps(), dados = salvarCtx.dados, prop = null, i;
+    var selId = $('sv-prop').value;
+    if (selId) { for (i = 0; i < props.length; i++) { if (props[i].id === selId) { prop = props[i]; } } }
+    if (!prop) {
+      var nomeNova = $('sv-nova').value.replace(/^\s+|\s+$/g, '') || $('sv-nome').value.replace(/^\s+|\s+$/g, '');
+      if (!nomeNova) { return aviso('Dê um nome para a nova propriedade.'); }
+      prop = { id: novoId('p'), nome: nomeNova, car: dados.codigo || '', proprietario: '', criado: new Date().toISOString(), itens: [] };
+      props.unshift(prop);
+    }
+    if (!prop.itens) { prop.itens = []; }
+    if (dados.codigo && !prop.car) { prop.car = dados.codigo; }
+    var dono = $('sv-dono').value.replace(/^\s+|\s+$/g, '');
+    if (dono && !prop.proprietario) { prop.proprietario = dono; }
+    if (dados.centroide && !prop.centroide) { prop.centroide = dados.centroide; }
+    if (dados.area_ha && !prop.area_ha) { prop.area_ha = dados.area_ha; }
+    if (!gravarLS(CH_PROPS, props)) { return aviso('Este aparelho não permitiu salvar localmente.'); }
+    var nomeItem = $('sv-nome').value.replace(/^\s+|\s+$/g, ''), ctx = salvarCtx;
+    fecharSalvar();
+    ctx.aoSalvar(prop, nomeItem, dono);
   };
-  $('prop-excluir').onclick=function(){var p=ativa();if(p&&confirm('Excluir '+p.nome+' e suas medições deste aparelho?'))armazenar(props.filter(function(x){return x.id!==p.id;}),null);};
-  $('prop-mapa').onclick=function(){var p=ativa();if(p&&p.geom)enquadrar(p.geom);else aviso('Defina primeiro o perímetro da propriedade.');};
-  $('prop-desenhar').onclick=function(){abrirMedicao('area');aviso('Desenhe a divisa e toque em Salvar como perímetro.');};
-  $('prop-editar-perim').onclick=function(){var p=ativa(),g=p&&p.geom;if(!g)return aviso('Defina primeiro o perímetro.');if(g.type!=='Polygon'||g.coordinates.length!==1)return aviso('Para preservar todos os anéis, edite este arquivo externamente e importe novamente.');abrirMedicao('area',{nome:'Perímetro da propriedade',geom:g});editarMedida=null;};
-  $('prop-consulta').onclick=function(){var p=ativa(),g=estado.atual&&estado.atual.geometria;if(!p||!g||!G.polys(g).length)return aviso('Abra uma consulta de área ou CAR antes de usar o perímetro.');salvarPerimetro(g);};
-  function salvarPerimetro(g){
-    var p=ativa();if(!p){aviso('Selecione uma propriedade primeiro.');return false;}
-    if(!g||!G.polys(g).length||!(G.areaGeom(g)>0)){aviso('Perímetro inválido.');return false;}
-    if(p.geom&&!confirm('Substituir o perímetro atual de '+p.nome+'?'))return false;
-    if(atualizarProp(Object.assign({},p,{geom:g,atualizado:new Date().toISOString()}))){aviso('Perímetro salvo.');return true;}return false;
+  function geomGuardavel(geom) {
+    if (!geom) { return null; }
+    try { return JSON.stringify(geom).length <= 40000 ? geom : null; } catch (e) { return null; }
   }
-  $('prop-importar').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var fr=new FileReader();fr.onload=function(){try{var g=/\.kml$/i.test(f.name)?G.lerKML(fr.result):G.lerGeoJSON(fr.result);if(salvarPerimetro(g))enquadrar(g);}catch(e){aviso('Arquivo inválido: '+e.message);}};fr.readAsText(f);};
-  function exportProps(p, tipo){
-    var fs=[];
-    if(p.geom)fs.push({type:'Feature',properties:{nome:p.nome,tipo:'Perímetro',area_ha:G.areaGeom(p.geom)},geometry:p.geom});
-    p.medidas.forEach(function(m){fs.push({type:'Feature',properties:{nome:m.nome,propriedade:p.nome,medida:resumoMed(m.geom)},geometry:m.geom});});
-    if(!fs.length)return aviso('Não há geometria para exportar.');
-    var nome=p.nome.replace(/[^\p{L}\p{N}_-]+/gu,'_');
-    if(tipo==='kml')baixar(nome+'.kml','<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+esc(p.nome)+'</name>'+fs.map(function(f){return '<Placemark><name>'+esc(f.properties.nome)+'</name>'+kmlGeom(f.geometry)+'</Placemark>';}).join('')+'</Document></kml>','application/vnd.google-earth.kml+xml');
-    else baixar(nome+'.geojson',JSON.stringify({type:'FeatureCollection',features:fs},null,2),'application/geo+json');
+  function guardarItemCar(prop, dados, nomeItem) {
+    var props = lerProps(), i, alvo = null;
+    for (i = 0; i < props.length; i++) { if (props[i].id === prop.id) { alvo = props[i]; } }
+    if (!alvo) { return; }
+    if (!alvo.itens) { alvo.itens = []; }
+    var ja = alvo.itens.filter(function (it) { return it.tipo === 'car' && it.codigo === dados.codigo; }).length;
+    if (!ja) {
+      alvo.itens.unshift({ tipo: 'car', codigo: dados.codigo, nome: nomeItem || ('CAR ' + curtoCAR(dados.codigo)),
+        tema: dados.tema || 'CAR (SICAR)', status: dados.status || '', area_ha: dados.area_ha || null,
+        centroide: dados.centroide || null, geom: geomGuardavel(dados.geom), quando: new Date().toISOString() });
+    }
+    gravarLS(CH_PROPS, props);
+    aviso(ja ? 'Este CAR já estava na propriedade ' + alvo.nome + '.' : 'CAR salvo na propriedade ' + alvo.nome + '.');
+    desenharPropriedades();
   }
-  $('prop-kml').onclick=function(){if(ativa())exportProps(ativa(),'kml');};
-  $('prop-geojson').onclick=function(){if(ativa())exportProps(ativa(),'geojson');};
-  $('prop-backup').onclick=function(){baixar('RaioX_propriedades_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({versao:1,propriedades:props},null,2),'application/json');};
-  // Rotação do mapa mantendo as coordenadas de toque e a direção de arraste.
-  var angulo=0, tamanhoMapa='', rotEl=$('mapa'), viewEl=$('v-mapa');
-  var mouseBase=mapa.mouseEventToContainerPoint,fitBase=mapa.fitBounds;
-  mapa.fitBounds=function(bounds,options){if(!angulo)return fitBase.call(this,bounds,options);var o=Object.assign({},options||{}),p=L.point(o.padding||[0,0]),lado=Math.min(viewEl.clientWidth,viewEl.clientHeight)/Math.SQRT2,extra=L.point(Math.max(0,(rotEl.clientWidth-lado)/2),Math.max(0,(rotEl.clientHeight-lado)/2));o.paddingTopLeft=L.point(o.paddingTopLeft||p).add(extra);o.paddingBottomRight=L.point(o.paddingBottomRight||p).add(extra);return fitBase.call(this,bounds,o);};
-  function inverso(x,y){var a=angulo*Math.PI/180;return L.point(x*Math.cos(a)+y*Math.sin(a),-x*Math.sin(a)+y*Math.cos(a));}
-  mapa.mouseEventToContainerPoint=function(e){
-    if(!angulo)return mouseBase.call(this,e);
-    var r=rotEl.getBoundingClientRect(),q=inverso(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
-    return L.point(q.x+rotEl.clientWidth/2,q.y+rotEl.clientHeight/2);
-  };
-  var drag=mapa.dragging&&mapa.dragging._draggable;
-  if(drag)drag.on('predrag',function(){
-    if(!angulo||!drag._lastEvent)return;
-    var e=drag._lastEvent.touches?drag._lastEvent.touches[0]:drag._lastEvent;
-    if(!e)return;drag._newPos=drag._startPos.add(inverso(e.clientX-drag._startPoint.x,e.clientY-drag._startPoint.y));
-  });
-  // Mantém escala e créditos na tela, sem girar sua interface.
-  var controles=rotEl.querySelector('.leaflet-control-container');
-  if(controles){controles.classList.add('controles-fixos');viewEl.insertBefore(controles,rotEl.nextSibling);}
-  function ajustarRotacao(){
-    if(!viewEl.clientWidth||!viewEl.clientHeight)return;
-    var w=viewEl.clientWidth,h=viewEl.clientHeight,d=Math.ceil(Math.hypot(w,h))+4;
-    var chave=angulo?d+'x'+d:w+'x'+h;
-    if(chave!==tamanhoMapa){
-      var c=mapa.getCenter(),z=mapa.getZoom();tamanhoMapa=chave;
-      rotEl.style.width=(angulo?d:w)+'px';rotEl.style.height=(angulo?d:h)+'px';
-      rotEl.style.left='50%';rotEl.style.top='50%';rotEl.style.right='auto';rotEl.style.bottom='auto';
-      rotEl.style.transform='translate(-50%,-50%) rotate('+angulo+'deg)';
-      mapa.invalidateSize({pan:false,animate:false});mapa.setView(c,z,{animate:false,reset:true});
-    }else rotEl.style.transform='translate(-50%,-50%) rotate('+angulo+'deg)';
-    $('giro-norte').textContent='N '+((360-angulo)%360)+'°';
-    $('giro-norte').title='Redefinir norte para cima';
-  }
-  function girar(delta){angulo=(angulo+delta+360)%360;ajustarRotacao();}
-  $('giro-esq').onclick=function(){girar(-15);};$('giro-dir').onclick=function(){girar(15);};
-  $('giro-norte').onclick=function(){angulo=0;ajustarRotacao();};
-  if(window.ResizeObserver)new ResizeObserver(function(){ajustarRotacao();}).observe(viewEl);
-  else window.addEventListener('resize',ajustarRotacao);
-  // Medições com segmentos, perímetro fechado, área e edição de vértices.
-  function polErro(v){
-    if(v.length<3)return 'Marque pelo menos três vértices.';
-    var z=G.zona(v[0][0]),u=v.map(function(p){return G.utm(p[0],p[1],z);});
-    var n=u.length;
-    function ori(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);}
-    function entre(a,b,c){return c[0]>=Math.min(a[0],b[0])-1e-7&&c[0]<=Math.max(a[0],b[0])+1e-7&&c[1]>=Math.min(a[1],b[1])-1e-7&&c[1]<=Math.max(a[1],b[1])+1e-7;}
-    function cruza(a,b,c,d){var x=ori(a,b,c),y=ori(a,b,d),q=ori(c,d,a),r=ori(c,d,b);return ((x>0&&y<0||x<0&&y>0)&&(q>0&&r<0||q<0&&r>0))||Math.abs(x)<1e-7&&entre(a,b,c)||Math.abs(y)<1e-7&&entre(a,b,d)||Math.abs(q)<1e-7&&entre(c,d,a)||Math.abs(r)<1e-7&&entre(c,d,b);}
-    for(var i=0;i<n;i++){var j=(i+1)%n;if(Math.hypot(u[i][0]-u[j][0],u[i][1]-u[j][1])<0.05)return 'Há vértices sobrepostos.';for(var k=i+1;k<n;k++){var l=(k+1)%n;if(i===k||i===l||j===k||j===l)continue;if(cruza(u[i],u[j],u[k],u[l]))return 'O perímetro se cruza. Corrija os vértices.';}}
-    return medidas(v).ha>0.0000001?'':'Área inválida.';
-  }
-  function distTrecho(a,b,z){var p=G.utm(a[0],a[1],z),q=G.utm(b[0],b[1],z);return Math.hypot(p[0]-q[0],p[1]-q[1]);}
-  function formaArea(){return medidaTipo==='area'||medidaTipo==='retangulo'||medidaTipo==='quadrado';}
-  function formaRegular(){return medidaTipo==='retangulo'||medidaTipo==='quadrado';}
-  // A e B definem a base; C indica o lado e a largura perpendicular, na mesma projeção UTM.
-  function gerarFigura(v,tipo){
-    if(v.length<3)return null;
-    var z=G.zona(v[0][0]),a=G.utm(v[0][0],v[0][1],z),b=G.utm(v[1][0],v[1][1],z),c=G.utm(v[2][0],v[2][1],z);
-    var dx=b[0]-a[0],dy=b[1]-a[1],base=Math.hypot(dx,dy);
-    if(base<0.05)return null;
-    var nx=-dy/base,ny=dx/base,off=(c[0]-a[0])*nx+(c[1]-a[1])*ny;
-    if(Math.abs(off)<0.05)return null;
-    if(tipo==='quadrado')off=off>0?base:-base;
-    var d=[a[0]+nx*off,a[1]+ny*off],e=[b[0]+nx*off,b[1]+ny*off];
-    return {vertices:[v[0],v[1],G.utmInv(e[0],e[1],z),G.utmInv(d[0],d[1],z)],base:base,largura:Math.abs(off)};
-  }
-  function geoMed(){
-    var v=estado.vertices,fig=formaRegular()?gerarFigura(v,medidaTipo):null;
-    if(medidaTipo==='ponto'){if(!v.length){aviso('Marque um ponto no mapa.');return null;}return {type:'Point',coordinates:v[0]};}
-    if(formaRegular()){if(!fig){aviso('Marque A e B na base e C fora da linha para definir o lado.');return null;}v=fig.vertices;}
-    if(formaArea()){var err=polErro(v);if(err){aviso(err);return null;}return {type:'Polygon',coordinates:[v.concat([v[0]])]};}
-    if(v.length<2){aviso('Marque ao menos dois pontos.');return null;}
-    if(!(medidas(v).dist>0)){aviso('Distância inválida.');return null;}
-    return {type:'LineString',coordinates:v.slice()};
-  }
-  function abrirMedicao(tipo,m){
-    aba('mapa');modo('medir');medidaTipo=tipo||'area';editarMedida=m||null;verticeAtivo=-1;
-    estado.vertices=m?(m.pontosControle?m.pontosControle.map(function(p){return p.slice();}):tipo==='ponto'?[m.geom.coordinates.slice()]:tipo==='area'?m.geom.coordinates[0].slice(0,-1):m.geom.coordinates.slice()):[];
-    $('med-nome').value=m?m.nome:'';renderProps();redesenharVertices();
-    if(m)enquadrar(m.geom);
-  }
-  function desenharMedicao(){
-    gEdicao.clearLayers();
-    var anchors=estado.vertices,regular=formaRegular(),fig=regular?gerarFigura(anchors,medidaTipo):null,area=formaArea(),point=medidaTipo==='ponto';
-    var v=fig?fig.vertices:regular?anchors.slice(0,2):anchors,ll=v.map(function(p){return [p[1],p[0]];}),m=medidas(v),z=v.length?G.zona(v[0][0]):null;
-    document.querySelectorAll('[data-med-tipo]').forEach(function(b){var on=b.dataset.medTipo===medidaTipo;b.className=on?'ativa':'';b.setAttribute('aria-pressed',on?'true':'false');});
-    $('med-perimetro').hidden=!area;
-    if(ll.length>1){if(area&&ll.length>2)L.polygon(ll,{interactive:false,color:'#f97316',weight:3,fillOpacity:0.16}).addTo(gEdicao);else L.polyline(ll,{interactive:false,color:'#f97316',weight:3}).addTo(gEdicao);}
-    anchors.forEach(function(p,i){
-      var marker=L.marker([p[1],p[0]],{bubblingMouseEvents:false,icon:L.divIcon({className:'med-vertice'+(i===verticeAtivo?' selecionado':''),html:regular?['A','B','C'][i]:point?'•':String(i+1),iconSize:[27,27],iconAnchor:[13,13]})});
-      marker.on('click',function(e){if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);verticeAtivo=verticeAtivo===i?-1:i;desenharMedicao();});marker.addTo(gEdicao);
+  function abrirSalvarCar(p, centroide) {
+    var codigo = (p.atributos && p.atributos.cod_imovel) || p.rotulo;
+    var dono = lerLS(CH_PROP, {})[codigo] || '';
+    var dados = { codigo: codigo, tema: p.tema, status: statusCAR(p), area_ha: areaDe(p), centroide: centroide, geom: p.geom };
+    abrirSalvar('Salvar este CAR em uma propriedade', dono || ('CAR ' + curtoCAR(codigo)), dono, dados, function (prop, nomeItem) {
+      guardarItemCar(prop, dados, nomeItem);
     });
-    var total=m.dist||0,n=v.length,trechos=[];
-    for(var i=1;i<n;i++)trechos.push([i-1,i]);
-    if(area&&n>=3){total+=distTrecho(v[n-1],v[0],z);trechos.push([n-1,0]);}
-    trechos.forEach(function(t){var a=v[t[0]],b=v[t[1]],d=distTrecho(a,b,z);L.marker([(a[1]+b[1])/2,(a[0]+b[0])/2],{interactive:false,icon:L.divIcon({className:'med-rotulo',html:esc(fmtDist(d)),iconSize:[0,0]})}).addTo(gEdicao);});
-    var err=regular&&anchors.length===3&&!fig?'A base ou largura é muito pequena; mova A, B ou C.':area&&n>=3?polErro(v):'';
-    $('medir-info').textContent=anchors.length+(point?' ponto(s)':regular?' / 3 pontos':' vértice(s)');
-    $('med-instrucao').textContent=point?'Toque para marcar ou reposicionar um ponto.':regular?anchors.length===0?'Marque A: início da base.':anchors.length===1?'Marque B: fim da base.':anchors.length===2?'Marque C: '+(medidaTipo==='quadrado'?'lado desejado do quadrado.':'largura e lado do retângulo.'):'Figura concluída; toque em A, B ou C para editar.':medidaTipo==='dist'?'Toque nos pontos do trajeto em ordem.':'Toque nos cantos do perímetro em ordem.';
-    $('med-total-label').textContent=point?'Latitude':area?'Perímetro':'Distância';
-    $('med-area-label').textContent=point?'Longitude':'Área';
-    $('med-total').textContent=point?(n?R.br(v[0][1],6)+'°':'—'):fmtDist(total);
-    $('med-area').textContent=point?(n?R.br(v[0][0],6)+'°':'—'):area&&n>=3&&!err?R.br(m.ha,3)+' ha':'—';
-    $('med-m2').textContent=!point&&area&&n>=3&&!err?R.br(m.ha*10000,1)+' m²':'';
-    $('med-dimensoes').textContent=fig?'Base '+R.br(fig.base,2)+' m × largura '+R.br(fig.largura,2)+' m':point&&n?R.coord(v[0][1],v[0][0]).utm:'';
-    $('med-erro').textContent=err;
-    $('med-mover').textContent=verticeAtivo<0?'Toque em uma marca para movê-la ou excluí-la.':'Marca '+(regular?['A','B','C'][verticeAtivo]:verticeAtivo+1)+' selecionada — toque na nova posição.';
-    $('med-excluir-v').disabled=verticeAtivo<0;
   }
-  function pontoMed(p){
-    if(verticeAtivo>=0){estado.vertices[verticeAtivo]=p;verticeAtivo=-1;}
-    else if(medidaTipo==='ponto')estado.vertices=[p];
-    else if(formaRegular()&&estado.vertices.length>=3){aviso('Toque em A, B ou C para editar, ou Limpar para iniciar outra figura.');return;}
-    else estado.vertices.push(p);
-    redesenharVertices();
+  function abrirSalvarCarResultado() {
+    var cod = ($('cp-codigo').value || '').toUpperCase().replace(/\s+/g, '').replace(/\./g, '');
+    if (!/^[A-Z]{2}-\d{7}-[0-9A-F]{32}$/.test(cod)) { return aviso('Informe o código do CAR para salvar na propriedade.', 5000); }
+    var res = estado.atual, achado = null, i;
+    if (res) {
+      if (res.car_entrada && res.car_entrada.atributos && res.car_entrada.atributos.cod_imovel === cod) { achado = res.car_entrada; }
+      for (i = 0; !achado && i < (res.achados || []).length; i++) {
+        if (res.achados[i].atributos && res.achados[i].atributos.cod_imovel === cod) { achado = res.achados[i]; }
+      }
+    }
+    var dono = $('cp-prop').value || lerLS(CH_PROP, {})[cod] || '';
+    var dados = { codigo: cod, tema: achado ? achado.tema : 'CAR (SICAR)', status: achado ? statusCAR(achado) : '',
+      area_ha: achado ? areaDe(achado) : null, centroide: res && res.entrada ? res.entrada.centroide : null,
+      geom: achado ? achado.geom : null };
+    abrirSalvar('Salvar este CAR em uma propriedade', dono || ('CAR ' + curtoCAR(cod)), dono, dados, function (prop, nomeItem) {
+      guardarItemCar(prop, dados, nomeItem);
+    });
   }
-  document.querySelectorAll('[data-med-tipo]').forEach(function(b){b.onclick=function(){
-    var tipo=b.dataset.medTipo;if(tipo===medidaTipo)return;
-    if(estado.vertices.length&&!confirm('Iniciar outra ferramenta? A medição em edição será descartada; registros já salvos permanecem.'))return;
-    medidaTipo=tipo;estado.vertices=[];verticeAtivo=-1;editarMedida=null;$('med-nome').value='';redesenharVertices();
-  };});
-  $('med-gps').onclick=function(){var g=estado.gps;if(!g||Date.now()-g.quando>30000)return aviso('GPS sem posição recente.');if(g.prec>25&&!confirm('GPS com precisão de ± '+Math.round(g.prec)+' m. Adicionar mesmo assim?'))return;pontoMed([g.lon,g.lat]);};
-  $('med-excluir-v').onclick=function(){if(verticeAtivo>=0){estado.vertices.splice(verticeAtivo,1);verticeAtivo=-1;redesenharVertices();}};
-  $('med-salvar').onclick=function(){var p=ativa();if(!p)return aviso('Cadastre ou selecione uma propriedade na aba Fazendas.');var g=geoMed();if(!g)return;
-    var nome=$('med-nome').value.trim()||(({ponto:'Ponto',dist:'Distância',area:'Área',retangulo:'Retângulo',quadrado:'Quadrado'}[medidaTipo])+' '+(p.medidas.length+1));var item={id:editarMedida&&p.medidas.some(function(m){return m.id===editarMedida.id;})?editarMedida.id:uid(),nome:nome,geom:g,tipoMedicao:medidaTipo,pontosControle:estado.vertices.map(function(p){return p.slice();}),quando:new Date().toISOString()};
-    var list=p.medidas.filter(function(m){return m.id!==item.id;}).concat([item]);if(atualizarProp(Object.assign({},p,{medidas:list}))){editarMedida=item;aviso('Medição salva na propriedade.');}
+  function salvarMedidaAtual() {
+    if (estado.vertices.length < 2) { return aviso('Toque pelo menos 2 pontos no mapa para medir.'); }
+    var m = medidas(estado.vertices), vs = estado.vertices.slice();
+    var rotulo = (m.ha ? R.br(m.ha, 2) + ' ha' : fmtDist(m.dist || 0)) + ' · ' + quandoBR(new Date().toISOString());
+    abrirSalvar('Salvar medida em uma propriedade', 'Medida ' + rotulo, '', {}, function (prop, nomeItem) {
+      var lista = lerMedidas();
+      lista.unshift({ id: novoId('m'), quando: new Date().toISOString(), nome: nomeItem || ('Medida ' + rotulo),
+        vertices: vs, dist_m: m.dist || null, area_ha: m.ha || null, propriedadeId: prop.id });
+      if (!gravarLS(CH_MED, lista.slice(0, 300))) { return aviso('Este aparelho não permitiu salvar localmente.'); }
+      aviso('Medida salva na propriedade ' + prop.nome + '.');
+      desenharMedidas(); desenharPropriedades();
+    });
+  }
+  $('b-medir-salvar').onclick = salvarMedidaAtual;
+  $('b-nova-medida').onclick = function () { aba('mapa'); modo('medir'); estado.vertices = []; redesenharVertices(); aviso('Toque no mapa para medir distância e área.'); };
+  function textoMedida(m) {
+    var t = [];
+    if (m.dist_m) { t.push(fmtDist(m.dist_m) + ' de linha'); }
+    if (m.area_ha) { t.push(R.br(m.area_ha, 2) + ' ha'); }
+    t.push((m.vertices || []).length + ' ponto(s)');
+    return t.join(' · ');
+  }
+  function desenharMedidas() {
+    var lista = lerMedidas();
+    $('medidas-info').textContent = lista.length + ' medida(s) salvas neste aparelho.';
+    if (!lista.length) { $('medidas-lista').innerHTML = '<p class="box">Nenhuma medida salva ainda. Toque em "Nova medida no mapa", marque os pontos e salve direto numa propriedade.</p>'; return; }
+    $('medidas-lista').innerHTML = lista.map(function (m) {
+      var prop = m.propriedadeId ? propPorId(m.propriedadeId) : null;
+      return '<div class="hitem"><div><b>' + esc(m.nome) + '</b><br><small>' + quandoBR(m.quando) + ' · ' + esc(textoMedida(m)) +
+        (prop ? '<br>Propriedade: ' + esc(prop.nome) : '<br>Sem propriedade') + '</small></div>' +
+        '<div class="hbt"><button data-med-ver="' + m.id + '">Ver no mapa</button>' +
+        '<button data-med-prop="' + m.id + '">Salvar em propriedade</button>' +
+        '<button data-med-apagar="' + m.id + '" class="sec">Apagar</button></div></div>';
+    }).join('');
+    var bs = $('medidas-lista').getElementsByTagName('button'), i;
+    for (i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () {
+        var id = this.getAttribute('data-med-ver') || this.getAttribute('data-med-prop') || this.getAttribute('data-med-apagar');
+        var lista2 = lerMedidas(), m = null, j;
+        for (j = 0; j < lista2.length; j++) { if (lista2[j].id === id) { m = lista2[j]; } }
+        if (!m) { return; }
+        if (this.getAttribute('data-med-ver')) {
+          aba('mapa'); modo('medir'); estado.vertices = (m.vertices || []).slice(); redesenharVertices();
+          try { mapa.fitBounds(estado.vertices.map(function (v) { return [v[1], v[0]]; }), { padding: [30, 30] }); } catch (e) { /* nada */ }
+        } else if (this.getAttribute('data-med-prop')) {
+          abrirSalvar('Salvar medida em uma propriedade', m.nome, '', {}, function (prop, nomeItem) {
+            var l3 = lerMedidas(), k;
+            for (k = 0; k < l3.length; k++) { if (l3[k].id === m.id) { l3[k].propriedadeId = prop.id; if (nomeItem) { l3[k].nome = nomeItem; } } }
+            gravarLS(CH_MED, l3);
+            aviso('Medida salva na propriedade ' + prop.nome + '.');
+            desenharMedidas(); desenharPropriedades();
+          });
+        } else if (this.getAttribute('data-confirma') === '1') {
+          gravarLS(CH_MED, lista2.filter(function (x) { return x.id !== id; })); desenharMedidas(); desenharPropriedades();
+        } else { this.setAttribute('data-confirma', '1'); this.textContent = 'Confirmar'; }
+      };
+    }
+  }
+  $('b-nova-prop').onclick = function () {
+    var nome = $('np-nome').value.replace(/^\s+|\s+$/g, '');
+    if (!nome) { return aviso('Dê um nome para a propriedade.'); }
+    var props = lerProps();
+    props.unshift({ id: novoId('p'), nome: nome, car: $('np-car').value.toUpperCase().replace(/\s+/g, ''),
+      proprietario: $('np-dono').value.replace(/^\s+|\s+$/g, ''), criado: new Date().toISOString(), itens: [] });
+    if (!gravarLS(CH_PROPS, props)) { return aviso('Este aparelho não permitiu salvar localmente.'); }
+    $('np-nome').value = ''; $('np-car').value = ''; $('np-dono').value = '';
+    aviso('Propriedade ' + nome + ' cadastrada.');
+    desenharPropriedades();
   };
-  $('med-perimetro').onclick=function(){if(!formaArea())return;var g=geoMed();if(g&&salvarPerimetro(g)){modo('padrao');aba('prop');}};
-  $('med-exportar').onclick=function(){var g=geoMed();if(g)baixar('medicao.geojson',JSON.stringify({type:'Feature',properties:{nome:$('med-nome').value.trim(),medida:resumoMed(g)},geometry:g},null,2),'application/geo+json');};
-  $('med-kml').onclick=function(){var g=geoMed();if(g)baixar('medicao.kml','<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><name>'+esc($('med-nome').value.trim()||'Medição')+'</name>'+kmlGeom(g)+'</Placemark></kml>','application/vnd.google-earth.kml+xml');};
-  $('t-medidas').onclick=function(){if(estado.modo==='medir'){aba('mapa');redesenharVertices();}else abrirMedicao('area');};
-  $('b-medir').onclick=$('t-medidas').onclick;$('b-medir-mapa').onclick=$('t-medidas').onclick;
-  $('b-medir-desfazer').onclick=function(){estado.vertices.pop();verticeAtivo=-1;redesenharVertices();};
-  $('b-medir-limpar').onclick=function(){estado.vertices=[];verticeAtivo=-1;redesenharVertices();};
-  $('b-med-prop').onclick=function(){aba('prop');};
-  // Atualizações do conteúdo web; consulta de versão não usa o cache do shell.
-  function normalizarVersao(v){return /^\d+\.\d+\.\d+$/.test(v||'')?v.split('.').map(Number):null;}
-  function versaoMaior(a,b){var x=normalizarVersao(a),y=normalizarVersao(b);if(!x||!y)return false;for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;}
-  $('b-atualizar-app').onclick=async function(){
-    var b=this;if(!navigator.onLine){aviso('Sem internet. Conecte-se para verificar atualizações.');return;}
-    b.disabled=true;b.textContent='Verificando…';
-    var timeout=new AbortController(),timer=setTimeout(function(){timeout.abort();},10000);
-    try{
-      var r=await fetch('./version.json?t='+Date.now(),{cache:'no-store',signal:timeout.signal});
-      if(!r.ok)throw Error('Versão não disponível');
-      var meta=await r.json();if(!normalizarVersao(meta.version))throw Error('Resposta inválida');
-      if(!versaoMaior(meta.version,R.VERSAO)){aviso('Você está com a versão '+R.VERSAO+' atualizada.');return;}
-      if(!confirm('Nova versão '+meta.version+' disponível. Cadastros e medições já salvos serão preservados. Finalize rascunhos antes de atualizar. Atualizar agora?'))return;
-      if('serviceWorker' in navigator){try{var reg=await navigator.serviceWorker.getRegistration();if(reg)reg.update().catch(function(){});}catch(e){}}
-      // Query única força buscar a página no servidor; não apaga storage/cache de registros.
-      var u=new URL('./',location.href);u.searchParams.set('atualizar',Date.now());location.replace(u.href);
-    }catch(e){aviso('Não foi possível verificar. Tente novamente com internet.',5000);}
-    finally{clearTimeout(timer);b.disabled=false;b.textContent='↻ Atualizar';}
-  };
-  if(new URL(location.href).searchParams.has('atualizar')){try{var urlLimpa=new URL(location.href);urlLimpa.searchParams.delete('atualizar');history.replaceState(null,'',urlLimpa.href);}catch(e){}}
-  renderProps();ajustarRotacao();
+  function desenharPropriedades() {
+    var props = lerProps(), meds = lerMedidas();
+    $('props-info').textContent = props.length + ' propriedade(s) cadastradas neste aparelho.';
+    if (!props.length) { $('props-lista').innerHTML = '<p class="box">Nenhuma propriedade ainda. Cadastre acima, ou salve um CAR ou uma medida direto numa propriedade nova.</p>'; return; }
+    $('props-lista').innerHTML = props.map(function (pr) {
+      var minhas = meds.filter(function (m) { return m.propriedadeId === pr.id; });
+      var itens = (pr.itens || []).map(function (it) {
+        return '<div class="prop-sub">CAR ' + esc(curtoCAR(it.codigo)) + (it.area_ha ? ' · ' + R.br(it.area_ha, 2) + ' ha' : '') +
+          (it.status ? ' · ' + esc(it.status) : '') + ' · salvo em ' + quandoBR(it.quando) + '</div>';
+      }).join('');
+      var listaMed = minhas.map(function (m) {
+        return '<div class="prop-sub">Medida: ' + esc(m.nome) + ' · ' + esc(textoMedida(m)) + '</div>';
+      }).join('');
+      return '<div class="bloco"><h3>' + esc(pr.nome) + '</h3>' +
+        '<div class="prop-sub">' + (pr.proprietario ? 'Proprietário conhecido: ' + esc(pr.proprietario) + '<br>' : '') +
+        (pr.car ? 'CAR: ' + esc(pr.car) + '<br>' : '') + (pr.area_ha ? 'Área: ' + R.br(pr.area_ha, 2) + ' ha<br>' : '') +
+        minhas.length + ' medida(s) · ' + (pr.itens || []).length + ' CAR(s) salvo(s)</div>' + itens + listaMed +
+        '<div class="linha">' + (pr.centroide ? '<button data-prop-ver="' + pr.id + '">Ver no mapa</button>' : '') +
+        '<button data-prop-apagar="' + pr.id + '" class="sec">Apagar propriedade</button></div></div>';
+    }).join('');
+    var bs = $('props-lista').getElementsByTagName('button'), i;
+    for (i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () {
+        var id = this.getAttribute('data-prop-ver') || this.getAttribute('data-prop-apagar'), pr = propPorId(id);
+        if (!pr) { return; }
+        if (this.getAttribute('data-prop-ver')) {
+          aba('mapa');
+          var item = (pr.itens || []).filter(function (it) { return it.geom; })[0];
+          gEdicao.clearLayers();
+          if (item) {
+            try {
+              var gj = L.geoJSON(item.geom, { interactive: false, style: { color: '#22c55e', weight: 3, fillOpacity: 0.1 } }).addTo(gEdicao);
+              mapa.fitBounds(gj.getBounds().pad(0.2));
+            } catch (e) { mapa.setView([pr.centroide[1], pr.centroide[0]], 15); }
+          } else { mapa.setView([pr.centroide[1], pr.centroide[0]], 15); }
+        } else if (this.getAttribute('data-confirma') === '1') {
+          gravarLS(CH_PROPS, lerProps().filter(function (x) { return x.id !== id; }));
+          var l3 = lerMedidas(); l3.forEach(function (m) { if (m.propriedadeId === id) { m.propriedadeId = null; } }); gravarLS(CH_MED, l3);
+          desenharPropriedades(); desenharMedidas();
+        } else { this.setAttribute('data-confirma', '1'); this.textContent = 'Confirmar apagar'; }
+      };
+    }
+  }
 
   // ------------------------------------------------------------ início
   function rede() { var on = navigator.onLine; $('rede').textContent = on ? 'online' : 'sem internet'; $('rede').className = on ? 'on' : 'off'; }
@@ -3614,6 +3650,5 @@ header{gap:6px;padding:0 8px}header b{white-space:nowrap}header small{white-spac
     telaCheia: telaCheia, irPara: irPara, salvarConsulta: salvarConsulta, relatorioHTML: relatorioHTML, CSS_REL: CSS_REL };
 }());
 </script>
-<script src="./install.js"></script>
 </body>
 </html>
