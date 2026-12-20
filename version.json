@@ -1,9 +1,8 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "changes": [
-    "Cadastro inteligente de CARs e fazendas",
-    "Medições de ponto, linha, área, retângulo e quadrado",
-    "Trajeto GPS e exportação GPX",
-    "Rotação touch e bússola"
+    "Ajustes dos controles de medição",
+    "Cadastro multi-CAR e migração de registros",
+    "GPS, formas e navegação por abas"
   ]
 }
