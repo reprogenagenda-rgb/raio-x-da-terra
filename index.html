@@ -901,7 +901,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.3.3';
+  R.VERSAO = '0.3.4';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -3355,10 +3355,11 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
     var pane = mapa.getPane ? mapa.getPane('mapPane') : null;
     if (!pane) { return; }
     var base = String(pane.style.transform || '').replace(/ rotate\([^)]*\) scale\([^)]*\)/g, '');
-    if (!estado.rotacao) { pane.style.transformOrigin = ''; if (base !== pane.style.transform) { pane.style.transform = base; } return; }
+    if (!estado.rotacao) { pane.style.transformOrigin = ''; if (base !== pane.style.transform) { pane.style.transform = base; } try { if (mapa.dragging && !mapa.dragging.enabled()) { mapa.dragging.enable(); } } catch (e) { /* nada */ } return; }
     var sz = mapa.getSize(), pan = mapa._getMapPanePos ? mapa._getMapPanePos() : { x: 0, y: 0 };
     pane.style.transformOrigin = (sz.x / 2 - pan.x) + 'px ' + (sz.y / 2 - pan.y) + 'px';
     pane.style.transform = base + ' rotate(' + estado.rotacao + 'deg) scale(' + escalaRotacao().toFixed(3) + ')';
+    try { if (mapa.dragging && mapa.dragging.enabled()) { mapa.dragging.disable(); } } catch (e) { /* nada */ }
   }
   mapa.on('move zoomend resize viewreset', aplicarRotacao);
   function corrigirLatLng(e) {
@@ -3375,7 +3376,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
     function centro() { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
     function angDe(x, y) { var c = centro(); return Math.atan2(y - c.y, x - c.x) * 180 / Math.PI; }
     function comecar(x, y, nToques, angDois) {
-      gesto = { x: x, y: y, t: Date.now(), girando: false, dois: nToques >= 2, angDois: angDois || 0, angBase: 0, rotBase: estado.rotacao, timer: null };
+      gesto = { x: x, y: y, lx: x, ly: y, arrastou: false, t: Date.now(), girando: false, dois: nToques >= 2, angDois: angDois || 0, angBase: 0, rotBase: estado.rotacao, timer: null };
       if (!gesto.dois) {
         gesto.timer = setTimeout(function () {
           if (gesto && !gesto.girando) {
@@ -3399,6 +3400,15 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
         estado.rotacao = anguloNorm(gesto.rotBase + anguloNorm(angDe(x, y) - gesto.angBase));
         aplicarRotacao();
         if (ev && ev.preventDefault) { ev.preventDefault(); }
+      } else if (estado.rotacao && (gesto.arrastou || Math.abs(x - gesto.x) > 6 || Math.abs(y - gesto.y) > 6)) {
+        if (gesto.timer) { clearTimeout(gesto.timer); gesto.timer = null; }
+        var dx = x - gesto.lx, dy = y - gesto.ly;
+        gesto.lx = x; gesto.ly = y; gesto.arrastou = true;
+        if (dx || dy) {
+          var rad = estado.rotacao * Math.PI / 180, c = Math.cos(rad), sn = Math.sin(rad), esc2 = escalaRotacao();
+          mapa.panBy(L.point(-(dx * c + dy * sn) / esc2, -(-dx * sn + dy * c) / esc2), { animate: false });
+        }
+        if (ev && ev.preventDefault) { ev.preventDefault(); }
       } else if (Math.abs(x - gesto.x) > 14 || Math.abs(y - gesto.y) > 14) {
         if (gesto.timer) { clearTimeout(gesto.timer); gesto.timer = null; }
         gesto.x = x; gesto.y = y;
@@ -3411,8 +3421,9 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
         suprimirCliqueAte = Date.now() + 450; ultimoToque = null;
         if (Math.abs(estado.rotacao) < 3) { estado.rotacao = 0; }
         aplicarRotacao();
-        try { mapa.dragging.enable(); } catch (e) { /* nada */ }
       }
+      if (gesto.arrastou) { suprimirCliqueAte = Date.now() + 450; ultimoToque = null; }
+      if (!estado.rotacao) { try { mapa.dragging.enable(); } catch (e) { /* nada */ } }
       gesto = null;
     }
     function angDoisToques(ts) { return Math.atan2(ts[1].clientY - ts[0].clientY, ts[1].clientX - ts[0].clientX) * 180 / Math.PI; }
