@@ -1,12 +1,22 @@
-# Raio-X da Terra — Campo 0.2.1
+# Raio-X da Terra — Campo 0.4.0
 
-Aplicativo web instalável para consultas territoriais de campo.
+Aplicativo de campo para consultas territoriais por GPS.
 
-## Instalação no Android
+- [Aplicativo web oficial](https://reprogenagenda-rgb.github.io/raio-x-da-terra/)
+- [APK Android de teste 0.3.1](https://github.com/reprogenagenda-rgb/raio-x-da-terra/releases/tag/android-v0.3.1) — abre a versão web atualizada, sem reinstalação.
 
-Após publicar a raiz da branch main no GitHub Pages, abra https://reprogenagenda-rgb.github.io/raio-x-da-terra/ no Chrome. Toque em **Instalar** ou abra o menu ⋮ e selecione **Adicionar à tela inicial** e confirme a instalação. Permita o acesso à localização para usar o GPS.
+## Novidades 0.4.0
 
-A interface fica disponível após o primeiro carregamento completo. Consultas novas às bases externas e mapas online dependem de conexão e da disponibilidade dos servidores. O histórico do HTML aberto como arquivo local não é transferido automaticamente. Evite limpar os dados do site sem salvar seus registros.
+- Aba Fazendas: cadastro local de propriedades, perímetro desenhado, importado ou obtido de consulta, e medições vinculadas.
+- Rotação do mapa em incrementos de 15°, com retorno ao norte.
+- Medições de distância, área (ha e m²) e perímetro; rótulos de cada segmento, vértices editáveis por toque, pontos GPS e validação de perímetros cruzados.
+- Exportação de geometrias em KML/GeoJSON e cadastro em JSON.
+
+## Instalação e dados
+
+Use o APK Android ou abra o endereço web no Chrome e selecione Instalar/Adicionar à tela inicial. O APK usa o conteúdo online do GitHub Pages. Permita localização para GPS. O cadastro e histórico ficam no armazenamento deste aparelho/perfil; não há sincronização central. O APK e o Chrome usam armazenamentos separados. Não limpe os dados do aplicativo sem exportar seus registros.
+
+Mapas e consultas externas exigem acesso à internet e disponibilidade dos servidores. As medidas são estimativas planimétricas SIRGAS 2000/UTM, não levantamentos certificados e não comprovam domínio.
 
 ## Desenvolvimento
 
