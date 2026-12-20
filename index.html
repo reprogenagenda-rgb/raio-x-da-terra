@@ -769,6 +769,19 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 .vista{bottom:64px}.prim,#b-atualizar{background:#f4ae24!important;color:#17221a!important;font-weight:700}.rx-tools{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.rx-tools button{flex:1;min-height:42px;padding:6px;font-weight:700;font-size:13px}.rx-tools button.ativa{background:#f4ae24;border-color:#d28e17;color:#17221a}.rx-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rx-entry button{min-height:64px}.rx-car{border-top:1px solid #e3e7de;padding:10px 0;overflow-wrap:anywhere}.rx-total{padding:10px;border-radius:10px;background:#e8f3e9;margin:8px 0;font-weight:700}.rx-vertex{background:white;border:2px solid #b87315;border-radius:50%;text-align:center;color:#14351c;font-size:11px;font-weight:bold;line-height:20px}.rx-label{background:#18281d;color:white;padding:3px 5px;border-radius:5px;white-space:nowrap;width:max-content!important}.sheet{max-height:55%;overflow:auto}.sheet.min{overflow:hidden}.rx-map-note{font-size:12px;color:#3e4b40}#gps-status{font-weight:700}#sv-car-prev{background:#e8f3e9;padding:10px;overflow-wrap:anywhere}
 @media(min-width:720px) and (orientation:landscape){.sheet{max-width:450px;right:auto;width:44%;max-height:84%}.rx-entry{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
+<style>
+/* Consulta legível em qualquer rotação; o painel é irmão do mapa, nunca filho de mapPane. */
+#consulta-pane {position:absolute;inset:0;z-index:720;pointer-events:none;transform:none!important;overflow:hidden}
+#consulta-pane .pop-idt {position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;transform:translateX(-50%)!important;width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);margin:0!important;pointer-events:auto;touch-action:pan-y;}
+#consulta-pane .leaflet-popup-content-wrapper {box-sizing:border-box;overflow:hidden;max-width:100%;border-radius:14px;background:#fff;}
+#consulta-pane .leaflet-popup-content {box-sizing:border-box;width:auto!important;max-width:100%;max-height:min(52vh,440px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:12px 14px!important;padding:0 20px 0 0;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;}
+#consulta-pane .leaflet-popup-tip-container {display:none!important}
+#consulta-pane .leaflet-popup-close-button {position:absolute;z-index:2;top:3px;right:4px;width:36px;height:36px;border:0;display:flex;align-items:center;justify-content:center;color:#374151;background:#fff;border-radius:50%;font:26px/1 sans-serif;text-decoration:none;touch-action:manipulation;}
+#consulta-pane .idt-cab {padding-right:14px;}
+#consulta-pane .idt-tx,#consulta-pane .idt-res {overflow-wrap:anywhere;}
+body.idt-aberto .fabs {display:flex!important}
+@media(min-width:720px){#consulta-pane .pop-idt{left:12px!important;transform:none!important;width:min(420px,39%);bottom:12px!important;}#consulta-pane .leaflet-popup-content{max-height:min(66vh,560px)!important}}
+</style>
 </head>
 <body>
 <header><b>Raio-X da Terra</b><small id="versao"></small><button id="b-atualizar" type="button" title="Verificar se há versão nova e atualizar">Atualizar</button><span id="rede"></span></header>
@@ -906,7 +919,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.5.1';
+  R.VERSAO = '0.5.2';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -1858,6 +1871,9 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 
   // ------------------------------------------------------------ mapa ao vivo
   var mapa = L.map('mapa', { zoomControl: false, attributionControl: true, maxZoom: 20, doubleClickZoom: false }).setView([-1.77, -47.44], 12);
+  // Painel de leitura separado da camada cartográfica (inclusive da rotação e escala).
+  var painelConsulta = mapa.createPane('consultaFixa', $('v-mapa'));
+  painelConsulta.id = 'consulta-pane';
   // A imagem da Esri no interior do Pará costuma ir só até o zoom 17; acima disso o Leaflet amplia o 17.
   var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, maxZoom: 20, attribution: 'Imagem: Esri, Maxar, Earthstar' });
   var rotulosSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, maxZoom: 20 });
@@ -2164,7 +2180,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
       var b = G.bbox(a.geom), sz = mapa.getSize();
       if (areaDe(a) > 200000) { return; }
       reajustar();
-      mapa.fitBounds([[b[1], b[0]], [b[3], b[2]]], { paddingTopLeft: [24, Math.round(sz.y * 0.5)], paddingBottomRight: [24, 24], maxZoom: 18, animate: true });
+      mapa.fitBounds([[b[1], b[0]], [b[3], b[2]]], { paddingTopLeft: sz.x >= 720 ? [Math.min(440, Math.round(sz.x * 0.4)), 24] : [24, 60], paddingBottomRight: sz.x >= 720 ? [24, 24] : [24, Math.round(sz.y * 0.55)], maxZoom: 18, animate: true });
     } catch (e) { /* nada */ }
   }
   function renderIdent() {
@@ -2236,7 +2252,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
     var sh = $('sheet');
     if (sh.className.indexOf('min') < 0) { sh.className = 'sheet min'; $('b-recolher').textContent = 'abrir ▴'; }
     var sz = mapa.getSize();
-    idt.popup = L.popup({ maxWidth: Math.min(380, sz.x - 36), minWidth: Math.min(270, sz.x - 50), maxHeight: Math.round(sz.y * 0.55), className: 'pop-idt',
+    idt.popup = L.popup({ maxWidth: Math.min(380, sz.x - 36), minWidth: Math.min(270, sz.x - 50), maxHeight: Math.round(sz.y * 0.55), className: 'pop-idt', pane: 'consultaFixa', autoPan: false,
       autoPanPaddingTopLeft: L.point(10, 56), autoPanPaddingBottomRight: L.point(10, 16) }).setLatLng([lat, lon]);
     adicionarIdent(locais(lon, lat), 'aparelho');
     if (!G.noPara([lon, lat, lon, lat])) { idt.fora = true; } else if (navigator.onLine) {
@@ -2256,7 +2272,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
   mapa.on('popupclose', function (e) { if (idt && e.popup === idt.popup) { idt.token++; } if (e.popup.options.className === 'pop-idt') { classe(document.body, 'idt-aberto', false); } });
   mapa.on('popupopen', function (e) { if (e.popup.options.className === 'pop-idt') { classe(document.body, 'idt-aberto', true); } });
   // depois de enquadrar a área, garante que a caixa continue inteira na tela
-  function reajustar() { mapa.once('moveend', function () { if (idt && idt.popup && idt.popup.isOpen() && idt.popup._adjustPan) { idt.popup._adjustPan(); } }); }
+  function reajustar() { /* O painel fixo não precisa de deslocamento automático. */ }
   // destaca um achado do resultado no mapa (link "ver no mapa")
   function verNoMapa(a) {
     if (!a || !a.geom) { return aviso('Este registro não guardou o desenho (consulta antiga ou área muito grande).'); }
@@ -2269,7 +2285,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
       idt = { lat: c[1], lon: c[0], token: token, itens: {}, fontes: { iterpa: 'ok', sicar: 'ok', ibama: 'ok', inpe: 'ok' }, mun: estado.atual ? estado.atual.entrada.municipio : null, marcos: [], sel: 0, enquadrou: true, lista: [], soItem: true };
       idt.itens[k] = a;
       var sz = mapa.getSize();
-      idt.popup = L.popup({ maxWidth: Math.min(380, sz.x - 36), minWidth: Math.min(270, sz.x - 50), maxHeight: Math.round(sz.y * 0.5), className: 'pop-idt',
+      idt.popup = L.popup({ maxWidth: Math.min(380, sz.x - 36), minWidth: Math.min(270, sz.x - 50), maxHeight: Math.round(sz.y * 0.5), className: 'pop-idt', pane: 'consultaFixa', autoPan: false,
         autoPanPaddingTopLeft: L.point(10, 56), autoPanPaddingBottomRight: L.point(10, 16) }).setLatLng([c[1], c[0]]);
       if (!enorme) { enquadrar(a); }
       idt.popup.setContent('<div class="idt"></div>').openOn(mapa);
