@@ -673,6 +673,7 @@ button,input,textarea,label.btn{font:inherit}
 header{position:fixed;top:0;left:0;right:0;height:50px;background:#1f2b22;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:1000}
 header b{font-size:17px;letter-spacing:.2px}header small{opacity:.7}#rede{margin-left:auto;font-size:12px;padding:3px 8px;border-radius:10px}
 #rede.on{background:#2e8b57}#rede.off{background:#b45309}
+#b-atualizar{margin-left:auto;min-height:34px;background:#c2410c;border:0;color:#fff;font-weight:700;padding:0 12px;border-radius:10px;white-space:nowrap}#b-atualizar[disabled]{opacity:.6}#rede{margin-left:0}@media(max-width:430px){header{gap:7px;padding:0 9px}header b{font-size:15px}#b-atualizar{padding:0 9px;font-size:13px}#rede{font-size:11px;padding:3px 6px}}
 nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-top:1px solid #d6d3d1;display:flex;z-index:1000}
 nav button{flex:1;border:0;background:none;font-size:13px;color:#57534e;padding-top:6px}nav button.ativa{color:#c2410c;font-weight:700;box-shadow:inset 0 3px 0 #c2410c}
 .vista{position:fixed;top:50px;bottom:60px;left:0;right:0;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}.vista.ativa{display:block}
@@ -765,7 +766,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 </style>
 </head>
 <body>
-<header><b>Raio-X da Terra</b><small id="versao"></small><span id="rede"></span></header>
+<header><b>Raio-X da Terra</b><small id="versao"></small><button id="b-atualizar" type="button" title="Verificar se há versão nova e atualizar">Atualizar</button><span id="rede"></span></header>
 
 <section id="v-mapa" class="vista ativa">
   <div id="mapa"></div>
@@ -900,7 +901,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.3.2';
+  R.VERSAO = '0.3.3';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -3640,6 +3641,51 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
   window.addEventListener('online', rede); window.addEventListener('offline', rede); rede();
   try { var v = localStorage.getItem('raiox.versao'); if (v && v !== R.VERSAO) { aviso('App atualizado para a versão ' + R.VERSAO + '.'); } localStorage.setItem('raiox.versao', R.VERSAO); } catch (e) { /* nada */ }
   $('versao').textContent = 'v' + R.VERSAO;
+  // ------------------------------------------------------------ atualizar
+  var URL_PUBLICADA = 'https://reprogenagenda-rgb.github.io/raio-x-da-terra/';
+  function compararVersao(a, b) {
+    var pa = String(a).split('.'), pb = String(b).split('.'), i, na, nb;
+    for (i = 0; i < Math.max(pa.length, pb.length); i++) {
+      na = parseInt(pa[i], 10) || 0; nb = parseInt(pb[i], 10) || 0;
+      if (na !== nb) { return na > nb ? 1 : -1; }
+    }
+    return 0;
+  }
+  function irParaPublicada(versaoNova) {
+    // Navegar nao apaga o localStorage: os dados salvos continuam no aparelho.
+    var destino = URL_PUBLICADA + '?v=' + encodeURIComponent(versaoNova || R.VERSAO) + '&t=' + Date.now();
+    aviso(versaoNova ? 'Nova versão v' + versaoNova + ' encontrada. Atualizando…' : 'Abrindo a versão publicada…', 6000);
+    setTimeout(function () { location.href = destino; }, 700);
+  }
+  $('b-atualizar').onclick = function () {
+    var bt = $('b-atualizar'), rotulo = bt.textContent, doArquivo = location.protocol === 'file:';
+    if (!navigator.onLine) { aviso('Sem internet: não dá para verificar atualização agora. O app segue funcionando offline.', 5000); return; }
+    bt.disabled = true; bt.textContent = 'Verificando…';
+    function restaurar() { bt.disabled = false; bt.textContent = rotulo; }
+    function falhou() {
+      restaurar();
+      if (doArquivo) { irParaPublicada(null); return; }
+      aviso('Não consegui verificar a atualização agora. Confira a internet e tente de novo.', 5000);
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', URL_PUBLICADA + '?verificar=' + Date.now(), true);
+      try { xhr.setRequestHeader('Cache-Control', 'no-cache'); } catch (e) { /* segue sem o cabecalho */ }
+      xhr.timeout = 15000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        if (xhr.status < 200 || xhr.status >= 300 || !xhr.responseText) { falhou(); return; }
+        var m = /R\.VERSAO\s*=\s*'([0-9]+(?:\.[0-9]+)*)'/.exec(xhr.responseText);
+        if (!m) { falhou(); return; }
+        if (compararVersao(m[1], R.VERSAO) > 0) { irParaPublicada(m[1]); return; }
+        restaurar();
+        aviso('Você já está na versão mais recente (v' + R.VERSAO + ').', 5000);
+      };
+      xhr.onerror = falhou;
+      xhr.ontimeout = falhou;
+      xhr.send();
+    } catch (e) { falhou(); }
+  };
   modo('padrao');
   iniciarGps();
   desenharPontos(); desenharFotos();
