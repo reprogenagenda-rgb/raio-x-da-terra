@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../index.html'),'utf8');
+const source=html.slice(html.indexOf('  function pontoRapido('),html.indexOf("  $('off-point').onclick="));
+assert(source.includes('function gravarBatida'));
+let data=Array.from({length:300},(_,id)=>({id})),full=false;
+const ctx=vm.createContext({CH_PONTOS:'p',lerLS:()=>data,gravarLS:(k,v)=>{if(full)return false;data=v;return true;}});
+vm.runInContext(html.slice(html.indexOf('function pontoValido('),html.indexOf('function verticesValidos('))+source,ctx);
+const g={lon:-47.44,lat:-1.77,prec:4,quando:100000};
+for(const bad of [null,{...g,prec:26},{...g,quando:0},{...g,lon:NaN}])assert.equal(ctx.pontoRapido(bad,100001,'A'),null);
+const p=ctx.pontoRapido(g,100001,'A');assert.equal(p.nome,'A');assert(ctx.gravarBatida(p));assert.equal(data.length,301);assert.equal(data[300].id,299);full=true;assert.equal(ctx.gravarBatida(p),false);assert.equal(data.length,301);console.log('GPS e armazenamento simulados OK');
