@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const h=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../index.html'),'utf8'),scripts=[...h.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+scripts.forEach(src=>new vm.Script(src));
+const ctx=vm.createContext({console,Math,Date,setTimeout,clearTimeout});ctx.window=ctx;ctx.self=ctx;for(let i of [1,2])vm.runInContext(scripts[i],ctx);
+ctx.G=ctx.RAIOX.GEO;ctx.tipoMed='area';ctx.estado={vertices:[]};ctx.mapa={distance:(a,b)=>ctx.G.distM(a[0],a[1],b[0],b[1])};ctx.gpsMed=null;
+const ui=scripts[3],start=ui.indexOf('  function regular()'),end=ui.indexOf('  function gpsDist()',start);
+vm.runInContext(ui.slice(start,end),ctx);
+const G=ctx.G,z=G.zona(-47.44),o=G.utm(-47.44,-1.77,z),p=(x,y)=>G.utmInv(o[0]+x,o[1]+y,z),square=[p(0,0),p(100,0),p(100,100),p(0,100)];
+assert(ctx.validaArea(square));assert(Math.abs(G.areaGeom({type:'Polygon',coordinates:[[...square,square[0]]]})-1)<.0001);
+assert(!ctx.validaArea([square[0],square[2],square[1],square[3]]));
+console.log('square 1 ha and self-intersection validation pass');
+for(const t of ['retangulo','quadrado']){ctx.tipoMed=t;ctx.estado.vertices=[p(0,0),p(100,0),p(30,50)];const g=ctx.geoAtual(),ha=G.areaGeom(g);assert(Math.abs(ha-(t==='retangulo'?.5:1))<.0001);console.log(t,ha);}
+ctx.tipoMed='retangulo';ctx.estado.vertices=[p(0,0),p(0,0),p(30,50)];assert.equal(ctx.geoAtual(),null);
+ctx.tipoMed='area';
+const repeated=ctx.validaArea([square[0],square[1],square[1],square[2],square[3]]);
+ctx.tipoMed='linha';ctx.estado.vertices=[square[0],square[0]];
+const zero=!!ctx.geoAtual();
+ctx.estado.vertices=square.slice(0,2);assert.equal(ctx.geoAtual().type,'LineString');
+assert.deepEqual({repeated,zero},{repeated:false,zero:false});
+console.log('Geometria OK');
