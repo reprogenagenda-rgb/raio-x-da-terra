@@ -1,7 +1,1 @@
-{
-  "version": "0.5.2",
-  "changes": [
-    "Painel CAR independente da rotação e da escala do mapa",
-    "Melhoria de leitura e rolagem em celulares"
-  ]
-}
+{"version":"0.6.0","changes":["Editor de medidas imersivo com vértices arrastáveis","Validação de geometrias, histórico de edição e rascunho local","Backup local de propriedades e medidas","Atualização por manifesto JSON e abertura offline da versão em cache"]}
