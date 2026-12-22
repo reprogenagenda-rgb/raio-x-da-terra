@@ -1,9 +1,13 @@
-# Raio-X da Terra — Campo 0.14.1
+# Raio-X da Terra — Campo 0.15.0
 
 Aplicativo de campo para consultas territoriais por GPS.
 
 - [Aplicativo web oficial](https://reprogenagenda-rgb.github.io/raio-x-da-terra/)
 - [APK Android de teste 0.3.1](https://github.com/reprogenagenda-rgb/raio-x-da-terra/releases/tag/android-v0.3.1) — abre a versão web atualizada, sem reinstalação.
+
+## Novidades 0.15.0
+
+- O botão do olho tira as cores e deixa só o limite do imóvel, em linha fina.
 
 ## Novidades 0.14.1
 
