@@ -11,7 +11,7 @@ if(html.includes('var CH_CAMINHO'))part('  var CH_CAMINHO','  function pontoTril
 part("  $('b-trilha').onclick","  $('b-trilha-analisar').onclick");
 part('  function temRascunho','  function limparRascunho');
 c.todosUsos=f=>f([]);part("  $('b-exportar').onclick","  $('b-exportar-kml').onclick");
-part(html.includes('function pendenciaCampo')?'  function pendenciaCampo':"  $('med-backup').onclick",'  var sairRasc');
+part(html.includes('function pendenciaCampo')?'  function pendenciaCampo':"  $('med-backup').onclick",'  function pontoRapido');
 let pts=[[1,1],[1.001,1],[1.002,1.002]]
 db.t=JSON.stringify(Array.from({length:31},(_,id)=>({id,pontos:pts})));
 dom['b-trilha'].onclick();c.estado.trilha.pontos=pts;full=true;dom['b-trilha'].onclick();

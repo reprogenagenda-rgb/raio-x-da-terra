@@ -1,5 +1,5 @@
 const prefix = 'raiox-terra-' + self.registration.scope;
-const cacheName = prefix + '0.15.0-1';
+const cacheName = prefix + '0.15.1-1';
 const files = ['./','./index.html','./install.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const urls = files.map(path => new URL(path, self.registration.scope).href);
 const entry = urls[1];

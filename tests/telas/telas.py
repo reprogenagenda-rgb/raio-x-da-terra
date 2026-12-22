@@ -1,0 +1,100 @@
+"""Testes de tela: usa o app como uma pessoa usaria, num celular simulado.
+Uso: python3 tests/telas/telas.py        (precisa de: pip install playwright pyshp, e do Chrome)
+Outra cópia do app: APP=/pasta python3 tests/telas/telas.py"""
+import re
+from base import *
+
+LISTA = dict(re.findall(r'^- (E\d+) (.+)$', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ESSENCIAIS.md'), encoding='utf-8').read(), re.M))
+FEITO, FALHAS = {}, []
+def ok(cod, valor, info=''):
+    FEITO[cod] = FEITO.get(cod, True) and bool(valor)
+    if not valor: FALHAS.append(cod); print('FALHA', cod, LISTA.get(cod, '?'), '|', str(info)[:300])
+
+async def main():
+    url = servidor(); er = []; B = Bases()
+    async with async_playwright() as p:
+        b = await navegador(p); g = await aparelho(b, B, url, er)
+        esp = g.wait_for_timeout; txt = g.inner_text
+        ls = lambda k: g.evaluate("k=>JSON.parse(localStorage.getItem('raiox.v1.'+k)||'null')", k)
+        aba = lambda n: g.click('nav >> text=' + n)
+        async def fecha(sel): await g.evaluate("s=>{let e=document.querySelector(s);e&&e.click()}", sel)
+        async def cores(): return await g.evaluate("()=>{let o={};document.querySelectorAll('.leaflet-pane path').forEach(p=>{let c=p.getAttribute('stroke');o[c]=(o[c]||0)+1});return o}")
+        async def copia(sel): await g.evaluate("navigator.clipboard.writeText('vazio')"); await g.click(sel); await esp(250); return await g.evaluate('navigator.clipboard.readText()')
+        async def toque(x, y): await g.evaluate("p=>RAIOX.ui.identificar(p[1],p[0])", [X+x, Y+y]); await g.wait_for_selector('.faixa .idt-bt', timeout=20000); await esp(700)
+        async def resultado(): await g.wait_for_selector('#resultado .rsec', timeout=60000); await g.wait_for_selector('#progresso', state='hidden'); await esp(500)
+        async def limpa_toque(): await g.evaluate("RAIOX.ui.mapa.closePopup()"); await fecha('[data-tema=tudo]'); await esp(200)
+
+        # ---- abrir e buscar
+        ok('E01', await g.is_visible('#i-busca') and await g.is_visible('#b-aqui') and await g.is_visible('label:has(#i-arq)') and not er, er)
+        await g.fill('#i-busca', CAR); await g.click('#b-busca'); await resultado(); ok('E02', CAR in await g.evaluate("RAIOX.ui.estado.atual.entrada.origem") and await g.is_visible('.sit'))
+        await aba('Mapa'); await fecha('#b-recolher') if not await g.is_visible('#i-busca') else None
+        await g.fill('#i-busca', '-1.895, -47.29'); await g.click('#b-busca'); await esp(500); ok('E03', await g.is_visible('#b-anal-ponto') and '47' in await txt('#ponto-info')); await fecha('#modo-ponto .cancelar')
+        await g.set_input_files('#i-arq', kml()); await esp(900); t = await txt('#modo-conferir'); ok('E04', '1 área' in t and '1 ponto' in t and await g.is_visible('#cf-ok'), t)
+        await g.click('#cf-campo'); await esp(300); ok('E05', [x['nome'] for x in await ls('pontos')] == ['Porteira']); await g.click('#cf-x')
+
+        # ---- resultado
+        await g.set_input_files('#i-arq', zip_car()); await esp(1200); await g.click('#cf-ok'); await resultado()
+        await g.click('.rsec[data-sec=fund] .rs-h'); await g.click('.rsec[data-sec=uso] .rs-h'); await esp(300)
+        ok('E06', await g.is_visible('.sit') and await g.is_visible('.ess') and await g.evaluate("document.querySelectorAll('.rs-h[aria-expanded=true]').length") == 1)
+        t = await txt('#uso-bloco'); ok('E07', all(n in t for n in ('Reserva Legal', 'APP', 'Vegetação nativa', 'Área consolidada')) and re.search(r'Reserva Legal\s+7\d,\d\d ha', t), t[:300])
+        ok('E13', await copia('#uso-bloco button.copcar') == CAR); n = len(g.context.pages); v = await copia('#uso-bloco a[data-copcar]'); await esp(400); ok('E13', v == CAR and len(g.context.pages) == n + 1)
+        for q in g.context.pages[1:]: await q.close()
+        await g.bring_to_front(); await g.click('.rsec[data-sec=docs] .rs-h') if await g.query_selector('.rsec[data-sec=docs]') else None
+        async with g.expect_download() as d: await fecha('[data-acao=kml]')
+        ok('E09', (await d.value).suggested_filename.endswith('.kml')); await fecha('[data-acao=relatorio]'); await g.wait_for_function("document.body.innerText.includes('Ficha fundiária')", timeout=30000); ok('E08', True); await fecha('#dlg-fechar')
+
+        # ---- mapa
+        await g.click('[data-acao=mapa]'); await esp(700); await fecha('#leg-bt') if 'Cores' in await txt('#leg-bt') else None; await esp(200); c0 = await cores()
+        ok('E16', c0.get('#ef4444') or any(k in c0 for k in ('#dc2626', '#f43f5e')), c0)
+        await g.click('[data-lg=cons]'); await esp(150); c1 = await cores(); await g.click('[data-lg=cons]'); await esp(150); ok('E14', c0.get('#d97706') and not c1.get('#d97706') and await cores() == c0, [c0, c1])
+        await fecha('#b-camadas'); await g.click('[data-so=rl]'); await esp(150); c2 = await cores(); await g.click('[data-so="*"]'); await esp(150); ok('E15', c2.get('#15803d') and not c2.get('#0284c7') and await cores() == c0, c2); await fecha('#cam-fechar')
+        await g.click('#b-olho'); await esp(200); c3 = await cores(); await g.click('#b-olho'); await esp(200); ok('E17', set(c3) <= {'#000', '#fff', '#60a5fa'} and c3.get('#000') and await cores() == c0, c3); await fecha('#b-sair-cheia'); await esp(300)
+        await toque(.0075, .005); ok('E11', len(await txt('.faixa')) > 30); ok('E12', await copia('.faixa .copcar') == CAR); await g.click('[data-idt=mais]'); await esp(500); ok('E11', await g.query_selector('.idt-item')); await limpa_toque()
+        await g.click('[data-tema=amb]'); await esp(2500); a = await txt('#leg-uso'); await g.click('[data-tema=fund]'); await esp(2500); f = await txt('#leg-uso'); ok('E18', len(a) > 5 and len(f) > 5 and a != f, [a, f]); await g.click('[data-tema=tudo]')
+        await g.evaluate("()=>{let u=RAIOX.ui;u.estado.rotacao=40}"); await fecha('#b-norte'); ok('E20', await g.evaluate("RAIOX.ui.estado.rotacao") == 0)
+        await aba('Consultas'); await esp(300); n = len(await ls('consultas')); await g.evaluate("document.querySelectorAll('#hist-lista [data-abrir]')[0].click()"); await esp(600); ok('E10', n == 2 and await g.is_visible('#resultado .sit'), n)
+
+        # ---- fazendas
+        await aba('Fazendas'); await g.fill('#np-nome', 'Provisória'); await g.click('#b-nova-prop'); await esp(200); tem = 'Provisória' in await txt('#props-lista'); await g.click('[data-del-faz]'); await esp(300); ok('E21', tem and await ls('propriedades') == [], await ls('propriedades'))
+        await aba('Mapa'); await toque(.0075, .005); await g.click('[data-idt=mais]'); await esp(400); await g.evaluate("document.querySelector('[data-idt=salvarprop]').click()"); await g.fill('#sv-nova', 'Fazenda Teste'); await g.fill('#sv-dono', 'Dono Fictício'); await g.click('#sv-ok'); await esp(400)
+        ps = await ls('propriedades'); ok('E22', len(ps) == 1 and ps[0]['itens'][0]['codigo'] == CAR and ps[0]['proprietario'] == 'Dono Fictício', ps)
+        await aba('Resultado'); await g.click('.acoes [data-uso-salvar]'); await esp(700); ok('E23', not await g.is_visible('#uso-box') and 'Fazenda Teste' in await txt('#aviso'), await txt('#aviso')); await esp(1500)
+
+        # ---- medidas
+        async def risca(ps):
+            for x, y in ps: await g.mouse.click(x, y); await esp(320)
+        info = lambda: txt('#med-top-info'); TR = ((120, 300), (260, 300), (260, 420))
+        await aba('Medidas'); await g.click('#b-nova-medida'); await esp(500); await risca(TR); i0 = await info(); await g.click('#b-medir-desfazer'); i1 = await info(); await fecha('#med-mais'); await fecha('#med-refazer'); i2 = await info(); await fecha('#b-medir-limpar'); i3 = await info()
+        ok('E28', ' ha' in i0 and i1 != i0 and i2 == i0 and 'começar' in i3, [i0, i1, i2, i3])
+        await risca(TR); await esp(500); g.perguntas.clear(); rasc = await ls('rascunho.medicao'); await g.evaluate("window.dispatchEvent(new Event('pagehide'))"); await g.reload(); await esp(900); await aba('Medidas'); await esp(300); v = await g.is_visible('#med-recuperar'); await g.click('#med-recuperar'); await esp(500); ok('E32', rasc and v and await info() == i0, [v, await info(), i0])
+        await g.click('#med-proximo'); await esp(300); await g.fill('#sv-nome', 'Pasto novo'); await g.select_option('#sv-prop', index=1); await g.click('#sv-ok'); await esp(500); m = await ls('medidas'); ok('E29', len(m) == 1 and m[0]['nome'] == 'Pasto novo' and 'Pasto novo' in await txt('#medidas-lista') and m[0]['propriedadeId'] == ps[0]['id'], m)
+        await g.click('[data-med-ver]'); await esp(400); ok('E29', (await cores()).get('#ffb51e')); await aba('Medidas'); await g.click('text=Editar forma'); await esp(700); r = await g.evaluate("(()=>{let e=document.querySelectorAll('.rx-vertex')[0].getBoundingClientRect();return [e.x+e.width/2,e.y+e.height/2]})()")
+        await g.mouse.move(*r); await g.mouse.down(); await g.mouse.move(r[0]-25, r[1]+15, steps=5); await g.mouse.up(); await esp(400); await g.click('#med-proximo'); await esp(500); m2 = await ls('medidas'); ok('E30', len(m2) == 1 and abs(m2[0]['area_ha'] - m[0]['area_ha']) > .001 and m2[0].get('atualizado'), m2)
+        await g.click('[data-abrir-med=retangulo]'); await esp(400); await risca(((120, 300), (260, 300), (260, 380))); a = await info(); g.perguntas.clear(); await g.click('#med-sair'); await esp(400); ok('E31', any('Sair da edição' in x for x in g.perguntas) and await g.is_visible('#v-medidas') and await ls('rascunho.medicao') is None, g.perguntas)
+        await g.click('[data-abrir-med=linha]'); await esp(400); await risca(TR[:2]); l = await info(); await g.click('#med-sair'); await esp(300); await g.click('[data-abrir-med=ponto]'); await esp(400); await risca(TR[:1]); q = await info(); await g.click('#med-sair'); await esp(300); ok('E33', 'Retângulo' in a and (' ha' in a or 'm²' in a) and '2 ponto' in l and '47' in q, [a, l, q])
+        await g.click('[data-abrir-med=gps]'); await esp(400); await g.click('#gps-iniciar')
+        for k in range(1, 5): await g.context.set_geolocation({'latitude': Y+.005+k*.0004, 'longitude': X+.01, 'accuracy': 5}); await esp(500)
+        s1 = await txt('#gps-status'); await g.click('#gps-pausar'); s2 = await txt('#gps-status'); await g.click('#gps-pausar'); await g.click('#gps-finalizar'); await esp(200); s3 = await txt('#gps-status'); ok('E34', 'gravando' in s1 and 'pausado' in s2 and 'finalizado' in s3 and not await g.is_disabled('#med-proximo'), [s1, s2, s3]); await g.click('#med-sair'); await esp(300)
+
+        # ---- cartão da fazenda e uso salvo
+        await aba('Fazendas'); await esp(200); t = await txt('#props-lista'); ok('E24', all(x in t for x in ('Uso da terra', CAR, 'Dono Fictício', 'Pasto novo')), t); await g.click('[data-ver-faz]'); await esp(1100); c = await cores(); ok('E25', c.get('#0284c7') and c.get('#28d9e8'), c)
+        await g.evaluate("localStorage.removeItem('raiox.v1.consultas')"); await g.reload(); await esp(900); await g.evaluate("Object.defineProperty(navigator,'onLine',{get:()=>false,configurable:true})"); await aba('Consultas'); await g.click('[data-uabrir]'); await esp(1000); ok('E26', await g.evaluate("RAIOX.ui.estado.atual.uso.feicoes.length") == 4)
+        await g.reload(); await esp(900); B.area = 300.0; B.atualizado = '2031-02-01T00:00:00Z'; await aba('Consultas'); await g.click('#usos-conferir'); await esp(2500); t = await txt('#usos-lista'); ok('E27', 'O CAR mudou' in t and '01/02/2031' in t and '300,00' in t, t)
+
+        # ---- desenho, campo e dados
+        await aba('Mapa'); await fecha('#mais-op summary'); await fecha('#b-desenhar'); await risca(((120, 250), (260, 250), (260, 380))); await g.click('#b-anal-area'); await resultado(); ok('E19', 'desenhada' in (await ls('consultas'))[0]['entrada']['origem'])
+        await aba('Campo'); n = len(await ls('pontos')); await g.click('#campo-bater'); await esp(400); ok('E35', len(await ls('pontos')) == n + 1)
+        await g.click('[data-ck][data-v=sim] >> nth=0'); await g.fill('#notas', 'Cerca caída'); await esp(200); await g.reload(); await esp(900); ok('E36', 'Cerca caída' in json.dumps(await ls('notas'), ensure_ascii=False) and 'sim' in json.dumps(await ls('vistoria')))
+        await aba('Consultas')
+        async with g.expect_download() as d: await g.click('#b-exportar')
+        j = json.load(open(await (await d.value).path(), encoding='utf-8')); ok('E37', len(j['usosDaTerra']) == 1 and j['propriedades'] and j['medidas'] and j['pontos'])
+        await g.click('#nv-det summary'); await g.fill('#nv-login', 'alguem'); await g.fill('#nv-senha', 'qualquer-coisa'); await g.click('#nv-form [type=submit]'); await esp(800); ok('E39', 'não respondeu' in await txt('#nv-erro'), await txt('#nv-erro'))
+        await aba('Medidas')
+        async with g.expect_download() as d: await g.click('#med-backup')
+        j = json.load(open(await (await d.value).path(), encoding='utf-8')); ok('E38', j['formato'] == 'raiox-terra-backup' and j['propriedades'] and j['medidas'])
+        a = await g.evaluate("JSON.stringify(['propriedades','medidas','pontos','notas'].map(k=>localStorage.getItem('raiox.v1.'+k)))"); await g.evaluate("localStorage.setItem('raiox.versao','\"0.1.0\"')"); await g.reload(); await esp(900); ok('E40', a == await g.evaluate("JSON.stringify(['propriedades','medidas','pontos','notas'].map(k=>localStorage.getItem('raiox.v1.'+k)))"))
+        ok('E01', not er, er); await b.close()
+    for c in LISTA:
+        if c not in FEITO: FALHAS.append(c); print('SEM TESTE', c, LISTA[c])
+    print('%d de %d itens essenciais funcionando' % (sum(FEITO.get(c, False) for c in LISTA), len(LISTA))); sys.exit(1 if FALHAS else 0)
+asyncio.run(main())
