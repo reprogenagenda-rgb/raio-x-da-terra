@@ -1,1 +1,1 @@
-{"version":"0.7.0","changes":["Uso da terra declarado no CAR: Reserva Legal, APP, vegetação nativa e área consolidada","Conferência automática com o desmatamento PRODES","Busca do CAR continua pela cópia do ITERPA quando o SICAR cai"]}
+{"version":"0.7.1","changes":["Lê o ZIP real do CAR: código, módulos fiscais, área líquida e nascentes","Regra de Reserva Legal correta para imóveis de até 4 módulos","Mostra a APP a recompor indicada no próprio CAR"]}

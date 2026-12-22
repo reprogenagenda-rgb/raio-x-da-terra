@@ -1,4 +1,4 @@
-# Raio-X da Terra — Campo 0.7.0
+# Raio-X da Terra — Campo 0.7.1
 
 Aplicativo de campo para consultas territoriais por GPS.
 

@@ -32,5 +32,14 @@ assert.throws(()=>USO.importar(ab(Buffer.from('nada de zip aqui, so texto comum'
 const rnd=Buffer.from(Array.from({length:70000},(_,i)=>(i*7919^(i>>3))&255)),txt=Buffer.from('Reserva Legal APP '.repeat(9000));
 for(const d of [rnd,txt,Buffer.from('a')])for(const op of [{level:0},{level:1},{level:9},{strategy:zlib.constants.Z_FIXED}])assert(Buffer.compare(Buffer.from(USO.inflar(new Uint8Array(zlib.deflateRawSync(d,op)),d.length)),d)===0);
 assert.equal(USO.grupo('Curso d’água natural de até 10 metros'),'hid');assert.equal(USO.grupo('ARL Averbada'),'rl');assert.equal(USO.grupo('AREA_CONSOLIDADA'),'cons');
+// formato real do portal: código em "recibo", módulos em "modfiscais", um ZIP por tema, nascente em MULTIPOINT (dados fictícios)
+{const dbf2=rows=>{const f=[['recibo',60],['modfiscais',12],['tema',90]],rec=163,c=Buffer.alloc(32+96+1);c[0]=3;c.writeUInt32LE(rows.length,4);c.writeUInt16LE(c.length,8);c.writeUInt16LE(rec,10);f.forEach(([n,t],i)=>{c.write(n,32+32*i);c.write('C',43+32*i);c[48+32*i]=t;});c[128]=13;return Buffer.concat([c,...rows.map(t=>{const b=Buffer.alloc(rec,' ');b.write(A,1);b.write('3.5206',61);b.write(t,73,'utf8');return b;})]);};
+const pt=p(10,10),m=Buffer.alloc(100+8+56);m.writeUInt32BE(9994,0);m.writeUInt32BE(1,100);m.writeUInt32BE(28,104);m.writeUInt32LE(8,108);m.writeUInt32LE(1,144);m.writeDoubleLE(pt[0],148);m.writeDoubleLE(pt[1],156);
+const t2=(n,ts,ps)=>[n+'.zip',zip([[n+'.shp',ps?shp(ps):m],[n+'.dbf',dbf2(ts)]])];
+const Z2=zip([t2('Area_do_Imovel',['Área do Imovel','Área Líquida do Imóvel'],[[ret(0,0,400,250)],[ret(0,0,380,250)]]),t2('Reserva_Legal',['Reserva Legal Proposta','Área de Reserva Legal Total'],[[ret(0,0,152,250)],[ret(0,0,152,250)]]),
+ t2('Area_de_Preservacao_Permanente',['APP Total','Área de Preservação Permanente a Recompor de Rios até 10 metros'],[[ret(0,0,40,250)],[ret(0,0,20,250)]]),t2('MARCADORES_Area_de_Preservacao_Permanente',["Nascente ou olho d'água perene"],null)]);
+const i2=USO.importar(ab(Z2),A);assert.equal(i2.codigo,A);assert.equal(i2.semCodigo,false);assert.equal(i2.mf,3.5206);assert.throws(()=>USO.importar(ab(Z2),B),/outro imóvel/);
+const c2=USO.calcular(i2,USO.perimetro(i2),{mf:i2.mf});perto(c2.total_ha,10);perto(G.areaPolys(G.projPolys(G.polys(USO.perimetro(i2)),23))/1e4,10);perto(c2.liquida_ha,9.5);perto(c2.rl_ha,3.8);perto(c2.rl_pct,40,.01);perto(c2.app_recompor,.5);assert.equal(c2.nascentes,1);
+assert(c2.alertas.some(a=>/art\. 67/.test(a.t)));assert(!c2.alertas.some(a=>/80% em área/.test(a.t)));assert(c2.alertas.some(a=>/APP a recompor/.test(a.t)));}
 if(process.env.GRAVAR_ZIP)fs.writeFileSync(process.env.GRAVAR_ZIP,Z);
 console.log('Uso da terra: ZIP, shapefile, áreas, cruzamentos e recusas OK');
