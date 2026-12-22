@@ -41,5 +41,12 @@ const Z2=zip([t2('Area_do_Imovel',['Área do Imovel','Área Líquida do Imóvel'
 const i2=USO.importar(ab(Z2),A);assert.equal(i2.codigo,A);assert.equal(i2.semCodigo,false);assert.equal(i2.mf,3.5206);assert.throws(()=>USO.importar(ab(Z2),B),/outro imóvel/);
 const c2=USO.calcular(i2,USO.perimetro(i2),{mf:i2.mf});perto(c2.total_ha,10);perto(G.areaPolys(G.projPolys(G.polys(USO.perimetro(i2)),23))/1e4,10);perto(c2.liquida_ha,9.5);perto(c2.rl_ha,3.8);perto(c2.rl_pct,40,.01);perto(c2.app_recompor,.5);assert.equal(c2.nascentes,1);
 assert(c2.alertas.some(a=>/art\. 67/.test(a.t)));assert(!c2.alertas.some(a=>/80% em área/.test(a.t)));assert(c2.alertas.some(a=>/APP a recompor/.test(a.t)));}
+// toque: o que é e o que se pede
+{const pe=USO.pendencias(imp.feicoes,[{type:'Polygon',coordinates:[ret(140,0,200,100)]}],.26),id=x=>pe.find(q=>q.id===x);
+perto(id('rl_cons').ha,1);perto(id('rl_desm').ha,.2);perto(id('cons_desm').ha,.6);assert(!id('app_desm'));
+for(const x of pe)assert(G.dentro(G.pontoDentro(x.geom),G.polys(x.geom)),x.id);
+const em=(x,y)=>{const c=p(x,y);return Array.from(USO.noPonto(imp.feicoes,pe,c[0],c[1],5,r)).map(k=>k.chave).join();};
+assert.equal(em(20,50),'app,rl,veg');assert.equal(em(75,75),'veg');assert.equal(em(150,50),'rl_desm,rl_cons,cons_desm,rl,cons');assert.equal(em(300,200),'cons');assert.equal(em(-50,-50),'');
+for(const g of USO.GRUPOS)assert(USO.TEXTO[g.id]);for(const c of ctx.RAIOX.CAMADAS)if(!/Terra indígena em estudo/.test(c.tema))assert(ctx.RAIOX.explicar(c.tema),c.tema);}
 if(process.env.GRAVAR_ZIP)fs.writeFileSync(process.env.GRAVAR_ZIP,Z);
 console.log('Uso da terra: ZIP, shapefile, áreas, cruzamentos e recusas OK');

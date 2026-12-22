@@ -764,7 +764,7 @@ select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;
 .prop-sub{font-size:13px;color:#44403c;margin-top:4px;overflow-wrap:anywhere}
 #impressao{display:none}
 @media print{html,body{height:auto;background:#fff}body>*{display:none!important}body>#impressao{display:block!important}}
-.usobloco table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.usobloco th,.usobloco td{text-align:left;padding:7px 4px;border-bottom:1px solid #e7e5e4}.usobloco td:nth-child(n+2),.usobloco th:nth-child(n+2){text-align:right;white-space:nowrap}.usobloco .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}.usoal{list-style:none;padding:0;margin:8px 0}.usoal li{border-left:4px solid;padding:6px 10px;margin:6px 0;background:#f7f5ef;border-radius:0 8px 8px 0;font-size:14px}.usobloco a.btn{display:flex;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;color:#1c1917;background:#fff;align-items:center;justify-content:center;text-decoration:none}</style>
+#leg-uso{position:absolute;left:10px;top:52px;z-index:500;background:rgba(255,255,255,.93);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.65;box-shadow:0 1px 5px rgba(0,0,0,.3);max-width:46%;pointer-events:none}#leg-uso[hidden]{display:none}#leg-uso span{display:block}#leg-uso button{pointer-events:auto;border:0;background:none;font-weight:700;font-size:12.5px;padding:4px 0;min-height:32px;width:auto}#leg-uso i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}body.idt-aberto #leg-uso{display:none}.uso-tit{font-weight:700;font-size:12.5px!important;color:#57534e;margin:10px 0 4px!important}.uso-card{border-left:5px solid;background:#fafaf9;border-radius:0 8px 8px 0;padding:7px 10px;margin:6px 0;cursor:pointer;font-size:14px}.uso-card.sel{background:#fff7ed}.uso-card p,.idt-ex p{margin:4px 0 0!important;font-size:13.5px;line-height:1.4}.uso-card small{color:#57534e}.idt-ex{margin-top:6px}.usover{min-height:38px;margin-top:6px;padding:0 12px;width:auto;font-size:13.5px}.usobloco table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.usobloco th,.usobloco td{text-align:left;padding:7px 4px;border-bottom:1px solid #e7e5e4}.usobloco td:nth-child(n+2),.usobloco th:nth-child(n+2){text-align:right;white-space:nowrap}.usobloco .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}.usoal{list-style:none;padding:0;margin:8px 0}.usoal li{border-left:4px solid;padding:6px 10px;margin:6px 0;background:#f7f5ef;border-radius:0 8px 8px 0;font-size:14px}.usobloco a.btn{display:flex;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;color:#1c1917;background:#fff;align-items:center;justify-content:center;text-decoration:none}</style>
 <style>[hidden]{display:none!important}header{background:#124326}nav{height:64px}nav button{font-size:12px;padding:7px 2px;min-width:0}nav button.ativa{color:#174a2e;background:#edf6ee;box-shadow:inset 0 3px 0 #e9a91e}
 .vista{bottom:64px}.prim,#b-atualizar{background:#f4ae24!important;color:#17221a!important;font-weight:700}.rx-tools{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.rx-tools button{flex:1;min-height:42px;padding:6px;font-weight:700;font-size:13px}.rx-tools button.ativa{background:#f4ae24;border-color:#d28e17;color:#17221a}.rx-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rx-entry button{min-height:64px}.rx-car{border-top:1px solid #e3e7de;padding:10px 0;overflow-wrap:anywhere}.rx-total{padding:10px;border-radius:10px;background:#e8f3e9;margin:8px 0;font-weight:700}.rx-vertex{background:white;border:2px solid #b87315;border-radius:50%;text-align:center;color:#14351c;font-size:11px;font-weight:bold;line-height:20px}.rx-label{background:#18281d;color:white;padding:3px 5px;border-radius:5px;white-space:nowrap;width:max-content!important}.sheet{max-height:55%;overflow:auto}.sheet.min{overflow:hidden}.rx-map-note{font-size:12px;color:#3e4b40}#gps-status{font-weight:700}#sv-car-prev{background:#e8f3e9;padding:10px;overflow-wrap:anywhere}
 @media(min-width:720px) and (orientation:landscape){.sheet{max-width:450px;right:auto;width:44%;max-height:84%}.rx-entry{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -822,7 +822,8 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
 <section id="v-mapa" class="vista ativa">
   <div id="mapa"></div>
   <div id="med-top"><button id="med-sair" aria-label="Sair da medição">✕</button><div id="med-top-info" aria-live="polite"></div><button id="med-proximo" class="prim">Concluir</button></div>
-  <span id="gps" class="gps off">GPS buscando…</span>
+  <div id="leg-uso" hidden></div>
+<span id="gps" class="gps off">GPS buscando…</span>
   <div class="fabs"><button id="b-norte" hidden aria-label="Voltar ao norte" title="Voltar ao norte"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><g id="agulha"><path fill="#cc342c" d="M18 2 24 20 18 17 12 20Z"/><path fill="#254c3d" d="M18 34 12 20 18 17 24 20Z"/></g><circle cx="18" cy="18" r="2" fill="white"/></svg></button><button id="b-centro" title="Centralizar no GPS" aria-label="Centralizar no GPS">◎</button>
     <button id="b-camadas" title="Camadas e legenda" aria-label="Camadas e legenda"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3 2 8.5l10 5.5 10-5.5z" fill="#1b1f1a"/><path d="m2 12.5 10 5.5 10-5.5M2 16.5 12 22l10-5.5" fill="none" stroke="#1b1f1a" stroke-width="2"/></svg></button>
     <button id="b-cheia" title="Mapa em tela cheia" aria-label="Mapa em tela cheia"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#1b1f1a" stroke-width="2.6"/></svg></button></div>
@@ -958,7 +959,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.7.1';
+  R.VERSAO = '0.8.0';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -2102,28 +2103,130 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
   USO.alertas = function (r) {
     var a = [], min = 0.05, h = function (x) { return R.br(x, 2) + ' ha'; }, tem = function (id) { return r.quadro.some(function (g) { return g.id === id; }); };
     var base = r.liquida_ha ? 'da área líquida' : 'do imóvel', mfT = r.mf === null ? '' : ' (este tem ' + R.br(r.mf, 2) + ')';
-    function p(cor, t) { a.push({ cor: cor, t: t }); }
+    function p(cor, t, id) { a.push({ cor: cor, t: t, id: id }); }
     if (!tem('rl')) { p('amarelo', 'Nenhuma Reserva Legal no arquivo do CAR.'); } else if (r.mf !== null && r.mf <= 4) {
       p('info', 'Reserva Legal declarada: ' + h(r.rl_ha) + ' (' + R.br(r.rl_pct, 1) + '% ' + base + '). Com até 4 módulos fiscais' + mfT + ', o art. 67 do Código Florestal admite como Reserva Legal a vegetação nativa que existia em 22/07/2008, mesmo abaixo de 80%. Confirme com o órgão ambiental.');
     } else if (r.rl_pct < 79.95) {
       p('amarelo', 'Reserva Legal declarada: ' + h(r.rl_ha) + ' (' + R.br(r.rl_pct, 1) + '% ' + base + '). A referência é 80% em área de floresta na Amazônia Legal; cerrado, campos gerais, zoneamento e área consolidada podem mudar esse percentual.');
     } else { p('verde', 'Reserva Legal declarada: ' + h(r.rl_ha) + ' (' + R.br(r.rl_pct, 1) + '% ' + base + '), na referência de 80% para floresta na Amazônia Legal.'); }
     if (!tem('app')) { p('amarelo', 'Nenhuma APP no arquivo. Se houver igarapé ou nascente no imóvel, o CAR pode precisar de retificação.'); }
-    if (r.rl_cons > min) { p('amarelo', h(r.rl_cons) + ' da Reserva Legal também estão declarados como área consolidada: possível área a recompor ou erro de desenho.'); }
+    if (r.rl_cons > min) { p('amarelo', h(r.rl_cons) + ' da Reserva Legal também estão declarados como área consolidada: possível área a recompor ou erro de desenho.', 'rl_cons'); }
     if (tem('rl') && tem('veg') && r.rl_ha - (r.rl_veg || 0) > min) { p('amarelo', h(r.rl_ha - (r.rl_veg || 0)) + ' da Reserva Legal estão sem vegetação nativa declarada.'); }
-    if (r.app_recompor > min) { p('vermelho', 'O próprio CAR aponta ' + h(r.app_recompor) + ' de APP a recompor. Tratar no PRA com o órgão ambiental.'); }
-    if (r.app_cons > min) { p('amarelo', h(r.app_cons) + ' de APP estão em área consolidada: ' + (r.app_recompor > min ? 'em regra, a recomposição se limita à faixa do art. 61-A, indicada acima.' : 'verificar a faixa a recompor (art. 61-A) e a adesão ao PRA.')); }
+    if (r.app_recompor > min) { p('vermelho', 'O próprio CAR aponta ' + h(r.app_recompor) + ' de APP a recompor. Tratar no PRA com o órgão ambiental.', 'app_recompor'); }
+    if (r.app_cons > min) { p('amarelo', h(r.app_cons) + ' de APP estão em área consolidada: ' + (r.app_recompor > min ? 'em regra, a recomposição se limita à faixa do art. 61-A, indicada acima.' : 'verificar a faixa a recompor (art. 61-A) e a adesão ao PRA.'), 'app_cons'); }
     if (r.veg_cons > min) { p('amarelo', h(r.veg_cons) + ' aparecem ao mesmo tempo como vegetação nativa e área consolidada: inconsistência no desenho.'); }
-    if (r.rl_desm > min) { p('vermelho', 'PRODES mapeou ' + h(r.rl_desm) + ' de desmatamento após 2008 dentro da Reserva Legal declarada.'); }
-    if (r.app_desm > min) { p('vermelho', 'PRODES mapeou ' + h(r.app_desm) + ' de desmatamento após 2008 dentro da APP declarada.'); }
-    if (r.veg_desm > min) { p('amarelo', 'PRODES mapeou ' + h(r.veg_desm) + ' de desmatamento após 2008 onde o CAR declara vegetação nativa.'); }
-    if (r.cons_desm > min) { p('amarelo', 'PRODES mapeou ' + h(r.cons_desm) + ' de desmatamento após 2008 em área declarada como consolidada. Consolidada é só o uso anterior a 22/07/2008.'); }
+    if (r.rl_desm > min) { p('vermelho', 'PRODES mapeou ' + h(r.rl_desm) + ' de desmatamento após 2008 dentro da Reserva Legal declarada.', 'rl_desm'); }
+    if (r.app_desm > min) { p('vermelho', 'PRODES mapeou ' + h(r.app_desm) + ' de desmatamento após 2008 dentro da APP declarada.', 'app_desm'); }
+    if (r.veg_desm > min) { p('amarelo', 'PRODES mapeou ' + h(r.veg_desm) + ' de desmatamento após 2008 onde o CAR declara vegetação nativa.', 'veg_desm'); }
+    if (r.cons_desm > min) { p('amarelo', 'PRODES mapeou ' + h(r.cons_desm) + ' de desmatamento após 2008 em área declarada como consolidada. Consolidada é só o uso anterior a 22/07/2008.', 'cons_desm'); }
     if (r.rl_desm !== null && !(r.rl_desm > min) && !(r.app_desm > min)) { p('verde', 'PRODES não mapeou desmatamento após 2008 na Reserva Legal nem na APP declaradas.'); }
     if (r.sem_uso > Math.max(min, r.total_ha * 0.02)) { p('info', h(r.sem_uso) + ' do imóvel não têm cobertura do solo no arquivo.'); }
     if (r.fora_ha > Math.max(min, r.total_ha * 0.01)) { p('info', h(r.fora_ha) + ' das feições passam do limite do imóvel e não entraram na conta.'); }
     if (r.rl_desm === null) { p('info', 'Sem cruzamento com desmatamento: o PRODES não respondeu ou veio sem o desenho nesta consulta.'); }
     return a;
   };
+
+  // ---- explicação em linguagem simples do que existe num ponto
+  function faixaRio(mf) { return mf === null || mf === undefined ? '' : mf <= 1 ? '5 metros' : mf <= 2 ? '8 metros' : mf <= 4 ? '15 metros' : ''; }
+  USO.TEXTO = {
+    rl: ['Parte do imóvel reservada para manter vegetação nativa.', 'Manter a mata em pé. Pode ter manejo sustentável com autorização; não pode virar pasto ou roça.'],
+    app: ["Faixa protegida na beira de rio, igarapé ou nascente, ou em outra área sensível.", 'Manter ou deixar voltar a vegetação. Não abrir nem ampliar o uso.'],
+    veg: ['Mata ou outra vegetação nativa que o proprietário declarou existir.', 'Para abrir, é preciso autorização de supressão (ASV) do órgão ambiental antes.'],
+    cons: ['Área aberta e em uso antes de 22/07/2008, segundo a declaração: pasto, roça, casa, curral.', 'Pode continuar em uso. Guarde provas de que a abertura é anterior a 22/07/2008.'],
+    pousio: ['Área de uso agropecuário em descanso, por até 5 anos.', 'Se passar de 5 anos parada, pode ser tratada como vegetação em regeneração.'],
+    hid: ['Rio, igarapé, nascente ou lago desenhado no CAR.', 'Conferir em campo se o traçado está certo: é ele que define a faixa de APP.'],
+    restr: ['Área de uso restrito, como encosta inclinada ou várzea.', 'O uso é permitido com limites; consulte o órgão ambiental antes de mudar a atividade.'],
+    serv: ['Faixa de uso público, como estrada, linha de energia ou reservatório.', 'Não conta na área líquida do imóvel. Respeitar o limite da faixa.'],
+    outro: ['Outro tema desenhado no CAR.', 'Conferir o significado no demonstrativo do CAR.']
+  };
+  function nomeGrupo(id) { return USO.GRUPOS.filter(function (g) { return g.id === id; })[0]; }
+  // pedaços que pedem providência (ou atenção), já como geometria para desenhar e tocar
+  USO.pendencias = function (feicoes, desm, mf) {
+    var ref = null, out = [];
+    feicoes.forEach(function (f) { if (!ref && G.polys(f.geom).length) { ref = f.geom; } });
+    if (!ref) { return out; }
+    var z = G.zona(G.centro(ref)[0]), cache = {};
+    function de(id, re) {
+      var k = id + (re || ''); if (cache[k]) { return cache[k]; }
+      var pp = []; feicoes.forEach(function (f) { if (f.grupo === id && (!re || re.test(semAcento(f.tema)))) { pp = pp.concat(G.projPolys(G.polys(f.geom), z)); } });
+      return (cache[k] = unir(pp));
+    }
+    var dp = []; (desm || []).forEach(function (g) { dp = dp.concat(G.projPolys(G.polys(g), z)); }); var D = unir(dp), fx = faixaRio(mf);
+    function add(id, tipo, nome, geo, oque, fazer) {
+      geo = geo.filter(function (p) { return G.areaPolys([p]) > 50; });
+      var ha = G.areaPolys(geo) / 10000; if (ha <= 0.05) { return; }
+      out.push({ id: id, tipo: tipo, nome: nome, ha: ha, oque: oque, fazer: fazer, geom: arred({ type: 'MultiPolygon', coordinates: geo.map(function (p) { return p.map(function (r) { return r.map(function (c) { return G.utmInv(c[0], c[1], z); }); }); }) }) });
+    }
+    add('app_recompor', 'pend', 'APP a recompor', de('app', /RECOMPOR/), 'Faixa de APP que o próprio CAR marca como área a recuperar.',
+      'Isolar do gado e deixar a mata voltar ou plantar, dentro do PRA. ' + (fx ? 'Para o porte deste imóvel (' + R.br(mf, 2) + ' módulos), a regra geral do art. 61-A é de ' + fx + ' na beira de rio e 15 metros em volta de nascente.' : 'A largura segue o art. 61-A do Código Florestal, conforme o tamanho do imóvel.') + ' Quem define é o órgão ambiental.');
+    add('rl_desm', 'pend', 'Desmatamento após 2008 na Reserva Legal', cruz(de('rl'), D), 'O satélite (PRODES) viu abertura depois de 2008 dentro da Reserva Legal declarada.', 'Separar a autorização, se houver. Sem ela, suspender o uso e tratar a recuperação com o órgão ambiental.');
+    add('app_desm', 'pend', 'Desmatamento após 2008 na APP', cruz(de('app'), D), 'O satélite (PRODES) viu abertura depois de 2008 dentro da APP declarada.', 'Conferir em campo, suspender o uso e tratar a recuperação com o órgão ambiental.');
+    add('rl_cons', 'pend', 'Reserva Legal em área aberta', cruz(de('rl'), de('cons')), 'O CAR declara este pedaço como Reserva Legal e, ao mesmo tempo, como área consolidada.', 'Conferir em campo. Se está aberto, pode ser área a recompor; se há mata, corrigir o desenho com uma retificação do CAR.');
+    add('cons_desm', 'pend', 'Área consolidada aberta após 2008', cruz(de('cons'), D), 'O CAR declara uso antigo, mas o satélite (PRODES) viu a abertura depois de 2008.', 'Reunir a autorização ou provas da data de abertura; avaliar retificação do CAR.');
+    add('veg_desm', 'pend', 'Vegetação declarada já aberta', cruz(de('veg'), D), 'O CAR declara vegetação nativa, mas o satélite (PRODES) viu abertura depois de 2008.', 'Conferir em campo e retificar o CAR se a mata não existir mais.');
+    add('app_cons', 'info', 'APP em área consolidada', cruz(de('app'), de('cons')), 'Faixa de APP que já estava em uso antes de 22/07/2008, segundo a declaração.', 'O uso antigo pode continuar fora da faixa a recompor, sem ampliar. A faixa a recompor aparece em vermelho.');
+    return out;
+  };
+  // tudo que o CAR declara num ponto. raioM: tolerância para nascente (ponto)
+  USO.noPonto = function (feicoes, pend, lon, lat, raioM, calc) {
+    var out = [], g = {}, p = [lon, lat];
+    pend.forEach(function (x) { if (x.tipo === 'pend' && G.dentro(p, G.polys(x.geom))) { out.push({ chave: x.id, nome: x.nome, cor: '#dc2626', ha: x.ha, oque: x.oque, fazer: x.fazer, geom: x.geom, pend: true }); } });
+    feicoes.forEach(function (f) {
+      var pts = G.pontos(f.geom), ok = pts.length ? pts.some(function (c) { return G.distM(lat, lon, c[1], c[0]) <= raioM; }) : G.dentro(p, G.polys(f.geom));
+      if (!ok) { return; }
+      var id = pts.length ? 'nasc' : f.grupo; (g[id] = g[id] || []).push(f);
+    });
+    if (g.nasc) { out.push({ chave: 'nasc', nome: g.nasc[0].tema, cor: '#2563eb', ha: null, oque: "Ponto onde a água brota, marcado no CAR.", fazer: 'Proteger em volta: a APP de nascente é de 50 metros de raio. Em área já aberta antes de 22/07/2008, a recomposição mínima é de 15 metros.', geom: g.nasc[0].geom }); }
+    ['app', 'rl', 'hid', 'veg', 'cons', 'pousio', 'restr', 'serv', 'outro'].forEach(function (id) {
+      if (!g[id]) { return; }
+      var gr = nomeGrupo(id), tx = USO.TEXTO[id], fazer = tx[1], q = calc && calc.quadro.filter(function (x) { return x.id === id; })[0];
+      var temas = [], pp = [];
+      g[id].forEach(function (f) { if (!/TOTAL$|RECOMPOR|EM AREA|SEGUNDO ART/.test(semAcento(f.tema)) && temas.indexOf(f.tema) < 0) { temas.push(f.tema); } });
+      var tot = feicoes.filter(function (f) { return f.grupo === id && /TOTAL$/.test(semAcento(f.tema)); });
+      (tot.length ? tot : feicoes).forEach(function (f) { if (f.grupo === id) { pp = pp.concat(G.polys(f.geom)); } });
+      if (id === 'app' && g.cons && !out.some(function (x) { return x.chave === 'app_recompor'; })) { fazer = 'Aqui o uso é declarado como anterior a 22/07/2008. Em regra pode continuar, sem ampliar; a faixa obrigatória a recompor aparece em vermelho.'; }
+      out.push({ chave: id, nome: gr.nome, cor: gr.cor, ha: q && !q.soLinha ? q.ha : null, temas: temas.filter(function (t) { return semAcento(t) !== semAcento(gr.nome); }), oque: tx[0], fazer: fazer, geom: { type: 'MultiPolygon', coordinates: pp } });
+    });
+    return out;
+  };
+  // um ponto garantidamente dentro do maior polígono
+  G.pontoDentro = function (g) {
+    var pp = G.polys(g), m = null, ma = -1;
+    pp.forEach(function (p) { var a = G.areaGeom({ type: 'Polygon', coordinates: p }); if (a > ma) { ma = a; m = p; } });
+    if (!m) { return null; }
+    var b = G.bbox({ type: 'Polygon', coordinates: m }), best = null, bl = 0, k;
+    for (k = 1; k < 16; k++) {
+      var y = b[1] + (b[3] - b[1]) * k / 16 + 1e-9, xs = [];
+      m.forEach(function (r) { for (var i = 0; i < r.length - 1; i++) { if ((r[i][1] > y) !== (r[i + 1][1] > y)) { xs.push(r[i][0] + (y - r[i][1]) * (r[i + 1][0] - r[i][0]) / (r[i + 1][1] - r[i][1])); } } });
+      xs.sort(function (a, c) { return a - c; });
+      for (var j = 0; j + 1 < xs.length; j += 2) { if (xs[j + 1] - xs[j] > bl) { bl = xs[j + 1] - xs[j]; best = [(xs[j] + xs[j + 1]) / 2, y]; } }
+    }
+    return best;
+  };
+  // o que é e o que se pede em cada registro oficial
+  R.EXPLICA = [
+    [/^Desmatamento PRODES/, 'Abertura de vegetação vista por satélite pelo INPE no ano indicado.', 'Separar a autorização de supressão ou prova de que a abertura é antiga. O banco pode pedir esse documento.'],
+    [/até 2007/, 'Área que o INPE já via aberta até 2007.', 'Pode contar como área consolidada. Conferir se o CAR declara assim.'],
+    [/DETER/, 'Alerta rápido de satélite do INPE. É um aviso, não uma multa.', 'Conferir em campo e guardar fotos com data e coordenada.'],
+    [/^Embargo/, 'Área com uso proibido por decisão do órgão ambiental.', 'Não usar a área. Buscar o processo no órgão e tratar a regularização; o embargo trava crédito rural.'],
+    [/Auto de infra/, 'Multa ambiental lavrada, localizada só por um ponto.', 'Verificar o processo no IBAMA: o ponto não prova que a multa é deste imóvel.'],
+    [/Gleba pública federal/, 'Terra registrada em nome da União.', 'A regularização da posse passa pelo INCRA. Verificar se já existe título.'],
+    [/patrimonial municipal/, 'Terra registrada em nome do município.', 'A regularização da posse passa pela prefeitura. Verificar se já existe título.'],
+    [/Gleba pública estadual|gleba de colônia/, 'Terra registrada em nome do Estado.', 'A regularização da posse passa pelo ITERPA. Verificar se já existe título.'],
+    [/Certificação da própria gleba/, 'Certificação da gleba pública inteira, não de um imóvel particular.', 'Não serve como prova de imóvel certificado.'],
+    [/SIGEF|SNCI/, 'Parcela medida e certificada no INCRA.', 'Comparar com a cerca e com a matrícula. Certificação não é título.'],
+    [/^CAR/, 'Limite declarado no Cadastro Ambiental Rural. Não prova a propriedade.', 'Manter ativo e responder às notificações. Para ver Reserva Legal e APP, abrir o ZIP de feições.'],
+    [/^Requerimento/, 'Pedido de regularização em andamento no ITERPA.', 'Acompanhar o processo e verificar se o requerente é o ocupante.'],
+    [/^Lote/, 'Lote do Estado com registro no ITERPA.', 'Conferir título, situação e piquetes no ITERPA.'],
+    [/Zoneamento/, 'Regra de planejamento do Estado para a região.', 'Serve de orientação; pode influir no percentual de Reserva Legal a recompor.'],
+    [/ind[ií]gena/, 'Terra indígena ou área em estudo.', 'Não negociar nem abrir. Consultar a FUNAI.'],
+    [/quilomb/, 'Território de comunidade quilombola.', 'Consultar INCRA ou ITERPA antes de qualquer negócio.'],
+    [/conserva/, 'Unidade de conservação criada por lei ou decreto.', 'Ver a categoria: algumas permitem uso com regras, outras não.'],
+    [/^Área da União/, 'Terreno da União, como margem de rio com maré ou ilha.', 'O uso depende de autorização da SPU.'],
+    [/^Assentamento/, 'Projeto de assentamento da reforma agrária.', 'Lote só pode ser transferido conforme as regras do INCRA ou do ITERPA.'],
+    [/minerário/, 'Pedido ou autorização de mineração no subsolo.', 'Não tira a posse, mas pode haver pesquisa ou lavra. Acompanhar na ANM.']
+  ];
+  R.explicar = function (tema) { for (var i = 0; i < R.EXPLICA.length; i++) { if (R.EXPLICA[i][0].test(tema)) { return R.EXPLICA[i]; } } return null; };
 }());
 </script>
 <script>/* Raio-X da Terra — interface de campo. ES5 puro. */
@@ -2256,6 +2359,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
   function camada(chave) { if (!camadas[chave]) { camadas[chave] = L.layerGroup(); } return camadas[chave]; }
   var gTrilha = camada('campo_t'), gPontos = camada('campo_p'), gFotos = camada('campo_f');
   function aplicarVis() {
+    if (typeof legendaUso === 'function') { legendaUso(estado.atual); }
     Object.keys(camadas).forEach(function (k) {
       var p = k.split('_'), on = vis[p[0]] && (p[1] !== 'v' || vis.viz);
       if (on && !mapa.hasLayer(camadas[k])) { camadas[k].addTo(mapa); }
@@ -2504,12 +2608,13 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     det.push(String(a.fonte).toUpperCase());
     var at = '';
     if (sel) {
-      at = '<div class="idt-at">' + Object.keys(a.atributos).map(function (k) {
+      var ex = R.explicar(a.tema);
+      at = (ex ? '<div class="idt-ex"><p><b>O que é:</b> ' + esc(ex[1]) + '</p><p><b>O que se pede:</b> ' + esc(ex[2]) + '</p></div>' : '') + '<div class="idt-at">' + Object.keys(a.atributos).map(function (k) {
         var v = a.atributos[k]; return '<span class="k">' + esc(R.ROTULOS[k] || k) + ':</span> ' + (/^\d{4}-\d{2}-\d{2}$/.test(v) ? dataBR(v) : esc(typeof v === 'number' ? R.br(v, v % 1 ? 2 : 0) : v));
       }).join('<br>') + '</div>';
     }
     return '<div class="idt-item' + (sel ? ' sel' : '') + '" data-i="' + i + '"><span class="sw" style="background:' + s[0] + '"></span><div class="idt-tx"><b>' + esc(a.tema) + '</b> <span class="nat" style="background:' + (NAT[a.natureza] || '#6b7280') + '">' + esc(a.natureza || '') + '</span>' +
-      '<br>' + esc(a.rotulo) + '<br><small>' + det.join(' · ') + (sel ? '' : ' · toque para detalhes') + '</small>' + at + '</div></div>';
+      '<br>' + esc(a.rotulo) + '<br><small>' + det.join(' · ') + (sel ? '' : ' · toque para ver o que é') + '</small>' + at + '</div></div>';
   }
   function desenharIdent(lista, principal) {
     gIdent.clearLayers();
@@ -2520,9 +2625,11 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
       try {
         if (destaque) { L.geoJSON(a.geom, { interactive: false, style: { color: '#fff', weight: 8, opacity: 0.9, fillOpacity: 0 } }).addTo(gIdent); }
         L.geoJSON(a.geom, { interactive: false, style: { color: s[0], weight: destaque ? 4.5 : grande ? 1.5 : 2, opacity: destaque ? 1 : 0.85, dashArray: destaque ? null : (s[2] || null),
-          fillColor: s[0], fillOpacity: grande ? 0 : destaque ? 0.18 : (g === 'desm' || g === 'emb' ? 0.35 : Math.min(0.08, s[1] || 0)) } }).addTo(gIdent);
+          fillColor: s[0], fillOpacity: grande || (idt.uso && idt.uso.length) ? 0 : destaque ? 0.18 : (g === 'desm' || g === 'emb' ? 0.35 : Math.min(0.08, s[1] || 0)) } }).addTo(gIdent);
       } catch (e) { /* geometria inválida */ }
     });
+    var uu = idt.uso && idt.usoSel !== null && idt.sel === null ? idt.uso[idt.usoSel] : null;
+    if (uu && /Polygon/.test(uu.geom.type)) { try { L.geoJSON(uu.geom, { interactive: false, style: { color: '#fff', weight: 5, opacity: 0.95, fillOpacity: 0 } }).addTo(gIdent); L.geoJSON(uu.geom, { interactive: false, style: { color: uu.cor, weight: 2.5, fillColor: uu.cor, fillOpacity: 0.35 } }).addTo(gIdent); } catch (e) { /* nada */ } }
     (idt.marcos || []).forEach(function (m) {
       L.marker([m.lat, m.lon], { interactive: false, icon: L.divIcon({ className: 'piquete', html: '▲', iconSize: [16, 16] }) }).addTo(gIdent);
     });
@@ -2544,7 +2651,14 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     desenharIdent(lista, principal);
     h.push('<div class="idt"><div class="idt-cab"><b>' + esc(idt.mun ? idt.mun + ' — neste ponto' : 'Neste ponto') + '</b><span>' + esc(k.br) + ' · ' + esc(k.utm) + '</span></div>');
     if (idt.fora) { h.push('<p class="idt-res">Fora do Pará: esta versão cobre só o estado do Pará.</p></div>'); return por(h.join('')); }
+    if (idt.uso && idt.uso.length) {
+      h.push('<p class="uso-tit">Uso da terra declarado no CAR</p>' + idt.uso.map(function (u, i) {
+        return '<div class="uso-card' + (idt.usoSel === i ? ' sel' : '') + '" data-uso="' + i + '" style="border-color:' + u.cor + '"><b>' + esc(u.nome) + '</b>' + (u.ha !== null && u.ha !== undefined ? ' <small>' + R.br(u.ha, 2) + ' ha no imóvel</small>' : '') +
+          (u.temas && u.temas.length ? '<br><small>' + u.temas.map(esc).join('; ') + '</small>' : '') + '<p><b>O que é:</b> ' + esc(u.oque) + '</p><p><b>O que se pede:</b> ' + esc(u.fazer) + '</p></div>';
+      }).join('') + '<p class="uso-tit">Bases oficiais neste ponto</p>');
+    }
     h.push('<p class="idt-res">' + resumoIdent(lista) + '</p>');
+    if (principal && grupoDe(principal.tema) === 'car' && !idt.soItem && !(idt.uso && idt.uso.length) && !(estado.atual && estado.atual.uso && estado.atual.uso.codigo === principal.atributos.cod_imovel)) { h.push('<p class="idt-st">Para ver Reserva Legal, APP e área aberta aqui: toque em Analisar este CAR e abra o ZIP de feições no Resultado.</p>'); }
     h.push(lista.map(htmlItemIdent).join(''));
     if (idt.marcos && idt.marcos.length) { h.push('<p class="idt-st">' + idt.marcos.length + ' piquete(s) do ITERPA deste lote no mapa (▲).</p>'); }
     var nomes = { iterpa: 'ITERPA', sicar: 'SICAR', ibama: 'IBAMA', inpe: 'INPE' }, simb = { ok: '✓', falhou: '✕', consultando: '…' };
@@ -2564,6 +2678,8 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     if (el) { ligarIdent(el); sc = el.querySelector('.leaflet-popup-content'); if (sc) { sc.scrollTop = topo; } }
   }
   function ligarIdent(el) {
+    var us = el.querySelectorAll('[data-uso]'), iu;
+    for (iu = 0; iu < us.length; iu++) { us[iu].onclick = function (ev) { if (ev && ev.stopPropagation) { ev.stopPropagation(); } idt.usoSel = Number(this.getAttribute('data-uso')); idt.sel = null; setTimeout(renderIdent, 0); }; }
     var itens = el.querySelectorAll('.idt-item'), bts = el.querySelectorAll('[data-idt]'), i;
     for (i = 0; i < itens.length; i++) {
       itens[i].onclick = function (ev) {
@@ -2599,9 +2715,13 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     lista.forEach(function (a) { var ch = nomeNorm(a); if (!idt.itens[ch] || origem !== 'aparelho') { a.origemIdent = origem; idt.itens[ch] = a; } });
     idt.sel = null;
   }
-  function identificar(lat, lon) {
+  function identificar(lat, lon, pend) {
     var token = (idt ? idt.token : 0) + 1;
     idt = { lat: lat, lon: lon, token: token, itens: {}, fontes: {}, mun: null, marcos: [], sel: null, enquadrou: false, lista: [] };
+    idt.uso = vis.uso ? usoNoPonto(lon, lat) : [];
+    if (pend && !idt.uso.some(function (u) { return u.chave === pend.id; })) { idt.uso.unshift({ chave: pend.id, nome: pend.nome, cor: pend.tipo === 'pend' ? '#dc2626' : '#0284c7', ha: pend.ha, oque: pend.oque, fazer: pend.fazer, geom: pend.geom, pend: pend.tipo === 'pend' }); }
+    if (pend) { idt.uso.sort(function (a, b) { return (b.chave === pend.id) - (a.chave === pend.id); }); }
+    idt.usoSel = idt.uso.length ? 0 : null; if (idt.uso.length) { idt.enquadrou = true; }
     var sh = $('sheet');
     if (sh.className.indexOf('min') < 0) { sh.className = 'sheet min'; $('b-recolher').textContent = 'abrir ▴'; }
     var sz = mapa.getSize();
@@ -2890,7 +3010,43 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
       return '<tr><td><span class="sw" style="background:' + g.cor + '"></span>' + esc(g.nome) + '</td><td>' + (g.soLinha ? 'só traçado' : R.br(g.ha, 2) + ' ha') + '</td><td>' + (g.soLinha ? '—' : R.br(g.pct, 1) + '%') + '</td></tr>';
     }).join('') + '</table>' + (k > 1 ? '<p class="sub">Os temas se sobrepõem (APP pode estar dentro da Reserva Legal), então a soma pode passar de 100%.</p>' : '');
   }
-  function alertasUso(c) { return '<ul class="usoal">' + c.alertas.map(function (a) { return '<li style="border-color:' + (COR[a.cor] || '#94a3b8') + '">' + esc(a.t) + '</li>'; }).join('') + '</ul>'; }
+  // pendências em geometria: calculadas na hora (não ocupam a memória do aparelho)
+  var cachePend = { k: '', v: [] };
+  function pendDe(res) {
+    if (!res || !res.uso || !res.uso.feicoes) { return []; }
+    var k = res.id + res.uso.quando;
+    if (cachePend.k !== k) {
+      var ds = res.uso.calc.rl_desm === null && res.uso.calc.cons_desm === null ? [] : (res.achados || []).filter(function (a) { return a.geom && a.tema === 'Desmatamento PRODES' && Number(a.atributos.year || 0) >= 2009; }).map(function (a) { return a.geom; }).concat(res.geometria.type === 'Point' ? vizProdes(res) : []);
+      var v = []; try { v = R.USO.pendencias(res.uso.feicoes, ds, res.uso.calc.mf); } catch (e) { v = []; }
+      cachePend = { k: k, v: v };
+    }
+    return cachePend.v;
+  }
+  function usoNoPonto(lon, lat) {
+    var r = estado.atual; if (!r || !r.uso || !r.uso.feicoes) { return []; }
+    var mpp = 156543 * Math.cos(lat * Math.PI / 180) / Math.pow(2, mapa.getZoom());
+    return R.USO.noPonto(r.uso.feicoes, pendDe(r), lon, lat, Math.max(5, mpp * 18), r.uso.calc);
+  }
+  function verPendencia(id) {
+    var x = pendDe(estado.atual).filter(function (q) { return q.id === id; })[0], c;
+    if (!x) { return aviso('O desenho não está mais salvo. Abra o ZIP de novo.'); }
+    c = G.pontoDentro(x.geom); vis.uso = true; aba('mapa'); telaCheia(true); desenharNoMapa(estado.atual, true); aplicarVis();
+    setTimeout(function () { mapa.invalidateSize(); enquadrar({ geom: x.geom }); identificar(c[1], c[0], x); }, 350);
+  }
+  function legendaUso(res) {
+    var el = $('leg-uso'); if (!el) { return; }
+    var on = res && res.uso && res.uso.feicoes && vis.uso, h = [];
+    el.hidden = !on; if (!on) { return; }
+    if (pendDe(res).some(function (p) { return p.tipo === 'pend'; })) { h.push('<span><i style="background:#dc2626"></i>Pede providência</span>'); }
+    res.uso.calc.quadro.forEach(function (g) { h.push('<span><i style="background:' + g.cor + '"></i>' + esc(g.nome.replace(/ \(.*/, '')) + '</span>'); });
+    var min = lerLS('raiox.v1.legmin', false);
+    el.innerHTML = '<button id="leg-bt">' + (min ? 'Cores ▾' : 'Toque numa cor ▴') + '</button>' + (min ? '' : h.join(''));
+    $('leg-bt').onclick = function (ev) { if (ev && ev.stopPropagation) { ev.stopPropagation(); } gravarLS('raiox.v1.legmin', !min); legendaUso(estado.atual); };
+  }
+  function alertasUso(c, res) {
+    var tem = {}; if (res) { pendDe(res).forEach(function (p) { tem[p.id] = 1; }); }
+    return '<ul class="usoal">' + c.alertas.map(function (a) { return '<li style="border-color:' + (COR[a.cor] || '#94a3b8') + '">' + esc(a.t) + (a.id && tem[a.id] ? '<br><button class="usover" data-pend="' + a.id + '">Ver no mapa ›</button>' : '') + '</li>'; }).join('') + '</ul>';
+  }
   function blocoUso(res) {
     var u = res.uso, cod = carDaConsulta(res), h = ['<div class="bloco usobloco" id="uso-bloco"><h3>Uso da terra declarado no CAR</h3>'];
     if (!u) {
@@ -2898,7 +3054,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
         '<ol class="passos"><li>Abra a consulta do CAR e busque o imóvel pelo código.</li><li>Toque no imóvel, em <b>Ver detalhes</b> e em <b>Baixar feições</b>.</li><li>Volte aqui e abra o ZIP.</li></ol>' +
         '<div class="linha">' + (cod ? '<button id="uso-copiar">Copiar código</button>' : '') + '<a class="btn" id="uso-portal" target="_blank" rel="noopener" href="' + URL_CAR + '">Abrir consulta do CAR</a></div>');
     } else {
-      h.push('<p class="sub">' + esc(u.codigo || 'Código não informado no arquivo') + ' · ' + R.br(u.calc.total_ha, 2) + ' ha' + (u.calc.liquida_ha ? ' (líquida ' + R.br(u.calc.liquida_ha, 2) + ' ha)' : '') + (u.calc.mf ? ' · ' + R.br(u.calc.mf, 2) + ' módulos fiscais' : '') + (u.calc.nascentes ? ' · ' + u.calc.nascentes + ' nascente(s) marcada(s)' : '') + ' · lido em ' + quandoBR(u.quando) + '</p>' + (u.semCodigo ? '<p class="sub"><b>O arquivo não traz o código do imóvel.</b> Confira se é o CAR certo.</p>' : '') + areasUso(u.calc) + alertasUso(u.calc));
+      h.push('<p class="sub">' + esc(u.codigo || 'Código não informado no arquivo') + ' · ' + R.br(u.calc.total_ha, 2) + ' ha' + (u.calc.liquida_ha ? ' (líquida ' + R.br(u.calc.liquida_ha, 2) + ' ha)' : '') + (u.calc.mf ? ' · ' + R.br(u.calc.mf, 2) + ' módulos fiscais' : '') + (u.calc.nascentes ? ' · ' + u.calc.nascentes + ' nascente(s) marcada(s)' : '') + ' · lido em ' + quandoBR(u.quando) + '</p>' + (u.semCodigo ? '<p class="sub"><b>O arquivo não traz o código do imóvel.</b> Confira se é o CAR certo.</p>' : '') + areasUso(u.calc) + alertasUso(u.calc, res));
       var det = u.calc.quadro.filter(function (g) { return g.temas.length > 1 || g.temas[0].nome !== g.nome; });
       if (det.length) { h.push('<details><summary>Detalhe por tema</summary><ul class="lista">' + det.map(function (g) { return g.temas.map(function (t) { return '<li>' + esc(t.nome) + (t.ha === null ? '' : ': ' + R.br(t.ha, 2) + ' ha') + '</li>'; }).join(''); }).join('') + '</ul></details>'); }
       h.push('<div class="linha">' + (u.feicoes ? '<button id="uso-mapa">Ver no mapa</button>' : '') + '<button id="uso-tirar">Remover</button></div>' + (u.feicoes ? '' : '<p class="sub">O desenho era grande e não ficou salvo; abra o ZIP de novo para vê-lo no mapa.</p>'));
@@ -2929,19 +3085,22 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     b = $('uso-copiar'); if (b) { b.onclick = function () { copiar(carDaConsulta(res), 'Código do CAR copiado.'); }; }
     b = $('uso-mapa'); if (b) { b.onclick = function () { vis.uso = true; aba('mapa'); telaCheia(true); desenharNoMapa(res, true); aplicarVis();
       setTimeout(function () { var bb = null; mapa.invalidateSize(); res.uso.feicoes.forEach(function (f) { var x = L.geoJSON(f.geom).getBounds(); bb = bb ? bb.extend(x) : x; }); if (bb && bb.isValid()) { mapa.fitBounds(bb, { padding: [30, 30], maxZoom: 18, animate: false }); } }, 350); }; }
+    var vp = $('uso-bloco').querySelectorAll('[data-pend]'), iv; for (iv = 0; iv < vp.length; iv++) { vp[iv].onclick = function () { verPendencia(this.getAttribute('data-pend')); }; }
     b = $('uso-tirar'); if (b) { b.onclick = function () { delete res.uso; redesenharUso(res); }; }
   }
   function desenharUso(res) {
+    legendaUso(res);
     if (!res.uso || !res.uso.feicoes) { return; }
     var ordem = ['cons', 'pousio', 'veg', 'restr', 'serv', 'outro', 'rl', 'app', 'hid'];
     ordem.forEach(function (id) {
       var gr = R.USO.GRUPOS.filter(function (g) { return g.id === id; })[0];
       res.uso.feicoes.forEach(function (f) {
         if (f.grupo !== id) { return; }
-        try { L.geoJSON(f.geom, { interactive: false, style: { color: gr.cor, weight: 2, fillColor: gr.cor, fillOpacity: /Polygon/.test(f.geom.type) ? 0.35 : 0, dashArray: id === 'rl' ? '6 4' : null },
+        try { L.geoJSON(f.geom, { interactive: false, style: { color: gr.cor, weight: 2, fillColor: gr.cor, fillOpacity: /Polygon/.test(f.geom.type) && !/A RECOMPOR|EM ÁREA|TOTAL|SEGUNDO ART/i.test(f.tema) ? 0.35 : 0, dashArray: id === 'rl' ? '6 4' : null },
           pointToLayer: function (x, ll) { return L.circleMarker(ll, { radius: 5, color: '#fff', weight: 1, fillColor: gr.cor, fillOpacity: 1, interactive: false }); } }).addTo(camada('uso')); } catch (e) { /* feição inválida */ }
       });
     });
+    pendDe(res).forEach(function (p) { if (p.tipo === 'pend') { try { L.geoJSON(p.geom, { interactive: false, style: { color: '#dc2626', weight: 2.5, fillColor: '#dc2626', fillOpacity: 0.45 } }).addTo(camada('uso')); } catch (e) { /* nada */ } } });
   }
 
   // -------------------------------------------------- consulta publica do CAR (SICAR)
