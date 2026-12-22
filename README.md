@@ -1,9 +1,17 @@
-# Raio-X da Terra — Campo 0.8.0
+# Raio-X da Terra — Campo 0.9.0
 
 Aplicativo de campo para consultas territoriais por GPS.
 
 - [Aplicativo web oficial](https://reprogenagenda-rgb.github.io/raio-x-da-terra/)
 - [APK Android de teste 0.3.1](https://github.com/reprogenagenda-rgb/raio-x-da-terra/releases/tag/android-v0.3.1) — abre a versão web atualizada, sem reinstalação.
+
+## Novidades 0.9.0
+
+- Geoportal do INCRA como fonte: parcelas em titulação, certificadas e registradas.
+- Formas de regularização em terra federal, por perguntas (Lei 11.952/2009).
+- Botão do olho: tira os desenhos da tela sem apagar; opção sem mapa de fundo.
+- Ficha fundiária, sobreposições em hectares, caminho provável e lista de documentos.
+- Busca no ITERPA por nome do imóvel, gleba, processo, lote ou código. O nome do interessado não é consultado.
 
 ## Novidades 0.8.0
 
