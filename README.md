@@ -1,9 +1,14 @@
-# Raio-X da Terra — Campo 0.15.1
+# Raio-X da Terra — Campo 0.16.0
 
 Aplicativo de campo para consultas territoriais por GPS.
 
 - [Aplicativo web oficial](https://reprogenagenda-rgb.github.io/raio-x-da-terra/)
 - [APK Android de teste 0.3.1](https://github.com/reprogenagenda-rgb/raio-x-da-terra/releases/tag/android-v0.3.1) — abre a versão web atualizada, sem reinstalação.
+
+## Novidades 0.16.0
+
+- Área ou linha de arquivo, e área analisada, podem ser salvas em Medidas com nome e fazenda.
+- O uso da terra salvo só é reaproveitado quando o CAR cobre 80% ou mais da área consultada; o aviso de mudança diz o CAR.
 
 ## Novidades 0.15.1
 

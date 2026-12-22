@@ -48,6 +48,9 @@ Função nova entra aqui junto com o teste. Para tirar um item, só com pedido d
 - E34 Grava, pausa e finaliza trajeto GPS
 - E35 Bate ponto GPS na aba Campo
 - E36 Checklist e notas da vistoria ficam salvos
+- E41 Salva a área do arquivo com nome, em fazenda nova ou reconhecida, e mostra em Medidas
+- E42 Salva a área analisada pelo Resultado e pelo toque no mapa
+- E43 Uso da terra de um CAR vizinho não entra na área consultada, e o aviso diz de qual CAR é
 
 ## Dados
 - E37 Exporta tudo em JSON, com o uso da terra

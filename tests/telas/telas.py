@@ -24,6 +24,9 @@ async def main():
         async def resultado(): await g.wait_for_selector('#resultado .rsec', timeout=60000); await g.wait_for_selector('#progresso', state='hidden'); await esp(500)
         async def limpa_toque(): await g.evaluate("RAIOX.ui.mapa.closePopup()"); await fecha('[data-tema=tudo]'); await esp(200)
 
+        async def tira(n):
+            if os.environ.get('FOTOS'): await g.screenshot(path=os.path.join(os.environ['FOTOS'], n + '.png'))
+
         # ---- abrir e buscar
         ok('E01', await g.is_visible('#i-busca') and await g.is_visible('#b-aqui') and await g.is_visible('label:has(#i-arq)') and not er, er)
         await g.fill('#i-busca', CAR); await g.click('#b-busca'); await resultado(); ok('E02', CAR in await g.evaluate("RAIOX.ui.estado.atual.entrada.origem") and await g.is_visible('.sit'))
@@ -81,7 +84,17 @@ async def main():
         await g.evaluate("localStorage.removeItem('raiox.v1.consultas')"); await g.reload(); await esp(900); await g.evaluate("Object.defineProperty(navigator,'onLine',{get:()=>false,configurable:true})"); await aba('Consultas'); await g.click('[data-uabrir]'); await esp(1000); ok('E26', await g.evaluate("RAIOX.ui.estado.atual.uso.feicoes.length") == 4)
         await g.reload(); await esp(900); B.area = 300.0; B.atualizado = '2031-02-01T00:00:00Z'; await aba('Consultas'); await g.click('#usos-conferir'); await esp(2500); t = await txt('#usos-lista'); ok('E27', 'O CAR mudou' in t and '01/02/2031' in t and '300,00' in t, t)
 
+        # ---- área importada vira medida
+        nm = len(await ls('medidas')); np = len(await ls('propriedades')); await aba('Mapa'); await g.set_input_files('#i-arq', kml()); await esp(900); await g.click('#cf-salvar'); await g.fill('#ub-nome', 'Sítio Importado'); await g.select_option('#ub-prop', 'nova'); await g.click('#ub-ok'); await esp(400)
+        m = (await ls('medidas'))[0]; f = (await ls('propriedades'))[0]; ok('E41', len(await ls('medidas')) == nm + 1 and m['nome'] == 'Sítio Importado' == f['nome'] and m['propriedadeId'] == f['id'] and abs(m['area_ha'] - 30.8) < .2 and 'arquivo sitio.kml' in m['origem'] and await g.is_disabled('#cf-salvar'), [m, f]); await tira('area1')
+        await g.click('#cf-x'); await aba('Medidas'); ok('E41', 'Sítio Importado' in await txt('#medidas-lista') and m['geom']['type'] == 'Polygon' and await g.evaluate("document.querySelectorAll('#medidas-lista .hitem')[0].innerText.includes('Editar forma')")); await g.evaluate("()=>{let k='raiox.v1.medidas',l=JSON.parse(localStorage.getItem(k));l[0].geom={...l[0].geom,coordinates:[l[0].geom.coordinates[0].map(p=>[p[0]+1e-5,p[1]])]};localStorage.setItem(k,JSON.stringify(l))}")
+        await aba('Mapa'); await g.set_input_files('#i-arq', kml()); await esp(900); await g.click('#cf-ok'); await resultado(); await tira('area2'); await g.click('.acoes [data-salvar-area]'); await tira('area3'); ok('E41', await g.input_value('#ub-prop') == f['id'], 'não reconheceu a fazenda pela área'); await g.click('#ub-x')
+        await g.click('[data-acao=mapa]'); await fecha('#b-sair-cheia'); await toque(.032, .002); await tira('area4'); await g.click('[data-idt=salvararea]'); await g.fill('#ub-nome', 'Pasto do mapa'); await g.click('#ub-ok'); await esp(400); await aba('Resultado'); ok('E42', (await ls('medidas'))[0]['nome'] == 'Pasto do mapa' and await g.is_disabled('.acoes [data-salvar-area]') and 'Sítio Importado' in await txt('.acoes [data-salvar-area]'))
+        x0 = lambda a, c: {'name': 'a.geojson', 'mimeType': 'application/json', 'buffer': json.dumps({'type': 'Feature', 'properties': {'name': 'Teste'}, 'geometry': poligono(ret(a, .002, c, .008))}).encode()}
+        await aba('Mapa'); await g.set_input_files('#i-arq', x0(.018, .030)); await esp(900); await g.click('#cf-ok'); await resultado(); fora = await g.evaluate("!!RAIOX.ui.estado.atual.uso"); await aba('Mapa'); await g.set_input_files('#i-arq', x0(.004, .015)); await esp(900); await g.click('#cf-ok'); await resultado(); await esp(1500); ok('E43', not fora and await g.evaluate("!!RAIOX.ui.estado.atual.uso") and 'CAR …ABCD' in await txt('#mud-car'), [fora, await txt('#mud-car')])
+
         # ---- desenho, campo e dados
+        await g.evaluate("localStorage.setItem('raiox.v1.legmin','true')"); await g.reload(); await esp(900)
         await aba('Mapa'); await fecha('#mais-op summary'); await fecha('#b-desenhar'); await risca(((120, 250), (260, 250), (260, 380))); await g.click('#b-anal-area'); await resultado(); ok('E19', 'desenhada' in (await ls('consultas'))[0]['entrada']['origem'])
         await aba('Campo'); n = len(await ls('pontos')); await g.click('#campo-bater'); await esp(400); ok('E35', len(await ls('pontos')) == n + 1)
         await g.click('[data-ck][data-v=sim] >> nth=0'); await g.fill('#notas', 'Cerca caída'); await esp(200); await g.reload(); await esp(900); ok('E36', 'Cerca caída' in json.dumps(await ls('notas'), ensure_ascii=False) and 'sim' in json.dumps(await ls('vistoria')))
