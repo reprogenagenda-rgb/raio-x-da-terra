@@ -1,1 +1,1 @@
-{"version":"0.9.0","changes":["INCRA direto: parcelas em titulação e certificadas atualizadas","Ficha fundiária, formas de regularização e documentos","Sobreposição com vizinhos em hectares e no mapa","Busca por nome, gleba, processo ou lote","Botão do olho tira os desenhos da tela sem apagar"]}
+{"version":"0.10.0","changes":["Camada Fundiária: a região pintada por situação da terra","Camada Ambiental: desmatamento, embargo, CAR e áreas protegidas em cores","Legenda com a contagem de cada cor"]}

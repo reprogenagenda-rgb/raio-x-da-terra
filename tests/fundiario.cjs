@@ -26,4 +26,10 @@ const F=(r,mf,ha=50,o={})=>R.formas(r,{ha,mf,ficha:Object.assign({},fi,o)}).map(
 assert.match(F(ok,.26),/^Título gratuito\|Sem vistoria/);assert.match(F(ok,3.5),/^Venda direta com desconto\|Sem vistoria/);assert.doesNotMatch(F(ok,8),/vistoria/);assert.match(F({...ok,outro:'sim'},1),/^Venda pelo valor cheio/);assert.match(F({...ok,desde:'meio'},1),/^Venda pelo valor cheio/);
 assert.match(F({...ok,desde:'depois2011'},1),/^Fora do prazo/);assert.match(F({...ok,uso:'nao'},1),/^Falta o uso/);assert.match(F(ok,1,3000),/^Acima/);assert.match(F(ok,1,50,{restrito:true}),/bloqueada/);assert.match(F({},1),/^Responda/);assert.match(F(ok,1,50,{federal:false,estadual:true}),/ITERPA/);
 for(const c of R.CAM_INCRA)assert(R.explicar(c.tema),c.tema);assert(!R.CAM_INCRA.some(c=>c.campos.includes('rt')));}
+// cores por tema
+{const K=(t,x)=>R.classeTema(t,Object.assign({atributos:{},rotulo:'X',tema:''},x));
+assert.equal(K('fund',{camada:'incra-tit'}),'tit');assert.equal(K('fund',{camada:98}),'cert');assert.equal(K('fund',{camada:98,atributos:{situacimov:'REGISTRADA'}}),'reg');assert.equal(K('fund',{camada:98,atributos:{situacimov:'NAOTITULADA'}}),'cert');
+assert.equal(K('fund',{camada:98,atributos:{situacimov:'TITULADANAOREGISTRADA'}}),'tnr');assert.equal(K('fund',{camada:'incra-tit',atributos:{situacimov:'titulada, falta registrar'}}),'tnr');assert.equal(K('fund',{camada:98,rotulo:'GLEBA Y'}),null);assert.equal(K('fund',{camada:93}),'iter');assert.equal(K('fund',{camada:100}),'prot');
+assert.equal(K('amb',{tema:'Desmatamento PRODES',atributos:{year:2008}}),'ant');assert.equal(K('amb',{tema:'Desmatamento PRODES',atributos:{year:2015}}),'pos');assert.equal(K('amb',{tema:'Embargo IBAMA'}),'emb');assert.equal(K('amb',{fonte:'sicar',status:'SU'}),'carsu');assert.equal(K('amb',{camada:93}),null);
+for(const t of ['fund','amb'])for(const i of R.TEMAS[t].iterpa){const c=R.CAMADAS.find(x=>x.id===i);assert(c,'camada '+i);assert(K(t,{camada:i,tema:c.tema}),t+' '+c.tema);}}
 console.log('Fundiário: sobreposições, ficha e busca OK');
