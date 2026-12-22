@@ -9,6 +9,7 @@ Aplicativo de campo para consultas territoriais por GPS.
 
 - Salva no aparelho o uso da terra lido do ZIP do CAR, com desenhos e resultado, e abre sem internet pela aba Consultas.
 - Uma nova consulta do mesmo CAR reaproveita o ZIP salvo.
+- Compara o CAR salvo com o SICAR e avisa sobre retificação, situação, área e perímetro.
 
 ## Novidades 0.11.0
 

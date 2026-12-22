@@ -23,6 +23,14 @@ perto(r.total_ha,10);perto(q('rl'),3.75);perto(q('app'),1);perto(q('veg'),3);per
 perto(r.rl_veg,2.75);perto(r.rl_cons,1);perto(r.rl_desm,.2);perto(r.cons_desm,.6);perto(r.app_desm,0);perto(r.sem_uso,0);
 assert(r.alertas.some(a=>/art\. 67/.test(a.t)));assert(r.alertas.some(a=>a.cor==='vermelho'&&/Reserva Legal/.test(a.t)));
 r=USO.calcular(imp,per,{mf:9});assert(r.alertas.some(a=>/80%/.test(a.t)&&a.cor==='amarelo'));assert.equal(r.rl_desm,null);assert(r.alertas.some(a=>/PRODES não respondeu/.test(a.t)));
+// o CAR mudou? foto salva contra a de agora
+{const R=ctx.RAIOX,g=(a,b,c,d)=>({type:'Polygon',coordinates:[ret(a,b,c,d)]}),b={area:10,status:'AT',condicao:'Aguardando análise',atual:null,retif:null,geom:g(0,0,400,250)},f=(n,d='2026-12-22T10:00:00Z',base=b)=>R.compararCar(base,Object.assign({},b,n),d).map(x=>x.t).join(' | ');
+assert.equal(f({}),'');assert.equal(f({atual:'2026-01-05'}),'');assert.equal(f({geom:g(0.5,0,400.5,250)}),''); // tremor de meio metro não é mudança
+assert.match(f({atual:'2027-01-05'}),/atualização em 05\/01\/2027/);assert.match(f({retif:'2027-02-03',atual:'2027-02-04'}),/^Retificado em 03\/02\/2027\.$/);
+assert.equal(f({atual:'2026-11-01'},undefined,{...b,atual:'2026-11-01'}),'');assert.match(f({atual:'2026-11-02'},undefined,{...b,atual:'2026-11-01'}),/02\/11\/2026/);
+assert.match(f({status:'SU'}),/de Ativo para Suspenso/);assert.match(f({area:12}),/de 10,00 para 12,00 ha/);assert.match(f({geom:g(0,0,480,250)}),/entraram 2,00 ha e saíram 0,00 ha/);
+assert.match(f({historico:true}),/histórico/);assert.match(R.compararCar(b,{sumiu:true},'')[0].t,/não aparece mais/);assert.equal(R.compararCar({area:null,status:'',condicao:'',geom:null},{area:9,status:'AT',condicao:'x',geom:g(0,0,9,9)},'2026-01-01').length,0);
+const Q=[{id:'rl',nome:'Reserva Legal',ha:4},{id:'app',nome:'APP (x)',ha:1}];assert.equal(R.compararQuadro(Q,Q).length,0);assert.equal(R.compararQuadro(Q,[{id:'rl',nome:'Reserva Legal',ha:3}]).map(x=>x.t).join('|'),'Reserva Legal: de 4,00 para 3,00 ha.|APP: de 1,00 ha para nada declarado.');}
 // ZIP dentro de ZIP (base do município) com outro imóvel misturado
 const outro=cam('RESERVA_LEGAL','Reserva Legal Averbada',[[ret(900,0,1000,100)]],B),mun=zip([['imovel.zip',zip(temas),true],['RESERVA.zip',zip(outro)]]);
 const m=USO.importar(ab(mun),A);assert.equal(m.feicoes.length,imp.feicoes.length);assert.equal(m.codigo,A);
