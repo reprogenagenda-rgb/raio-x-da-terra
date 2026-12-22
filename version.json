@@ -1,1 +1,1 @@
-{"version":"0.11.0","changes":["Arquivo aberto é conferido no mapa antes de analisar","Lê KMZ, GPX, CSV, shapefile, linhas e vários pontos ou áreas","Resultado resumido, com seções que abrem uma por vez","Toque no mapa mostra uma faixa curta e o botão Ver mais","Tela inicial com uma busca só"]}
+{"version":"0.12.0","changes":["Salva o uso da terra do ZIP do CAR no aparelho, com os desenhos","Abre o que foi salvo sem internet, na aba Consultas","Ao consultar o mesmo CAR, usa o ZIP já salvo"]}

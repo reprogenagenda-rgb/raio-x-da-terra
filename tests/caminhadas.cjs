@@ -10,7 +10,7 @@ part('  function lerLS','  function classe(');part('  function pontoValido','  f
 if(html.includes('var CH_CAMINHO'))part('  var CH_CAMINHO','  function pontoTrilha');
 part("  $('b-trilha').onclick","  $('b-trilha-analisar').onclick");
 part('  function temRascunho','  function limparRascunho');
-part("  $('b-exportar').onclick","  $('b-exportar-kml').onclick");
+c.todosUsos=f=>f([]);part("  $('b-exportar').onclick","  $('b-exportar-kml').onclick");
 part(html.includes('function pendenciaCampo')?'  function pendenciaCampo':"  $('med-backup').onclick",'  var sairRasc');
 let pts=[[1,1],[1.001,1],[1.002,1.002]]
 db.t=JSON.stringify(Array.from({length:31},(_,id)=>({id,pontos:pts})));
