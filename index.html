@@ -759,12 +759,12 @@ body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
 .carpub .grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.carpub .item{background:#f7f5ef;border-radius:10px;padding:10px}.carpub .rot{font-size:11px;text-transform:uppercase;color:#687268}.carpub .val{font-size:16px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}.carpub label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}.carpub .erro{color:#9b2c2c;font-weight:700}@media(max-width:520px){.carpub .grade{grid-template-columns:1fr}}
 nav button{font-size:11.5px;padding-left:2px;padding-right:2px}
 select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;padding:0 10px;width:100%;background:#fff}
-#salvar-box{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(20,25,20,.55);z-index:2100;display:flex;align-items:center;justify-content:center;padding:16px}
-#salvar-box[hidden]{display:none}#salvar-box label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}
+#salvar-box,#uso-box{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(20,25,20,.55);z-index:2100;display:flex;align-items:center;justify-content:center;padding:16px}
+#salvar-box[hidden],#uso-box[hidden]{display:none}#salvar-box label,#uso-box label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}
 .prop-sub{font-size:13px;color:#44403c;margin-top:4px;overflow-wrap:anywhere}
 #impressao{display:none}
 @media print{html,body{height:auto;background:#fff}body>*{display:none!important}body>#impressao{display:block!important}}
-#b-olho[aria-pressed=true]{background:#fee2e2}#busca{position:absolute;left:10px;right:10px;top:10px;max-height:70%;overflow:auto;z-index:900;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 14px rgba(0,0,0,.4);-webkit-overflow-scrolling:touch}#busca[hidden]{display:none}.bus-cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;background:#fff}.bus-cab button{width:44px;min-height:44px;border:0;background:none;font-size:18px}.bus-i{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e7e5e4;background:none;padding:10px 4px;font-size:15px}.bus-i b{display:block}.bus-i small{color:#57534e;font-size:12.5px;font-weight:400;line-height:1.45}#bus-todo{width:100%;margin-top:8px}.fl{border-left:4px solid;padding:6px 10px;margin:6px 0;background:#f7f5ef;border-radius:0 8px 8px 0;font-size:14px}.fl span{display:block;font-size:11.5px;text-transform:uppercase;color:#57534e;letter-spacing:.02em}.ficha h4{margin:12px 0 4px;font-size:15px}.doc{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid #eee;font-size:14px}.doc input{width:20px;height:20px;flex:none;margin:0}#b-recolher.alca{min-height:44px}#b-atualizar{min-height:44px!important}#leg-uso{top:104px!important}#modo-padrao .linha input{flex:1;min-width:0}.mud{border-left:5px solid #94a3b8;background:#fff;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}.mud ul{margin:4px 0;padding-left:18px}.mud.verde{border-color:#2e8b57}.mud.amarelo{border-color:#c69200;background:#fffbeb}.mud.vermelho{border-color:#c0392b;background:#fef2f2}.mud summary{min-height:44px;display:flex;align-items:center}#t-hist[data-mud="1"]::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#c0392b;margin-left:4px;vertical-align:top}#nuvem label{display:block;margin-top:8px;font-size:14px}#nuvem form input{width:100%}#nuvem summary{min-height:44px;display:flex;align-items:center}#nuvem h3{margin-top:0}.usos-q{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;margin-top:4px}.usos-q i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.acoes .larga{grid-column:1/-1;flex:1 1 100%}[data-uso-salvar]:disabled{opacity:1;background:#ecfdf5;color:#166534;border-color:#86efac}#modo-padrao #b-busca{flex:0 0 88px;width:88px;padding:0}#modo-padrao .linha label.btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center}#mais-op{border:0;padding:4px 2px 0;margin-top:4px}#mais-op summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:#44403c}
+#b-olho[aria-pressed=true]{background:#fee2e2}#busca{position:absolute;left:10px;right:10px;top:10px;max-height:70%;overflow:auto;z-index:900;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 14px rgba(0,0,0,.4);-webkit-overflow-scrolling:touch}#busca[hidden]{display:none}.bus-cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;background:#fff}.bus-cab button{width:44px;min-height:44px;border:0;background:none;font-size:18px}.bus-i{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e7e5e4;background:none;padding:10px 4px;font-size:15px}.bus-i b{display:block}.bus-i small{color:#57534e;font-size:12.5px;font-weight:400;line-height:1.45}#bus-todo{width:100%;margin-top:8px}.fl{border-left:4px solid;padding:6px 10px;margin:6px 0;background:#f7f5ef;border-radius:0 8px 8px 0;font-size:14px}.fl span{display:block;font-size:11.5px;text-transform:uppercase;color:#57534e;letter-spacing:.02em}.ficha h4{margin:12px 0 4px;font-size:15px}.doc{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid #eee;font-size:14px}.doc input{width:20px;height:20px;flex:none;margin:0}#b-recolher.alca{min-height:44px}#b-atualizar{min-height:44px!important}#leg-uso{top:104px!important}#modo-padrao .linha input{flex:1;min-width:0}.mud{border-left:5px solid #94a3b8;background:#fff;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}.mud ul{margin:4px 0;padding-left:18px}.mud.verde{border-color:#2e8b57}.mud.amarelo{border-color:#c69200;background:#fffbeb}.mud.vermelho{border-color:#c0392b;background:#fef2f2}.mud summary{min-height:44px;display:flex;align-items:center}#t-hist[data-mud="1"]::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#c0392b;margin-left:4px;vertical-align:top}#nuvem label{display:block;margin-top:8px;font-size:14px}#nuvem form input{width:100%}#nuvem summary{min-height:44px;display:flex;align-items:center}#nuvem h3{margin-top:0}.sub-u{margin:0 0 6px 10px;border-left:3px solid #e7e5e4;padding-left:8px}.sub-u>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.sub-u>div label{flex:1;min-width:0}#camadas .sub-u button{width:auto;min-height:44px;font-size:13px;padding:0 9px}#leg-uso.chips{display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 80px);padding:5px}#leg-uso.chips[hidden]{display:none}#leg-uso.chips #leg-bt{width:100%}#leg-uso .lg-u{display:flex;align-items:center;gap:5px;width:auto;min-height:44px;border:1px solid #d6d3d1;border-radius:9px;background:#fff;padding:0 8px;font-size:13px;color:#1c1917}#leg-uso .lg-u i{margin:0}#leg-uso .lg-u[aria-pressed=false]{opacity:.45;text-decoration:line-through}.sv-nome span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(255,255,255,.9);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;color:#1c1917}.faz-u{width:auto;border:0;background:none;color:#c2410c;font-weight:700;padding:0;text-align:left}.usos-q{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;margin-top:4px}.usos-q i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.acoes .larga{grid-column:1/-1;flex:1 1 100%}[data-uso-salvar]:disabled{opacity:1;background:#ecfdf5;color:#166534;border-color:#86efac}#modo-padrao #b-busca{flex:0 0 88px;width:88px;padding:0}#modo-padrao .linha label.btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center}#mais-op{border:0;padding:4px 2px 0;margin-top:4px}#mais-op summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:#44403c}
 .cf-l{max-height:26vh;overflow:auto;margin:4px 0 8px;border:1px solid #e7e5e4;border-radius:10px}.cf-l button{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;border:0;border-top:1px solid #eee;border-radius:0;background:none;text-align:left;padding:6px 10px;font-size:14.5px;font-weight:500}.cf-l button:first-child{border-top:0}.cf-l button[aria-checked=true]{background:#ffedd5;font-weight:700}.cf-l button:disabled{opacity:.5}.cf-l span{flex:1;min-width:0;overflow-wrap:anywhere}.cf-l small{color:#57534e;white-space:nowrap}.cf-l i{width:14px;height:14px;flex:none;border:2px solid #44403c;background:#fde047}.cf-ponto{border-radius:50%}.cf-l i.cf-linha{height:0;border-width:2px 0 0;background:none}.cf-b{position:sticky;bottom:-12px;background:#fff;padding:2px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.cf-b button{min-height:46px;font-size:14px;width:auto;padding:0 6px}.cf-b .prim,.cf-b #cf-x:only-child{grid-column:1/3}
 .faixa{min-height:138px}.faixa>b{font-size:16px;display:block;padding-right:20px;overflow-wrap:anywhere}.faixa p{margin:5px 0 0!important;font-size:14px;line-height:1.4}.faixa .pt{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}.faixa .idt-bt{margin-top:10px}.faixa .r{color:#b91c1c}.idt-bt button{min-height:46px}.am{background:#f4ae24!important;color:#17221a!important;font-weight:700}#idt-novo{width:100%;min-height:44px;font-size:13.5px}
 .sit{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}.sit span{color:#fff;font-weight:700;border-radius:10px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.25}.sit small{display:block;font-weight:500;font-size:12px}
@@ -936,6 +936,9 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
   <label for="sv-municipio">Município (opcional)</label><input id="sv-municipio"><label for="sv-dono">Proprietário conhecido por você (opcional)</label><input id="sv-dono">
   <div class="linha"><button id="sv-cancelar">Cancelar</button><button id="sv-ok" class="prim">Salvar</button></div>
 </div></div>
+<div id="uso-box" hidden><div class="caixa"><b id="ub-tit"></b>
+  <label for="ub-nome">Nome</label><input id="ub-nome"><label for="ub-prop">Fazenda</label><select id="ub-prop"></select><p class="sub" id="ub-dica"></p>
+  <div class="linha"><button id="ub-x">Cancelar</button><button id="ub-ok" class="prim">Salvar</button></div></div></div>
 <div id="aviso" hidden></div>
 <div id="impressao"></div>
 
@@ -970,7 +973,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.13.0';
+  R.VERSAO = '0.14.0';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -2855,6 +2858,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
   var vis = lerLS(CH_CAM, {}), camadas = {};
   GRUPOS.forEach(function (g) { if (vis[g.id] === undefined) { vis[g.id] = true; } });
   if (vis.base === undefined) { vis.base = 'sat'; }
+  if (!vis.u) { vis.u = {}; } // camadas do uso da terra desligadas uma a uma
   if (vis.v11 === undefined) { vis.v11 = 1; vis.viz = false; } // vizinhos começam desligados
   function camada(chave) { if (!camadas[chave]) { camadas[chave] = L.layerGroup(); } return camadas[chave]; }
   var gTrilha = camada('campo_t'), gPontos = camada('campo_p'), gFotos = camada('campo_f');
@@ -2905,7 +2909,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     if (typeof legendaUso === 'function') { legendaUso(estado.atual); }
     $('b-olho').hidden = !(estado.atual || (estado.tema && estado.tema !== 'tudo'));
     Object.keys(camadas).forEach(function (k) {
-      var p = k.split('_'), on = !estado.oculto && noTema(p[0]) && (p[0] === 'tema' || vis[p[0]]) && (p[1] !== 'v' || vis.viz);
+      var p = k.split('_'), g = p[0] === 'sv' ? 'uso' : p[0], on = !estado.oculto && (g === 'svper' || (noTema(g) && (g === 'tema' || vis[g]) && (p[1] !== 'v' || vis.viz) && !(g === 'uso' && vis.u[p[1]] === false)));
       if (on && !mapa.hasLayer(camadas[k])) { camadas[k].addTo(mapa); }
       if (!on && mapa.hasLayer(camadas[k])) { mapa.removeLayer(camadas[k]); }
     });
@@ -2922,12 +2926,72 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     Object.keys(camadas).forEach(function (k) { if (k.split('_')[0] === g) { n += camadas[k].getLayers().length; } });
     return n;
   }
+  function repintarPainel() { var p = $('camadas'), y = p.scrollTop; if (p.hidden) { return; } desenharPainelCamadas(); p.scrollTop = y; }
+  // ---- uso da terra: cada tema é uma camada, do imóvel aberto e dos salvos que foram puxados
+  var SV = {};
+  function svLista(res) { var a = res && res.uso ? idUso(res) : ''; return Object.keys(SV).filter(function (k) { return k !== a; }).map(function (k) { return SV[k]; }); }
+  function classesUso() {
+    var m = {}, o = [], r = estado.atual, l = svLista(r);
+    function p(id, nome, cor) { if (!m[id]) { m[id] = 1; o.push({ id: id, nome: nome, cor: cor }); } }
+    if ((r && pendDe(r).some(function (x) { return x.tipo === 'pend'; })) || l.some(function (u) { return u.pend.some(function (x) { return x.tipo === 'pend'; }); })) { p('pend', 'Pede providência', '#dc2626'); }
+    R.USO.GRUPOS.forEach(function (g) { if ((r && r.uso && r.uso.feicoes ? [r.uso] : []).concat(l.map(function (u) { return u.res.uso; })).some(function (u) { return u.feicoes.some(function (f) { return f.grupo === g.id; }); })) { p(g.id, g.nome.replace(/ \(.*/, ''), g.cor); } });
+    return o;
+  }
+  function usoLigado(id) { return vis.uso && vis.u[id] !== false; }
+  function ligarCamadaUso(id, on) {
+    // com o grupo desligado, ligar uma camada mostra só ela
+    if (on && !vis.uso) { classesUso().forEach(function (c) { vis.u[c.id] = false; }); vis.uso = true; }
+    if (on) { delete vis.u[id]; } else { vis.u[id] = false; }
+  }
+  function soCamadaUso(id) {
+    vis.uso = true; vis.u = {}; if (id !== '*') { classesUso().forEach(function (c) { if (c.id !== id) { vis.u[c.id] = false; } }); }
+    gravarLS(CH_CAM, vis); aplicarVis();
+  }
+  function painelUso(g) {
+    var c = classesUso(), h = ['<label><input type="checkbox" data-g="uso"' + (vis.uso ? ' checked' : '') + '><span class="sw" style="background:' + g.cor + '"></span>Uso da terra declarado no CAR</label>'], l;
+    if (c.length) {
+      h.push('<div class="sub-u">' + c.map(function (x) { return '<div><label><input type="checkbox" data-u="' + x.id + '"' + (usoLigado(x.id) ? ' checked' : '') + '><span class="sw" style="background:' + x.cor + '"></span>' + esc(x.nome) + '</label><button data-so="' + x.id + '" aria-label="Ver só ' + esc(x.nome) + '">Só esta</button></div>'; }).join('') + '<button data-so="*">Ver todas</button></div>');
+    }
+    l = Object.keys(USOS).map(function (k) { return USOS[k]; }).sort(function (a, b) { return a.nome < b.nome ? -1 : 1; });
+    if (l.length) {
+      h.push('<div class="sub-u"><b>Puxar imóvel salvo</b>' + l.map(function (u) { var aberto = estado.atual && estado.atual.uso && idUso(estado.atual) === u.id; return '<label><input type="checkbox" data-sv="' + esc(u.id) + '"' + (aberto || SV[u.id] ? ' checked' : '') + (aberto ? ' disabled' : '') + '>' + esc(u.nome) + ' <small>' + (aberto ? 'aberto' : R.br(u.ha, 0) + ' ha') + '</small></label>'; }).join('') + '</div>');
+    }
+    return h.join('');
+  }
+  function mostrarSalvo(id, on, focar, cb) {
+    cb = cb || function () {};
+    if (!on) { delete SV[id]; desenharSalvos(estado.atual); aplicarVis(); repintarPainel(); return cb(); }
+    lerUso(id, function (u) {
+      if (!u || !u.res.uso || !u.res.uso.feicoes) { aviso('O desenho deste imóvel não está no aparelho.'); repintarPainel(); return cb(); }
+      u.pend = calcPend(u.res); SV[id] = u; vis.uso = true; if (classesUso().every(function (c) { return vis.u[c.id] === false; })) { vis.u = {}; }
+      gravarLS(CH_CAM, vis); ocultar(false, true); if (!noTema('uso')) { escolherTema('tudo'); }
+      desenharSalvos(estado.atual); aplicarVis(); repintarPainel(); if (focar) { focarSalvos([id]); } cb();
+    });
+  }
+  function focarSalvos(ids) {
+    var b = null; ids.forEach(function (id) { var u = SV[id]; if (!u) { return; } u.res.uso.feicoes.concat(u.res.uso.imv || []).forEach(function (f) { try { var x = L.geoJSON(f.geom).getBounds(); b = b ? b.extend(x) : x; } catch (e) { /* nada */ } }); });
+    if (b && b.isValid()) { mapa.fitBounds(b, { paddingTopLeft: [24, 325], paddingBottomRight: [70, 80], maxZoom: 18, animate: false }); }
+  }
+  function desenharSalvos(res) {
+    Object.keys(camadas).forEach(function (k) { if (/^sv/.test(k)) { camadas[k].clearLayers(); } });
+    svLista(res).forEach(function (u) {
+      var per = (u.base && u.base.geom) || R.USO.perimetro({ feicoes: u.res.uso.imv || [] });
+      desenharFeicoes(u.res.uso.feicoes, u.pend, 'sv_');
+      if (per) { try { L.geoJSON(per, { interactive: false, style: { color: '#fff', weight: 3, fillOpacity: 0 } }).addTo(camada('svper')); L.marker([G.centro(per)[1], G.centro(per)[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'sv-nome', html: '<span>' + esc(u.nome) + '</span>', iconSize: [0, 0] }) }).addTo(camada('svper')); } catch (e) { /* nada */ } }
+    });
+  }
+  // puxa os imóveis para o mapa sem abrir o resultado
+  function verSalvosNoMapa(ids) {
+    aba('mapa'); modo('padrao'); mapa.closePopup(); $('sheet').className = 'sheet min'; $('b-recolher').textContent = 'Buscar ou abrir ▴'; gravarLS('raiox.v1.legmin', false);
+    var l = ids.slice(); (function prox() { var id = l.shift(); if (id) { return mostrarSalvo(id, true, false, prox); } setTimeout(function () { mapa.invalidateSize(); focarSalvos(ids); }, 150); }());
+  }
   function desenharPainelCamadas() {
     var h = ['<button id="seguir-celular" aria-pressed="false">Seguir direção do celular</button><b>Mapa de fundo</b>',
       '<label><input type="radio" name="base" value="sat"' + (vis.base === 'sat' ? ' checked' : '') + '> Satélite (Esri)</label>',
       '<label><input type="radio" name="base" value="ruas"' + (vis.base === 'ruas' ? ' checked' : '') + '> Ruas (OpenStreetMap)</label>',
       '<label><input type="radio" name="base" value="nada"' + (vis.base === 'nada' ? ' checked' : '') + '> Sem mapa de fundo (só os desenhos)</label><b>Camadas</b>'];
-    GRUPOS.forEach(function (g) {
+    GRUPOS.slice().sort(function (a, b) { return (b.id === 'uso') - (a.id === 'uso'); }).forEach(function (g) {
+      if (g.id === 'uso') { return h.push(painelUso(g)); }
       h.push('<label><input type="checkbox" data-g="' + g.id + '"' + (vis[g.id] ? ' checked' : '') + '><span class="sw" style="background:' + g.cor + '"></span>' + esc(g.nome) +
         (g.id === 'viz' ? '' : ' <small>' + contar(g.id) + '</small>') + '</label>');
     });
@@ -2936,10 +3000,14 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     var ins = $('camadas').getElementsByTagName('input'), i;
     for (i = 0; i < ins.length; i++) {
       ins[i].onchange = function () {
-        if (this.name === 'base') { vis.base = this.value; } else { vis[this.getAttribute('data-g')] = this.checked; }
-        gravarLS(CH_CAM, vis); aplicarVis();
+        var u = this.getAttribute('data-u'), sv = this.getAttribute('data-sv');
+        if (sv) { return mostrarSalvo(sv, this.checked, true); }
+        if (u) { ligarCamadaUso(u, this.checked); } else if (this.name === 'base') { vis.base = this.value; } else { vis[this.getAttribute('data-g')] = this.checked; }
+        gravarLS(CH_CAM, vis); aplicarVis(); if (u || this.getAttribute('data-g') === 'uso') { repintarPainel(); }
       };
     }
+    var so = $('camadas').querySelectorAll('[data-so]');
+    for (i = 0; i < so.length; i++) { so[i].onclick = function () { soCamadaUso(this.getAttribute('data-so')); repintarPainel(); }; }
     atualizarBussola();
     $('seguir-celular').onclick=alternarDirecao;
     $('cam-fechar').onclick = function () { $('camadas').hidden = true; };
@@ -3649,7 +3717,7 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
   function desenharNoMapa(res, semEnquadrar) {
     Object.keys(camadas).forEach(function (k) { if (k.indexOf('campo') !== 0) { camadas[k].clearLayers(); } });
     gEntrada.clearLayers();
-    desenharUso(res);
+    desenharUso(res); desenharSalvos(res);
     itensDesenho(res).forEach(function (it) {
       var a = it.a, s = ESTILO[a.tema], viz = it.viz, p = pontoAlvo(a);
       var pop = '<b>' + esc(a.tema) + '</b><br>' + esc(a.rotulo) + '<br><small>' + esc(a.relacao) + (a.ha !== null && a.ha !== undefined ? ' · ' + R.br(a.ha) + ' ha' : '') + (a.dist_m ? ' · ' + a.dist_m + ' m' : '') + '</small>' +
@@ -3715,12 +3783,13 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
   function pendDe(res) {
     if (!res || !res.uso || !res.uso.feicoes) { return []; }
     var k = res.id + res.uso.quando;
-    if (cachePend.k !== k) {
+    if (cachePend.k !== k) { cachePend = { k: k, v: calcPend(res) }; }
+    return cachePend.v;
+  }
+  function calcPend(res) {
       var ds = res.uso.calc.rl_desm === null && res.uso.calc.cons_desm === null ? [] : (res.achados || []).filter(function (a) { return a.geom && a.tema === 'Desmatamento PRODES' && Number(a.atributos.year || 0) >= 2009; }).map(function (a) { return a.geom; }).concat(res.geometria.type === 'Point' ? vizProdes(res) : []);
       var v = []; try { v = R.USO.pendencias(res.uso.feicoes, ds, res.uso.calc.mf); } catch (e) { v = []; }
-      cachePend = { k: k, v: v };
-    }
-    return cachePend.v;
+      return v;
   }
   var cacheConf = { k: '', v: [] };
   function confDe(res) {
@@ -3732,19 +3801,20 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     return confDe(estado.atual).filter(function (c) { return !c.mesmo && G.dentro([lon, lat], G.polys(c.geom)); }).map(function (c) { return { chave: c.id, nome: c.nome, cor: '#e11d9b', ha: c.ha, haTx: ' ha', oque: c.oque, fazer: c.fazer, geom: c.geom, pend: true }; });
   }
   function usoNoPonto(lon, lat) {
-    var r = estado.atual; if (!r || !r.uso || !r.uso.feicoes) { return []; }
-    var mpp = 156543 * Math.cos(lat * Math.PI / 180) / Math.pow(2, mapa.getZoom());
-    return R.USO.noPonto(r.uso.feicoes, pendDe(r), lon, lat, Math.max(5, mpp * 18), r.uso.calc);
+    var r = estado.atual, raio = Math.max(5, 156543 * Math.cos(lat * Math.PI / 180) / Math.pow(2, mapa.getZoom()) * 18), o = [];
+    if (r && r.uso && r.uso.feicoes) { o = R.USO.noPonto(r.uso.feicoes, pendDe(r), lon, lat, raio, r.uso.calc); }
+    svLista(r).forEach(function (u) { o = o.concat(R.USO.noPonto(u.res.uso.feicoes, u.pend, lon, lat, raio, u.res.uso.calc).map(function (x) { x.nome += ' · ' + u.nome; return x; })); });
+    return o.filter(function (x) { return usoLigado(x.pend ? 'pend' : x.chave === 'nasc' ? 'hid' : x.chave); });
   }
   function verPendencia(id) {
     var x = pendDe(estado.atual).concat(confDe(estado.atual)).filter(function (q) { return q.id === id; })[0], c;
     if (!x) { return aviso('O desenho não está mais salvo. Abra o ZIP de novo.'); }
-    c = G.pontoDentro(x.geom); if (/^cf/.test(id)) { vis.conf = true; if (!noTema('conf')) { escolherTema('tudo'); } } else { vis.uso = true; if (!noTema('uso')) { escolherTema('tudo'); } } ocultar(false, true); aba('mapa'); telaCheia(true); desenharNoMapa(estado.atual, true); aplicarVis();
+    c = G.pontoDentro(x.geom); if (/^cf/.test(id)) { vis.conf = true; if (!noTema('conf')) { escolherTema('tudo'); } } else { vis.uso = true; delete vis.u.pend; delete vis.u.app; if (!noTema('uso')) { escolherTema('tudo'); } } ocultar(false, true); aba('mapa'); telaCheia(true); desenharNoMapa(estado.atual, true); aplicarVis();
     setTimeout(function () { mapa.invalidateSize(); enquadrar({ geom: x.geom }); identificar(c[1], c[0], x); }, 350);
   }
   function legendaUso(res) {
     var el = $('leg-uso'); if (!el) { return; }
-    var t = estado.tema && estado.tema !== 'tudo' ? estado.tema : '', on = res && res.uso && res.uso.feicoes && vis.uso && t !== 'fund', h = [];
+    var t = estado.tema && estado.tema !== 'tudo' ? estado.tema : '', on = vis.uso && t !== 'fund' && ((res && res.uso && res.uso.feicoes) || svLista(res).length), h = [];
     el.hidden = estado.oculto || !(on || t); if (el.hidden) { return; }
     if (t) {
       if (!tm.perto) { h.push('<span class="lt">Aproxime o mapa para pintar a região.</span>'); } else {
@@ -3756,11 +3826,13 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
       if (on) { h.push('<span class="lt"><b>Dentro do seu CAR</b></span>'); }
     }
     if (on) {
-    if (pendDe(res).some(function (p) { return p.tipo === 'pend'; })) { h.push('<span><i style="background:#dc2626"></i>Pede providência</span>'); }
-    res.uso.calc.quadro.forEach(function (g) { h.push('<span><i style="background:' + g.cor + '"></i>' + esc(g.nome.replace(/ \(.*/, '')) + '</span>'); });
+      classesUso().forEach(function (c) { h.push('<button class="lg-u" data-lg="' + c.id + '" aria-pressed="' + usoLigado(c.id) + '"><i style="background:' + c.cor + '"></i>' + esc(c.nome) + '</button>'); });
     }
     var min = lerLS('raiox.v1.legmin', !t);
-    el.innerHTML = '<button id="leg-bt">' + (min ? 'Cores ▾' : 'Toque numa cor ▴') + '</button>' + (min ? '' : h.join(''));
+    el.innerHTML = '<button id="leg-bt">' + (min ? 'Cores ▾' : on ? 'Toque para ligar ou tirar ▴' : 'Cores ▴') + '</button>' + (min ? '' : h.join(''));
+    classe(el, 'chips', !!on && !min);
+    var lg = el.querySelectorAll('[data-lg]'), i;
+    for (i = 0; i < lg.length; i++) { lg[i].onclick = function (ev) { if (ev && ev.stopPropagation) { ev.stopPropagation(); } var id = this.getAttribute('data-lg'); ligarCamadaUso(id, !usoLigado(id)); gravarLS(CH_CAM, vis); aplicarVis(); }; }
     $('leg-bt').onclick = function (ev) { if (ev && ev.stopPropagation) { ev.stopPropagation(); } gravarLS('raiox.v1.legmin', !min); legendaUso(estado.atual); };
   }
   function alertasUso(c, res) {
@@ -3860,8 +3932,8 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
       }, 50);
     };
     b = $('uso-copiar'); if (b) { b.onclick = function () { copiar(carDaConsulta(res), 'Código do CAR copiado.'); }; }
-    b = $('uso-mapa'); if (b) { b.onclick = function () { vis.uso = true; if (!noTema('uso')) { escolherTema('tudo'); } aba('mapa'); telaCheia(true); desenharNoMapa(res, true); aplicarVis();
-      setTimeout(function () { var bb = null; mapa.invalidateSize(); res.uso.feicoes.forEach(function (f) { var x = L.geoJSON(f.geom).getBounds(); bb = bb ? bb.extend(x) : x; }); if (bb && bb.isValid()) { mapa.fitBounds(bb, { padding: [30, 30], maxZoom: 18, animate: false }); } }, 350); }; }
+    b = $('uso-mapa'); if (b) { b.onclick = function () { if (!vis.uso || classesUso().every(function (c) { return vis.u[c.id] === false; })) { vis.u = {}; } vis.uso = true; if (!noTema('uso')) { escolherTema('tudo'); } aba('mapa'); telaCheia(true); desenharNoMapa(res, true); aplicarVis();
+      setTimeout(function () { var bb = null; mapa.invalidateSize(); res.uso.feicoes.forEach(function (f) { var x = L.geoJSON(f.geom).getBounds(); bb = bb ? bb.extend(x) : x; }); if (bb && bb.isValid()) { mapa.fitBounds(bb, { paddingTopLeft: [24, 280], paddingBottomRight: [70, 60], maxZoom: 18, animate: false }); } }, 350); }; }
     var vp = $('uso-bloco').querySelectorAll('[data-pend]'), iv; for (iv = 0; iv < vp.length; iv++) { vp[iv].onclick = function () { verPendencia(this.getAttribute('data-pend')); }; }
     b = $('uso-tirar'); if (b) { b.onclick = function () { delete res.uso; redesenharUso(res); }; }
   }
@@ -3869,16 +3941,19 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     legendaUso(res);
     confDe(res).forEach(function (c) { if (!c.mesmo) { try { L.geoJSON(c.geom, { interactive: false, style: { color: '#e11d9b', weight: 2.5, fillColor: '#e11d9b', fillOpacity: 0.4, dashArray: '5 3' } }).addTo(camada('conf')); } catch (e) { /* nada */ } } });
     if (!res.uso || !res.uso.feicoes) { return; }
+    desenharFeicoes(res.uso.feicoes, pendDe(res), 'uso_');
+  }
+  function desenharFeicoes(feicoes, pend, chave) {
     var ordem = ['cons', 'pousio', 'veg', 'restr', 'serv', 'outro', 'rl', 'app', 'hid'];
     ordem.forEach(function (id) {
       var gr = R.USO.GRUPOS.filter(function (g) { return g.id === id; })[0];
-      res.uso.feicoes.forEach(function (f) {
+      feicoes.forEach(function (f) {
         if (f.grupo !== id) { return; }
         try { L.geoJSON(f.geom, { interactive: false, style: { color: gr.cor, weight: 2, fillColor: gr.cor, fillOpacity: /Polygon/.test(f.geom.type) && !/A RECOMPOR|EM ÁREA|TOTAL|SEGUNDO ART/i.test(f.tema) ? 0.35 : 0, dashArray: id === 'rl' ? '6 4' : null },
-          pointToLayer: function (x, ll) { return L.circleMarker(ll, { radius: 5, color: '#fff', weight: 1, fillColor: gr.cor, fillOpacity: 1, interactive: false }); } }).addTo(camada('uso')); } catch (e) { /* feição inválida */ }
+          pointToLayer: function (x, ll) { return L.circleMarker(ll, { radius: 5, color: '#fff', weight: 1, fillColor: gr.cor, fillOpacity: 1, interactive: false }); } }).addTo(camada(chave + id)); } catch (e) { /* feição inválida */ }
       });
     });
-    pendDe(res).forEach(function (p) { if (p.tipo === 'pend') { try { L.geoJSON(p.geom, { interactive: false, style: { color: '#dc2626', weight: 2.5, fillColor: '#dc2626', fillOpacity: 0.45 } }).addTo(camada('uso')); } catch (e) { /* nada */ } } });
+    pend.forEach(function (p) { if (p.tipo === 'pend') { try { L.geoJSON(p.geom, { interactive: false, style: { color: '#dc2626', weight: 2.5, fillColor: '#dc2626', fillOpacity: 0.45 } }).addTo(camada(chave + 'pend')); } catch (e) { /* nada */ } } });
   }
 
   // -------------------------------------------------- consulta publica do CAR (SICAR)
@@ -4081,7 +4156,7 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
   // Guarda o resultado inteiro, com os desenhos: não some quando a lista de consultas enche.
   var USOS = {};
   function idUso(res) { return canonCAR(res.uso && res.uso.codigo) || 'C' + res.id; }
-  function resumoSalvo(u) { return { id: u.id, nome: u.nome, codigo: u.codigo, consulta: u.consulta, lido: u.lido, salvo: u.salvo, ha: u.ha, quadro: u.quadro, base: u.base, verif: u.verif || null, antes: u.antes || [] }; }
+  function resumoSalvo(u) { return { id: u.id, nome: u.nome, codigo: u.codigo, consulta: u.consulta, lido: u.lido, salvo: u.salvo, ha: u.ha, quadro: u.quadro, base: u.base, verif: u.verif || null, antes: u.antes || [], prop: u.prop || '' }; }
   function todosUsos(cb) {
     abrirDB(function (d) {
       var out = []; if (!d) { return cb(out); }
@@ -4105,16 +4180,81 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     });
   }
   $('usos-conferir').onclick = function () { if (semBase()) { return aviso('Precisa de internet para conferir o CAR.'); } verificarTodos(true); };
-  function carregarUsos() { todosUsos(function (l) { USOS = {}; l.forEach(function (u) { USOS[u.id] = resumoSalvo(u); }); pintarSalvar(); desenharUsos(); desenharPropriedades(); setTimeout(function () { verificarTodos(false); }, 6000); }); }
+  function carregarUsos() { todosUsos(function (l) { USOS = {}; l.forEach(function (u) { USOS[u.id] = resumoSalvo(u); if (SV[u.id]) { u.pend = calcPend(u.res); SV[u.id] = u; } }); Object.keys(SV).forEach(function (k) { if (!USOS[k]) { delete SV[k]; } }); desenharSalvos(estado.atual); aplicarVis(); pintarSalvar(); desenharUsos(); desenharPropriedades(); setTimeout(function () { verificarTodos(false); }, 6000); }); }
+  // fazenda do uso da terra: pelo código do CAR; sem código, pelo vínculo guardado
+  function fazendaDoUso(u) { return (u.codigo && carDono(u.codigo)) || (u.prop && !u.codigo ? propPorId(u.prop) : null) || null; }
+  function reconhecerFazenda(codigo, per) {
+    var d = codigo ? carDono(codigo) : null, melhor = null, z, P, ha; if (d) { return { p: d, como: 'car' }; }
+    if (!per) { return null; }
+    try { z = G.zona(G.centro(per)[0]); P = G.projPolys(G.polys(per), z); ha = G.areaPolys(P); } catch (e) { return null; }
+    lerProps().forEach(function (p) {
+      (p.itens || []).map(function (i) { return i.geom; }).concat([p.geom], lerMedidas().filter(function (m) { return m.propriedadeId === p.id; }).map(geomSalva)).forEach(function (g) {
+        if (!g || !G.polys(g).length) { return; }
+        try { var x = G.intersecao(P, G.projPolys(G.polys(g), z)) / ha; if (x >= 0.5 && (!melhor || x > melhor.x)) { melhor = { p: p, como: 'area', x: x }; } } catch (e) { /* desenho inválido */ }
+      });
+    });
+    return melhor;
+  }
+  function perDoUso(res) { return R.USO.perimetro({ feicoes: res.uso.imv || [] }) || (res.car_entrada && res.car_entrada.geom) || (res.geometria.type !== 'Point' ? res.geometria : null); }
+  // põe o CAR na fazenda escolhida ('' tira de todas). Devolve o id da fazenda ou null se não gravou
+  function anexarFazenda(res, destino, nome) {
+    var ps = lerProps(), cod = res.uso.codigo || '', alvo = null, k = canonCAR(cod), per = perDoUso(res), at = res.car_entrada ? res.car_entrada.atributos : {}, item = null;
+    function norma(x) { return String(x || '').toLowerCase().replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+    if (destino === 'nova') { alvo = ps.filter(function (p) { return norma(p.nome) === norma(nome); })[0]; if (!alvo) { alvo = { id: novoId('p'), nome: nome, itens: [], municipio: res.entrada.municipio || '', criado: new Date().toISOString() }; ps.unshift(alvo); } } else if (destino) { alvo = ps.filter(function (p) { return p.id === destino; })[0]; }
+    if (cod && validoCAR(cod)) {
+      ps.forEach(function (p) {
+        if (p === alvo) { return; }
+        p.itens = (p.itens || []).filter(function (i) { if (canonCAR(i.codigo) === k) { item = i; return false; } return true; });
+        if (canonCAR(p.car) === k) { p.car = p.itens.length ? p.itens[0].codigo : ''; }
+      });
+      if (alvo) {
+        alvo.itens = alvo.itens || [];
+        if (!alvo.itens.some(function (i) { return canonCAR(i.codigo) === k; })) { alvo.itens.push(item || { tipo: 'car', codigo: cod, nome: nome, tema: 'CAR (SICAR)', status: at.status_imovel || '', area_ha: res.uso.calc.total_ha, centroide: per ? G.centro(per) : null, geom: geomGuardavel(per), municipio: res.entrada.municipio || '', atributos: {}, fonte: 'SICAR', quando: new Date().toISOString() }); }
+        if (!alvo.car) { alvo.car = cod; }
+      }
+    }
+    if (alvo && !alvo.centroide && per) { alvo.centroide = G.centro(per); }
+    return gravarLS(CH_PROPS, ps) ? (alvo ? alvo.id : '') : null;
+  }
+  // janela: nome e fazenda. cb(nome, destino)
+  function perguntarFazenda(res, atual, cb) {
+    var rec = reconhecerFazenda(res.uso.codigo, perDoUso(res)), ps = lerProps(), sel = $('ub-prop'), cab = atual ? fazendaDoUso(atual) : null, cod = res.uso.codigo;
+    $('ub-tit').textContent = atual ? 'Anexar a uma fazenda' : 'Salvar uso da terra';
+    $('ub-nome').value = atual ? atual.nome : rec ? rec.p.nome : cod ? 'CAR ' + curtoCAR(cod) : res.rotulo || res.entrada.municipio || 'Imóvel';
+    $('ub-dica').textContent = rec && !cab ? 'Reconheci pela área no mapa: ' + rec.p.nome + '. Confira.' : cab ? 'Hoje está em ' + cab.nome + '.' : '';
+    sel.innerHTML = '<option value="?">Escolha a fazenda…</option><option value="nova">Criar fazenda com este nome</option>' + ps.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.nome) + '</option>'; }).join('') + '<option value="">Não anexar</option>';
+    sel.value = cab ? cab.id : rec ? rec.p.id : ps.length ? '?' : 'nova';
+    $('uso-box').hidden = false;
+    $('ub-x').onclick = function () { $('uso-box').hidden = true; };
+    $('ub-ok').onclick = function () {
+      var n = $('ub-nome').value.replace(/^\s+|\s+$/g, ''), d = sel.value, dono = cod ? carDono(cod) : null;
+      if (!n) { return aviso('Dê um nome.'); } if (d === '?') { return aviso('Escolha a fazenda, crie uma nova ou marque "Não anexar".', 5000); }
+      if (dono && dono.id !== d && !confirm('Este CAR está em ' + dono.nome + '. ' + (d ? 'Mudar para a fazenda escolhida?' : 'Tirar de lá?'))) { return; }
+      $('uso-box').hidden = true; cb(n, d);
+    };
+  }
+  function trocarFazenda(id) {
+    lerUso(id, function (u) {
+      if (!u) { return aviso('Não encontrei este registro no aparelho.'); }
+      perguntarFazenda(u.res, u, function (nome, d) {
+        var p = anexarFazenda(u.res, d, nome); if (p === null) { return aviso('Memória cheia: não consegui anexar.', 6000); }
+        u.nome = nome; u.prop = p; mexerUso(function (st) { st.put(u); }, function (ok) { if (!ok) { return aviso('Não consegui guardar a mudança.'); } USOS[id] = resumoSalvo(u); if (SV[id]) { SV[id].nome = nome; desenharSalvos(estado.atual); } pintarSalvar(); desenharUsos(); desenharPropriedades(); nuvemMudou(); aviso(p ? 'Anexado a ' + propPorId(p).nome + '.' : 'Sem fazenda.'); });
+      });
+    });
+  }
   function salvarUso(res) {
     if (!res || !res.uso || !res.uso.feicoes) { return; }
-    var id = idUso(res), ja = USOS[id], dono = res.uso.codigo ? carDono(res.uso.codigo) : null, nome = ja ? ja.nome : null;
-    if (!ja) {
-      nome = window.prompt('Nome para achar depois (ex.: nome da fazenda):', dono ? dono.nome : res.uso.codigo ? 'CAR ' + curtoCAR(res.uso.codigo) : res.rotulo || res.entrada.municipio || 'Imóvel');
-      if (nome === null) { return; }
-      nome = nome.replace(/^\s+|\s+$/g, '') || 'Imóvel sem nome';
-    }
-    var u = { id: id, nome: nome, codigo: res.uso.codigo || '', consulta: res.id, lido: res.uso.quando, salvo: new Date().toISOString(), ha: res.uso.calc.total_ha,
+    var ja = USOS[idUso(res)], dono = res.uso.codigo ? carDono(res.uso.codigo) : null;
+    if (ja) { return gravarUso(res, ja.nome, ja.prop, dono); }
+    if (dono) { return gravarUso(res, dono.nome, dono.id, dono); } // CAR já cadastrado: vai direto para a fazenda certa
+    perguntarFazenda(res, null, function (nome, d) {
+      var p = anexarFazenda(res, d, nome); if (p === null) { return aviso('Memória cheia: não consegui anexar à fazenda.', 6000); }
+      gravarUso(res, nome, p, p ? propPorId(p) : null);
+    });
+  }
+  function gravarUso(res, nome, prop, faz) {
+    var id = idUso(res), ja = USOS[id];
+    var u = { id: id, nome: nome, prop: prop || '', codigo: res.uso.codigo || '', consulta: res.id, lido: res.uso.quando, salvo: new Date().toISOString(), ha: res.uso.calc.total_ha,
       quadro: res.uso.calc.quadro.map(function (g) { return { id: g.id, nome: g.nome, cor: g.cor, ha: g.ha, soLinha: !!g.soLinha }; }), res: JSON.parse(JSON.stringify(res)) };
     // a base de comparação só troca quando entra um ZIP novo
     var novoZip = !ja || ja.lido !== res.uso.quando, c = res.car_entrada;
@@ -4128,14 +4268,14 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
       if (!ok) { return aviso('Não coube ou o navegador não deixou guardar. Nada foi salvo.', 7000); }
       USOS[id] = resumoSalvo(u); pintarSalvar(); desenharUsos(); desenharPropriedades(); nuvemDesfez('uso', id); nuvemMudou();
       try { if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); } } catch (e) { /* nada */ }
-      aviso((ja ? 'Atualizado' : 'Salvo') + ': ' + nome + '. Está na aba Consultas e abre sem internet.', 6000);
+      aviso((ja ? 'Atualizado' : 'Salvo') + (faz ? ' na fazenda ' + faz.nome + '.' : ': ' + nome + '. Está na aba Consultas.') + ' Abre sem internet.', 6000);
       if (novoZip) { verificarUso(id, true); }
     });
   }
   // ---- o CAR foi retificado? compara o SICAR de agora com o que está salvo
   var conferindo = {}, falhaVerif = {};
   function precisa(u) { return u && u.codigo && validoCAR(u.codigo) && !conferindo[u.id] && !(u.verif && Date.now() - Date.parse(u.verif.quando) < 864e5) && !(falhaVerif[u.id] && Date.now() - falhaVerif[u.id] < 36e5); }
-  function repintar() { pintarSalvar(); desenharUsos(); }
+  function repintar() { pintarSalvar(); desenharUsos(); desenharPropriedades(); }
   function verificarUso(id, forcar, cb) {
     var u = USOS[id]; cb = cb || function () {};
     if (semBase() || !u || !u.codigo || !validoCAR(u.codigo) || conferindo[id] || (!forcar && !precisa(u))) { return cb(); }
@@ -4211,16 +4351,18 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     $('usos-info').textContent = l.length ? l.length + (l.length === 1 ? ' imóvel guardado' : ' imóveis guardados') + ' neste aparelho, com os desenhos do CAR. Abre sem internet.' : 'Nenhum ainda. Abra o ZIP do CAR no Resultado e toque em "Salvar uso da terra no app".';
     el.innerHTML = l.map(function (u) {
       return '<div class="hitem"><div><b>' + esc(u.nome) + '</b> <small>' + R.br(u.ha, 2) + ' ha</small><br><small>' + (u.codigo ? esc(curtoCAR(u.codigo)) + ' · ' : '') + 'salvo em ' + quandoBR(u.salvo) + '</small><div class="usos-q">' +
-        u.quadro.filter(function (g) { return !g.soLinha && /^(rl|app|veg|cons)$/.test(g.id); }).map(function (g) { return '<span><i style="background:' + g.cor + '"></i>' + esc(g.nome.replace(/ \(.*/, '')) + ' ' + R.br(g.ha, 2) + ' ha</span>'; }).join('') + '</div>' + htmlVerif(u) + '</div>' +
-        '<div class="hbt"><button data-uabrir="' + esc(u.id) + '">Abrir</button><button data-uapagar="' + esc(u.id) + '" class="sec">Apagar</button></div></div>';
+        u.quadro.filter(function (g) { return !g.soLinha && /^(rl|app|veg|cons)$/.test(g.id); }).map(function (g) { return '<span><i style="background:' + g.cor + '"></i>' + esc(g.nome.replace(/ \(.*/, '')) + ' ' + R.br(g.ha, 2) + ' ha</span>'; }).join('') + '</div><button class="faz-u" data-ufaz="' + esc(u.id) + '">' + (fazendaDoUso(u) ? 'Fazenda: ' + esc(fazendaDoUso(u).nome) + ' ›' : 'Anexar a uma fazenda ›') + '</button>' + htmlVerif(u) + '</div>' +
+        '<div class="hbt"><button data-uabrir="' + esc(u.id) + '">Abrir</button><button data-umapa="' + esc(u.id) + '">Ver no mapa</button><button data-uapagar="' + esc(u.id) + '" class="sec">Apagar</button></div></div>';
     }).join('');
     b = el.getElementsByTagName('button');
     for (i = 0; i < b.length; i++) {
       b[i].onclick = function () {
         var id = this.getAttribute('data-uabrir'); if (id) { return abrirUso(id); }
+        id = this.getAttribute('data-umapa'); if (id) { return verSalvosNoMapa([id]); }
+        id = this.getAttribute('data-ufaz'); if (id) { return trocarFazenda(id); }
         if (this.getAttribute('data-confirma') !== '1') { this.setAttribute('data-confirma', '1'); this.textContent = 'Confirmar'; return; }
         id = this.getAttribute('data-uapagar');
-        mexerUso(function (st) { st['delete'](id); }, function (ok) { if (!ok) { return aviso('Não consegui apagar.'); } nuvemApagou('uso', id); nuvemMudou(); delete USOS[id]; pintarSalvar(); desenharUsos(); desenharPropriedades(); });
+        mexerUso(function (st) { st['delete'](id); }, function (ok) { if (!ok) { return aviso('Não consegui apagar.'); } nuvemApagou('uso', id); nuvemMudou(); delete USOS[id]; if (SV[id]) { mostrarSalvo(id, false); } pintarSalvar(); desenharUsos(); desenharPropriedades(); });
       };
     }
   }
@@ -5352,9 +5494,11 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
   var novaPropAntiga=$('b-nova-prop').onclick;
   $('b-nova-prop').onclick=function(){var c=$('np-car').value.trim();if(c&&(!validoCAR(c)||carDono(c)))return aviso('CAR inválido ou já cadastrado. Se desejar, pré-cadastre sem código.');novaPropAntiga.call(this);};
   function geomSalva(m){if(m.geom)return m.geom;var v=m.vertices||[];if(v.length===1)return {type:'Point',coordinates:v[0]};if(v.length<2)return null;return m.area_ha&&v.length>=3?{type:'Polygon',coordinates:[v.concat([v[0]])]}:{type:'LineString',coordinates:v};}
-  desenharPropriedades=function(){var ps=lerProps(),ms=lerMedidas();$('props-info').textContent=ps.length+' fazenda(s) cadastrada(s).';$('props-lista').innerHTML=ps.length?ps.map(function(p){var r=totalCAR(p),its=p.itens||[],m=ms.filter(function(x){return x.propriedadeId===p.id;});return '<div class="bloco"><h3>'+esc(p.nome)+'</h3><p class="sub">'+esc(p.municipio||'Município não informado')+'</p><div class="rx-total">'+(r?R.br(r.ha,2)+' ha de perímetro unido'+(r.n<its.length?' (parcial)':''):'Área geográfica não disponível')+'<br><small>'+its.length+' CAR(s) · '+m.length+' medida(s)'+(r&&r.sobrep>.001?' · sobreposição: '+R.br(r.sobrep,2)+' ha':'')+'</small></div>'+(p.car&&!its.length?'<p>CAR informado: '+esc(p.car)+'</p>':'')+its.map(function(i,k){return '<div class="rx-car"><b>'+esc(i.codigo)+'</b><br><small>'+esc(i.status||'Status não informado')+(i.area_ha?' · '+R.br(i.area_ha,2)+' ha declarados':'')+'</small><p>'+(USOS[canonCAR(i.codigo)]?'<button data-uso-faz="'+canonCAR(i.codigo)+'">Uso da terra</button> ':'')+'<button data-unlink="'+k+'" data-p="'+esc(p.id)+'">Desvincular</button></p></div>';}).join('')+m.map(function(i){return '<p class="prop-sub">'+esc(i.nome)+' · '+esc(textoMedida(i))+'</p>';}).join('')+'<div class="linha"><button data-ver-faz="'+esc(p.id)+'" class="prim">Ver tudo no mapa</button><button data-geo-faz="'+esc(p.id)+'">GeoJSON</button><button data-del-faz="'+esc(p.id)+'">Excluir</button></div></div>';}).join(''):'<p class="box">Pré-cadastre pelo nome ou selecione um CAR no mapa.</p>';
-    $('props-lista').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.usoFaz)return abrirUso(b.dataset.usoFaz);var p=propPorId(b.dataset.p||b.dataset.verFaz||b.dataset.geoFaz||b.dataset.delFaz);if(!p)return;var fs=[];(p.itens||[]).forEach(function(i){if(i.geom)fs.push({type:'Feature',properties:{car:i.codigo,area_declarada:i.area_ha},geometry:i.geom});});if(p.geom)fs.push({type:'Feature',properties:{tipo:'perímetro manual'},geometry:p.geom});ms.filter(function(m){return m.propriedadeId===p.id;}).forEach(function(m){var g=geomSalva(m);if(g)fs.push({type:'Feature',properties:{nome:m.nome,tipo:m.tipo},geometry:g});});
-    if(b.dataset.verFaz){aba('mapa');modo('padrao');camadaFaz.clearLayers();mapa.closePopup();var l=L.geoJSON({type:'FeatureCollection',features:fs},{pointToLayer:pontoVisivel,interactive:false,style:function(f){return {color:f.properties.car?'#28d9e8':'#fbb52b',weight:3,fillOpacity:.12};}}).addTo(camadaFaz);setTimeout(function(){if(l.getBounds().isValid())mapa.fitBounds(l.getBounds(),{maxZoom:18,padding:[45,45]});else if(p.centroide)mapa.setView([p.centroide[1],p.centroide[0]],15);else aviso('Sem geometria disponível.');},100);return;}
+  function usosDaFazenda(p){return Object.keys(USOS).map(function(k){return USOS[k];}).filter(function(u){var f=fazendaDoUso(u);return f&&f.id===p.id;});}
+  function htmlUsoFaz(u){return '<div class="rx-car"><b>Uso da terra</b> <small>'+R.br(u.ha,2)+' ha · salvo em '+quandoBR(u.salvo).slice(0,10)+'</small><div class="usos-q">'+u.quadro.filter(function(g){return !g.soLinha&&/^(rl|app|veg|cons)$/.test(g.id);}).map(function(g){return '<span><i style="background:'+g.cor+'"></i>'+esc(g.nome.replace(/ \(.*/,''))+' '+R.br(g.ha,2)+' ha</span>';}).join('')+'</div>'+(u.verif&&u.verif.itens.length?htmlVerif(u):'')+'<p><button data-uso-faz="'+esc(u.id)+'">Abrir</button> <button data-uso-mapa="'+esc(u.id)+'">Ver camadas no mapa</button></p></div>';}
+  desenharPropriedades=function(){var ps=lerProps(),ms=lerMedidas();$('props-info').textContent=ps.length+' fazenda(s) cadastrada(s).';$('props-lista').innerHTML=ps.length?ps.map(function(p){var r=totalCAR(p),its=p.itens||[],m=ms.filter(function(x){return x.propriedadeId===p.id;});return '<div class="bloco"><h3>'+esc(p.nome)+'</h3><p class="sub">'+esc(p.municipio||'Município não informado')+'</p><div class="rx-total">'+(r?R.br(r.ha,2)+' ha de perímetro unido'+(r.n<its.length?' (parcial)':''):'Área geográfica não disponível')+'<br><small>'+its.length+' CAR(s) · '+m.length+' medida(s)'+(r&&r.sobrep>.001?' · sobreposição: '+R.br(r.sobrep,2)+' ha':'')+'</small></div>'+(p.car&&!its.length?'<p>CAR informado: '+esc(p.car)+'</p>':'')+its.map(function(i,k){return '<div class="rx-car"><b>'+esc(i.codigo)+'</b><br><small>'+esc(i.status||'Status não informado')+(i.area_ha?' · '+R.br(i.area_ha,2)+' ha declarados':'')+'</small><p>'+'<button data-unlink="'+k+'" data-p="'+esc(p.id)+'">Desvincular</button></p></div>';}).join('')+usosDaFazenda(p).map(htmlUsoFaz).join('')+m.map(function(i){return '<p class="prop-sub">'+esc(i.nome)+' · '+esc(textoMedida(i))+'</p>';}).join('')+'<div class="linha"><button data-ver-faz="'+esc(p.id)+'" class="prim">Ver tudo no mapa</button><button data-geo-faz="'+esc(p.id)+'">GeoJSON</button><button data-del-faz="'+esc(p.id)+'">Excluir</button></div></div>';}).join(''):'<p class="box">Pré-cadastre pelo nome ou selecione um CAR no mapa.</p>';
+    $('props-lista').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.dataset.usoFaz)return abrirUso(b.dataset.usoFaz);if(b.dataset.usoMapa)return verSalvosNoMapa([b.dataset.usoMapa]);var p=propPorId(b.dataset.p||b.dataset.verFaz||b.dataset.geoFaz||b.dataset.delFaz);if(!p)return;var fs=[];(p.itens||[]).forEach(function(i){if(i.geom)fs.push({type:'Feature',properties:{car:i.codigo,area_declarada:i.area_ha},geometry:i.geom});});if(p.geom)fs.push({type:'Feature',properties:{tipo:'perímetro manual'},geometry:p.geom});ms.filter(function(m){return m.propriedadeId===p.id;}).forEach(function(m){var g=geomSalva(m);if(g)fs.push({type:'Feature',properties:{nome:m.nome,tipo:m.tipo},geometry:g});});
+    if(b.dataset.verFaz){aba('mapa');modo('padrao');camadaFaz.clearLayers();mapa.closePopup();var l=L.geoJSON({type:'FeatureCollection',features:fs},{pointToLayer:pontoVisivel,interactive:false,style:function(f){return {color:f.properties.car?'#28d9e8':'#fbb52b',weight:3,fillOpacity:.12};}}).addTo(camadaFaz);setTimeout(function(){if(l.getBounds().isValid())mapa.fitBounds(l.getBounds(),{maxZoom:18,padding:[45,45]});else if(p.centroide)mapa.setView([p.centroide[1],p.centroide[0]],15);else if(!usosDaFazenda(p).length)aviso('Sem geometria disponível.');var us=usosDaFazenda(p);if(us.length)verSalvosNoMapa(us.map(function(u){return u.id;}));},100);return;}
     if(b.dataset.geoFaz){if(!fs.length)return aviso('Sem geometria para exportar.');return baixar('fazenda.geojson',JSON.stringify({type:'FeatureCollection',features:fs},null,2),'application/geo+json');}
     if(b.dataset.unlink!==undefined){if(!confirm('Desvincular este CAR? O registro oficial não será alterado.'))return;var it=p.itens.splice(Number(b.dataset.unlink),1)[0];if(canonCAR(p.car)===canonCAR(it.codigo))p.car=p.itens.length?p.itens[0].codigo:'';if(!gravarLS(CH_PROPS,lerProps().map(function(x){return x.id===p.id?p:x;})))return aviso('Falha ao salvar.');}
     if(b.dataset.delFaz){if(!confirm('Excluir fazenda local? As medidas serão mantidas sem vínculo.'))return;var l=lerMedidas();l.forEach(function(m){if(m.propriedadeId===p.id)m.propriedadeId=null;});if(!gravarLS(CH_MED,l)||!gravarLS(CH_PROPS,lerProps().filter(function(x){return x.id!==p.id;})))return aviso('Falha ao excluir.');}desenharPropriedades();};});};
