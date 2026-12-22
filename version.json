@@ -1,1 +1,1 @@
-{"version":"0.10.0","changes":["Camada Fundiária: a região pintada por situação da terra","Camada Ambiental: desmatamento, embargo, CAR e áreas protegidas em cores","Legenda com a contagem de cada cor"]}
+{"version":"0.11.0","changes":["Arquivo aberto é conferido no mapa antes de analisar","Lê KMZ, GPX, CSV, shapefile, linhas e vários pontos ou áreas","Resultado resumido, com seções que abrem uma por vez","Toque no mapa mostra uma faixa curta e o botão Ver mais","Tela inicial com uma busca só"]}

@@ -32,4 +32,9 @@ assert.equal(K('fund',{camada:'incra-tit'}),'tit');assert.equal(K('fund',{camada
 assert.equal(K('fund',{camada:98,atributos:{situacimov:'TITULADANAOREGISTRADA'}}),'tnr');assert.equal(K('fund',{camada:'incra-tit',atributos:{situacimov:'titulada, falta registrar'}}),'tnr');assert.equal(K('fund',{camada:98,rotulo:'GLEBA Y'}),null);assert.equal(K('fund',{camada:93}),'iter');assert.equal(K('fund',{camada:100}),'prot');
 assert.equal(K('amb',{tema:'Desmatamento PRODES',atributos:{year:2008}}),'ant');assert.equal(K('amb',{tema:'Desmatamento PRODES',atributos:{year:2015}}),'pos');assert.equal(K('amb',{tema:'Embargo IBAMA'}),'emb');assert.equal(K('amb',{fonte:'sicar',status:'SU'}),'carsu');assert.equal(K('amb',{camada:93}),null);
 for(const t of ['fund','amb'])for(const i of R.TEMAS[t].iterpa){const c=R.CAMADAS.find(x=>x.id===i);assert(c,'camada '+i);assert(K(t,{camada:i,tema:c.tema}),t+' '+c.tema);}}
+// busca única e resumo
+{const T=x=>R.tipoBusca(x).tipo;assert.equal(R.tipoBusca('pa1503507 8389C71ED8F34ADAB3DC74F0ECAA3D65').codigo,'PA-1503507-8389C71ED8F34ADAB3DC74F0ECAA3D65');
+assert.equal(T('-1,78 -47,46'),'coord');assert.equal(T("1°47'02,5\"S 47°28'28,5\"W"),'coord');assert.equal(T('23S 224000 9802000'),'coord');assert.equal(T('UTM 23S 224000 9802000'),'coord');for(const x of ['lote 21','processo 2021/123','62304091','sitio sao luis','f63f585d-604c-4cbc-b7ad-c16f59157980'])assert.equal(T(x),'nome',x);assert.equal(T('PA-1503507-83'),'erro');
+const m={rotulo:'x'},pp=R.principais({geometria:q(0,0,500,200),fontes:{iterpa:{ok:true}},achados:[a(73,'GLEBA X',q(-9,-9,900,900),{matricula:'NADA CONSTA'})],semaforo:{fundiario:{cor:'amarelo',motivos:['f']},ambiental:{cor:'vermelho',motivos:['Embargo']},credito:{cor:'verde',motivos:['c']}}},[]);
+assert.equal(pp[0].t,'Embargo');assert.equal(pp[1].t,'Terra da União: GLEBA X.');assert(pp.length<=3);}
 console.log('Fundiário: sobreposições, ficha e busca OK');
