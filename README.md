@@ -1,9 +1,14 @@
-# Raio-X da Terra — Campo 0.4.1
+# Raio-X da Terra — Campo 0.7.0
 
 Aplicativo de campo para consultas territoriais por GPS.
 
 - [Aplicativo web oficial](https://reprogenagenda-rgb.github.io/raio-x-da-terra/)
 - [APK Android de teste 0.3.1](https://github.com/reprogenagenda-rgb/raio-x-da-terra/releases/tag/android-v0.3.1) — abre a versão web atualizada, sem reinstalação.
+
+## Novidades 0.7.0
+
+- Uso da terra declarado: abre o ZIP "Baixar feições" da Consulta Pública do CAR e calcula Reserva Legal, APP, vegetação nativa e área consolidada, com conferências e cruzamento com o PRODES. O arquivo é lido só no aparelho.
+- Busca por código do CAR usa a cópia do ITERPA quando o SICAR não responde.
 
 ## Novidades 0.4.1
 

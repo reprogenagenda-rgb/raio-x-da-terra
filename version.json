@@ -1,1 +1,1 @@
-{"version":"0.6.2","changes":["Histórico de caminhadas em Medidas","Gravação local verificada e rascunhos GPS","Backup com trajetos e rascunhos"]}
+{"version":"0.7.0","changes":["Uso da terra declarado no CAR: Reserva Legal, APP, vegetação nativa e área consolidada","Conferência automática com o desmatamento PRODES","Busca do CAR continua pela cópia do ITERPA quando o SICAR cai"]}
