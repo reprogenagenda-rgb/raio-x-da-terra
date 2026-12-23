@@ -61,3 +61,6 @@ Função nova entra aqui junto com o teste. Para tirar um item, só com pedido d
 - E45 O app pode ser instalado na tela inicial
 - E46 O nome da área aparece só ao tocar nela, na horizontal, e some no toque fora e na medição
 - E47 Ao segurar um ponto da medida ele vira alfinete com a ponta acima do dedo; ao soltar, volta a ser bolinha no lugar da ponta
+- E48 Fechar área limpa o mapa, não apaga nada, continua fechada ao reabrir o app e a consulta reabre em Consultas
+- E49 Pergunta antes de fechar uso da terra não salvo, e salva e fecha
+- E50 Ao abrir arquivo novo, a área anterior sai da frente, e volta se cancelar
