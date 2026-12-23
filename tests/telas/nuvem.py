@@ -15,11 +15,12 @@ def sql(q, a=None, anon=False, ler=False):
 sql("""drop schema if exists raiox cascade; drop schema if exists extensions cascade; create schema extensions; create extension pgcrypto schema extensions;
 do $$ begin create role anon; exception when duplicate_object then null; end $$; do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
 drop function if exists public.raiox_ativar(text,text,text,text), public.raiox_entrar(text,text,text), public.raiox_sair(text,boolean), public.raiox_enviar(text,jsonb,text), public.raiox_baixar(text,bigint), public.raiox_estado(text);""")
-sql(open(os.path.join(RAIZ, 'nuvem', 'estrutura.sql'), encoding='utf-8').read()); sql("insert into raiox.convites values (raiox.hash('CODIGO1'), null, now() + interval '1 day')"); sql(open(os.path.join(RAIZ, 'nuvem', '2-convites.sql'), encoding='utf-8').read()); sql("insert into raiox.convites(codigo_hash, expira, usos_max, limite_bytes) values (raiox.hash('GRUPO2345'), now() + interval '1 day', 2, 10485760)")
+sql(open(os.path.join(RAIZ, 'nuvem', 'estrutura.sql'), encoding='utf-8').read()); sql("insert into raiox.convites values (raiox.hash('CODIGO1'), null, now() + interval '1 day')"); sql(open(os.path.join(RAIZ, 'nuvem', '2-convites.sql'), encoding='utf-8').read()); sql(open(os.path.join(RAIZ, 'nuvem', '3-tempo.sql'), encoding='utf-8').read()); sql("insert into raiox.convites(codigo_hash, expira, usos_max, limite_bytes) values (raiox.hash('GRUPO2345'), now() + interval '1 day', 2, 10485760)")
 ARG = {'ativar': ['p_codigo', 'p_login', 'p_senha', 'p_aparelho'], 'entrar': ['p_login', 'p_senha', 'p_aparelho'], 'sair': ['p_token', 'p_todos'], 'enviar': ['p_token', 'p_itens', 'p_aparelho'], 'baixar': ['p_token', 'p_depois'], 'estado': ['p_token']}
-CORPOS, FALHAS = [], []
+CORPOS, FALHAS, CORTA = [], [], []
 async def rpc(r, j):
     f = r.request.url.split('raiox_')[1]; CORPOS.append(r.request.post_data); b = json.loads(r.request.post_data)
+    if CORTA and f == 'enviar' and len(r.request.post_data) > 900000: CORTA.append(1); return await j({'code': '57014', 'message': 'canceling statement due to statement timeout'}, 500)
     try: await j(await asyncio.to_thread(sql, 'select public.raiox_%s(%s)' % (f, ','.join(a + '=>%s' + ('::jsonb' if a == 'p_itens' else '') for a in ARG[f])), [json.dumps(b[a]) if a == 'p_itens' else b[a] for a in ARG[f]], True, True))
     except psycopg2.Error as e: await j({'message': str(e)}, 400)
 def ok(n, v, x=''):
@@ -58,6 +59,10 @@ async def main():
         ok('convite respeita o limite de pessoas', 'limite de pessoas' in await g3.inner_text('#cv-erro'), await g3.inner_text('#cv-erro')); ok('conta de convidado começa vazia, com espaço menor', await ls(g1, 'propriedades') in (None, []) and sql("select max(limite_bytes) from raiox.contas where login like 'jose%'", ler=True) == 10485760)
         await por(g1, 'pontos', [{'id': 'Z1', 'nome': 'X', 'lat': Y, 'lon': X, 'quando': '2026-01-02'}]); await sinc(g1); r = await sinc(g2); ok('um convidado não vê os dados do outro', not await ls(g2, 'pontos'), r)
         ok('código antigo de uma pessoa só continua valendo uma vez', sql("select usado is not null and usos = 1 from raiox.convites where codigo_hash = raiox.hash('CODIGO1')", ler=True))
+        CORTA.append(0); await por(g1, 'notas', {'pesada': 'x' * 1200000}); await por(g1, 'pontos', [{'id': 'Z2', 'nome': 'Depois', 'lat': Y, 'lon': X, 'quando': '2026-01-03'}]); r = await sinc(g1)
+        n = lambda: sql("select count(*) from raiox.itens i join raiox.contas c on c.id=i.conta where c.login='jose.da.silva' and (i.id='Z2' or i.id='pesada')", ler=True); m = await g1.evaluate("document.querySelector('#nuvem').innerText"); a1 = n(); q = len(CORTA)
+        await g1.evaluate("()=>{window.__r=null;RAIOX.ui.sincronizar(false,(e,c)=>{window.__r=[e]})}"); await g1.wait_for_function('window.__r', timeout=20000); q2 = len(CORTA); CORTA.clear(); await sinc(g1)
+        ok('item pesado não segura o resto, avisa, não gasta dados à toa e sobe depois', r[0] is None and a1 == 1 and 'Ainda não subiu' in m and q == 2 and q2 == q and n() == 2, [r, a1, m, q, q2, n()])
         ok('sem erro de página', not er, er); await b.close()
     print('NUVEM:', 'tudo certo' if not FALHAS else 'FALHAS: ' + ', '.join(FALHAS)); sys.exit(1 if FALHAS else 0)
 asyncio.run(main())

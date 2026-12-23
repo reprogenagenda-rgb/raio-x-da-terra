@@ -987,7 +987,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.21.0';
+  R.VERSAO = '0.21.1';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -6030,19 +6030,23 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
       var n = nvLer(), fila = [], voltar = false;
       Object.keys(loc).forEach(function (k) { var l = loc[k], m = n.marca[k]; if (n.apagar[k]) { return; } if (!m || m.h !== l.h) { fila.push({ k: k, h: l.h, i: { tipo: l.tipo, id: l.id, base: m ? m.v : 0, dados: l.dados } }); } });
       Object.keys(n.apagar).forEach(function (k) { if (loc[k]) { nvGravar(function (z) { delete z.apagar[k]; }); return; } var m = n.marca[k], c = k.indexOf('|'); fila.push({ k: k, h: '', i: { tipo: k.slice(0, c), id: k.slice(c + 1), base: m ? m.v : 0, apagado: true } }); });
+      // os leves sobem primeiro: um imóvel pesado não segura o resto
+      fila.forEach(function (x) { x.t = JSON.stringify(x.i).length; }); fila.sort(function (a, b) { return a.t - b.t; });
+      fila = fila.filter(function (x) { var p = (n.pesados || {})[x.k]; if (!conta.manual && p && p.h === x.h && Date.now() - p.q < 216e5) { conta.pesados.push(x); return false; } return true; }); // no automático, tenta o pesado de novo só depois de 6 horas, para poupar os dados do celular
       function lote(sozinho) {
         if (!fila.length) { return cb(null, voltar); }
-        var b = [], tam = 0, s; while (fila.length && b.length < (sozinho ? 1 : 200)) { s = JSON.stringify(fila[0].i).length; if (b.length && tam + s > 900000) { break; } tam += s; b.push(fila.shift()); }
+        var b = [], tam = 0, s; while (fila.length && b.length < (sozinho ? 1 : 200)) { s = fila[0].t; if (b.length && tam + s > 900000) { break; } tam += s; b.push(fila.shift()); }
         nvPedir('enviar', { p_token: tok, p_itens: b.map(function (x) { return x.i; }), p_aparelho: nvAparelho() }, function (e, r) {
           if (e === 'recusado' && b.length > 1) { fila = b.concat(fila); return lote(true); }
           if (e === 'recusado') { conta.fora++; return lote(sozinho); }
+          if (e && b.length === 1 && b[0].t > 900000 && navigator.onLine) { conta.pesados.push(b[0]); nvGravar(function (z) { z.pesados = z.pesados || {}; z.pesados[b[0].k] = { h: b[0].h, q: Date.now() }; }); return lote(sozinho); }
           if (e) { return cb(e); }
           if (r.erro && !r.itens) { return cb(r.erro); }
           var maior = 0; nvGravar(function (z) {
             r.itens.forEach(function (x, j) {
               if (x.conflito) { voltar = true; z.cursor = Math.min(z.cursor, x.versao - 1); return; }
               if (x.grande) { conta.fora++; return; }
-              z.marca[b[j].k] = { h: b[j].h, v: x.versao }; if (b[j].i.apagado) { delete z.apagar[b[j].k]; } maior = Math.max(maior, x.versao); conta.foi++;
+              z.marca[b[j].k] = { h: b[j].h, v: x.versao }; if (z.pesados) { delete z.pesados[b[j].k]; } if (b[j].i.apagado) { delete z.apagar[b[j].k]; } maior = Math.max(maior, x.versao); conta.foi++;
             });
             // só o que eu mesmo mandei é novo: não precisa baixar de volta
             if (!voltar && r.antes <= z.cursor && maior) { z.cursor = Math.max(z.cursor, maior); }
@@ -6055,7 +6059,7 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     });
   }
   function sincronizar(manual, cb) {
-    var n = nvLer(), conta = { foi: 0, veio: 0, juntos: 0, fora: 0, mudou: false }, voltas = 0; cb = cb || function () {};
+    var n = nvLer(), conta = { foi: 0, veio: 0, juntos: 0, fora: 0, mudou: false, pesados: [], manual: manual }, voltas = 0; cb = cb || function () {};
     if (!n.token) { return cb('sem conta'); }
     if (nuv.rodando) { nuv.denovo = true; return cb('rodando'); }
     if (semBase()) { if (manual) { aviso('Sem internet. Os dados estão no aparelho e sobem depois.', 5000); } return cb('sem internet'); }
@@ -6063,15 +6067,16 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     function fim(e) {
       nuv.rodando = false; nuv.erro = !!e;
       if (e === 'sessao') { nvGravar(function (z) { delete z.token; }); nuv.msg = 'A entrada venceu ou foi encerrada em outro aparelho. Entre de novo; nada foi perdido.'; } else if (e) { nuv.msg = { cheio: 'A nuvem está cheia. O que faltou continua no aparelho.', memoria: 'A memória do aparelho está cheia: nem tudo da nuvem coube aqui.' }[e] || 'A nuvem não respondeu. Seus dados continuam no aparelho e sobem depois.'; } else {
-        nuv.msg = conta.fora ? conta.fora + ' item(ns) grande(s) demais ficaram só no aparelho.' : conta.juntos ? conta.juntos + ' item(ns) mudaram em dois aparelhos e foram juntados.' : ''; nvGravar(function (z) { z.ultimo = new Date().toISOString(); });
+        nuv.erro = conta.pesados.length > 0;
+        nuv.msg = conta.pesados.length ? 'O resto está em dia. Ainda não subiu: ' + conta.pesados.map(function (x) { return (x.i.dados && (x.i.dados.nome || x.i.dados.rotulo) || 'um item') + ' (' + R.br(x.t / 1048576, 1) + ' MB)'; }).join(', ') + '. Continua guardado no aparelho.' : conta.fora ? conta.fora + ' item(ns) grande(s) demais ficaram só no aparelho.' : conta.juntos ? conta.juntos + ' item(ns) mudaram em dois aparelhos e foram juntados.' : ''; nvGravar(function (z) { z.ultimo = new Date().toISOString(); });
       }
       if (conta.mudou) { desenharMedidas(); desenharPontos(); desenharHistorico(); desenharChecklist(); carregarUsos(); if (estado.atual && document.activeElement !== $('notas')) { $('notas').value = lerLS(CH_NOTAS, {})[estado.atual.id] || ''; } }
       if (!e) { nvPedir('estado', { p_token: n.token }, function (x, r) { if (!x && !r.erro) { nvGravar(function (z) { z.uso = { bytes: r.bytes, limite: r.limite, aparelhos: r.aparelhos, tipos: r.tipos }; }); pintarNuvem(); } }); }
-      pintarNuvem(); if (manual) { aviso(e ? nuv.msg : 'Nuvem em dia: ' + conta.foi + ' enviado(s), ' + (conta.veio + conta.juntos) + ' recebido(s).', 5000); }
+      pintarNuvem(); if (manual) { aviso(e || conta.pesados.length ? nuv.msg : 'Nuvem em dia: ' + conta.foi + ' enviado(s), ' + (conta.veio + conta.juntos) + ' recebido(s).', 5000); }
       if (nuv.denovo) { nuv.denovo = false; nuvemMudou(); } else if (e === 'fora') { clearTimeout(nuv.timer); nuv.timer = setTimeout(function () { sincronizar(false); }, 300000); }
       cb(e || null, conta);
     }
-    (function volta() { voltas++; nvBaixar(n.token, conta, function (e) { if (e) { return fim(e); } nvEnviar(n.token, conta, function (e2, voltar) { if (e2) { return fim(e2); } if (voltar && voltas < 4) { return volta(); } fim(null); }); }); }());
+    (function volta() { voltas++; conta.pesados = []; nvBaixar(n.token, conta, function (e) { if (e) { return fim(e); } nvEnviar(n.token, conta, function (e2, voltar) { if (e2) { return fim(e2); } if (voltar && voltas < 4) { return volta(); } fim(null); }); }); }());
   }
   // ---- convite no próprio link (#convite=CÓDIGO): nome, senha e pronto
   function usuarioDe(nome) {
