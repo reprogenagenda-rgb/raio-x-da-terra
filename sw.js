@@ -1,5 +1,5 @@
 const prefix = 'raiox-terra-' + self.registration.scope;
-const cacheName = prefix + '0.19.0-1';
+const cacheName = prefix + '0.20.0-1';
 const files = ['./','./index.html','./install.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const urls = files.map(path => new URL(path, self.registration.scope).href);
 const entry = urls[1];
@@ -18,6 +18,22 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 })()));
 self.addEventListener('fetch', event => {
   const req = event.request;
+  // arquivo mandado de outro aplicativo pelo Compartilhar: guarda e abre o app com ele
+  if (req.method === 'POST' && new URL(req.url).pathname === new URL('./receber', self.registration.scope).pathname) {
+    event.respondWith((async () => {
+      let ok = '0';
+      try {
+        const f = (await req.formData()).get('arquivo');
+        if (f && f.size) {
+          const c = await caches.open('raiox-recebido');
+          await c.put(new URL('./arquivo-recebido', self.registration.scope).href, new Response(f, {headers:{'X-Nome':encodeURIComponent(f.name || 'arquivo.kml')}}));
+          ok = '1';
+        }
+      } catch (e) {}
+      return Response.redirect(new URL('./?arquivo=' + ok, self.registration.scope).href, 303);
+    })());
+    return;
+  }
   if (req.method !== 'GET') return;
   const nav = appNavigation(req);
   if (!nav && !urls.includes(req.url)) return;

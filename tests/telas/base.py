@@ -29,7 +29,7 @@ def kml():
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
 class Bases:
     """Imita as bases oficiais."""
-    fora = False; area = 247.0; atualizado = '2026-01-10T00:00:00Z'; nuvem = None
+    fora = False; vizinhos = []; area = 247.0; atualizado = '2026-01-10T00:00:00Z'; nuvem = None
     async def rota(self, r):
         u = r.request.url; H = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*'}
         async def j(d, st=200): await r.fulfill(status=st, content_type='application/json', headers=H, body=json.dumps(d))
@@ -42,7 +42,7 @@ class Bases:
             if self.fora: return await r.abort()
             if 'geoserver.car.gov.br' in u:
                 if 'historico' in u: return await j({'features': []})
-                return await j({'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'geometry': poligono(IMOVEL), 'properties': {'cod_imovel': CAR, 'status_imovel': 'AT', 'area': self.area, 'm_fiscal': 4.4, 'tipo_imovel': 'IRU', 'municipio': 'Irituia', 'condicao': 'Aguardando', 'data_atualizacao': self.atualizado}}]})
+                return await j({'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'geometry': poligono(IMOVEL), 'properties': {'cod_imovel': CAR, 'status_imovel': 'AT', 'area': self.area, 'm_fiscal': 4.4, 'tipo_imovel': 'IRU', 'municipio': 'Irituia', 'condicao': 'Aguardando', 'data_atualizacao': self.atualizado}}] + [{'type': 'Feature', 'geometry': poligono(a), 'properties': {'cod_imovel': 'PA-1503507-' + c * 32, 'status_imovel': 'AT', 'area': 50.0, 'm_fiscal': 1.0, 'tipo_imovel': 'IRU', 'municipio': 'Irituia'}} for c, a in self.vizinhos if CAR not in u + (r.request.post_data or '')]})
             if 'yearly_deforestation' in u: return await j({'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'geometry': poligono(ret(.012, .002, .015, .005)), 'properties': {'year': 2015, 'class_name': 'd2015', 'image_date': '2015-07-01', 'area_km': .1}}]})
             if 'consulta.car.gov.br/api' in u: return await r.abort()
             if 'consulta.car.gov.br' in u: return await r.fulfill(status=200, content_type='text/html', body='CAR')
@@ -57,8 +57,8 @@ async def navegador(p):
     c = os.environ.get('CHROME', '/usr/bin/google-chrome')
     return await p.chromium.launch(executable_path=c if os.path.exists(c) else None, args=['--no-sandbox'])
 
-async def aparelho(b, bases, url, erros, resposta='Teste'):
-    c = await b.new_context(viewport={'width': 412, 'height': 880}, device_scale_factor=1, service_workers='block', accept_downloads=True,
+async def aparelho(b, bases, url, erros, resposta='Teste', sw='block'):
+    c = await b.new_context(viewport={'width': 412, 'height': 880}, device_scale_factor=1, service_workers=sw, accept_downloads=True,
                             geolocation={'latitude': Y+.005, 'longitude': X+.01, 'accuracy': 5}, permissions=['geolocation', 'clipboard-read', 'clipboard-write'])
     await c.route('**/*', bases.rota); g = await c.new_page(); g.perguntas = []
     g.on('pageerror', lambda e: erros.append(str(e)))

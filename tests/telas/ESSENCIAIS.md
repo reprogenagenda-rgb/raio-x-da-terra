@@ -64,3 +64,7 @@ Função nova entra aqui junto com o teste. Para tirar um item, só com pedido d
 - E48 Fechar área limpa o mapa, não apaga nada, continua fechada ao reabrir o app e a consulta reabre em Consultas
 - E49 Pergunta antes de fechar uso da terra não salvo, e salva e fecha
 - E50 Ao abrir arquivo novo, a área anterior sai da frente, e volta se cancelar
+- E51 A propriedade abre sozinha; o filtro mostra sobreposição, até 100 m ou tudo em volta
+- E52 Fundiária e Ambiental começam só com o que sobrepõe a propriedade, e mostram a região quando não há propriedade aberta
+- E53 Minhas propriedades abre só a escolhida, com tudo o que foi guardado
+- E54 Arquivo compartilhado por outro aplicativo abre direto na conferência
