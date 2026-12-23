@@ -57,3 +57,5 @@ Função nova entra aqui junto com o teste. Para tirar um item, só com pedido d
 - E38 Backup local das medidas e fazendas
 - E39 Mostra a entrada da nuvem e avisa quando ela não responde
 - E40 Atualizar o app não apaga os dados
+- E44 Convite pelo link abre o cadastro rápido, e dá para experimentar sem cadastro
+- E45 O app pode ser instalado na tela inicial

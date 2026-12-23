@@ -15,7 +15,7 @@ def sql(q, a=None, anon=False, ler=False):
 sql("""drop schema if exists raiox cascade; drop schema if exists extensions cascade; create schema extensions; create extension pgcrypto schema extensions;
 do $$ begin create role anon; exception when duplicate_object then null; end $$; do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
 drop function if exists public.raiox_ativar(text,text,text,text), public.raiox_entrar(text,text,text), public.raiox_sair(text,boolean), public.raiox_enviar(text,jsonb,text), public.raiox_baixar(text,bigint), public.raiox_estado(text);""")
-sql(open(os.path.join(RAIZ, 'nuvem', 'estrutura.sql'), encoding='utf-8').read()); sql("insert into raiox.convites values (raiox.hash('CODIGO1'), null, now() + interval '1 day')")
+sql(open(os.path.join(RAIZ, 'nuvem', 'estrutura.sql'), encoding='utf-8').read()); sql("insert into raiox.convites values (raiox.hash('CODIGO1'), null, now() + interval '1 day')"); sql(open(os.path.join(RAIZ, 'nuvem', '2-convites.sql'), encoding='utf-8').read()); sql("insert into raiox.convites(codigo_hash, expira, usos_max, limite_bytes) values (raiox.hash('GRUPO2345'), now() + interval '1 day', 2, 10485760)")
 ARG = {'ativar': ['p_codigo', 'p_login', 'p_senha', 'p_aparelho'], 'entrar': ['p_login', 'p_senha', 'p_aparelho'], 'sair': ['p_token', 'p_todos'], 'enviar': ['p_token', 'p_itens', 'p_aparelho'], 'baixar': ['p_token', 'p_depois'], 'estado': ['p_token']}
 CORPOS, FALHAS = [], []
 async def rpc(r, j):
@@ -49,6 +49,15 @@ async def main():
         n = (await ls(A, 'notas'))['n1']; ok('notas se juntam', 'Água' in n and 'Ponte' in n and n == (await ls(C, 'notas'))['n1'], n)
         await A.evaluate("localStorage.removeItem('raiox.v1.pontos')"); await sinc(A); await sinc(C); ok('sumiço sem comando não apaga da nuvem', len(await ls(C, 'pontos')) == 1)
         await C.reload(); await C.wait_for_timeout(900); await C.click('nav >> text=Campo'); await C.click('[data-papagar]'); await C.click('[data-papagar]'); await sinc(C); await A.evaluate("localStorage.removeItem('raiox.v1.nuvem')"); await A.reload(); await A.wait_for_timeout(900); await entrar(A); await sinc(A); ok('apagado de propósito não volta', not await ls(A, 'pontos'))
-        await A.click('nav >> text=Consultas'); await A.click('#nuvem details summary'); await A.click('#nv-todos'); await A.wait_for_timeout(900); r = await sinc(C); ok('sair de todos derruba o outro sem perder dados', r[0] == 'sessao' and len(await ls(C, 'propriedades')) == 1, r); ok('sem erro de página', not er, er); await b.close()
+        await A.click('nav >> text=Consultas'); await A.click('#nuvem details summary'); await A.click('#nv-todos'); await A.wait_for_timeout(900); r = await sinc(C); ok('sair de todos derruba o outro sem perder dados', r[0] == 'sessao' and len(await ls(C, 'propriedades')) == 1, r); 
+        async def convidado(nome):
+            g = await aparelho(b, B, url + '#convite=grupo-2345', er); await g.fill('#cv-nome', nome); await g.fill('#cv-senha', 'senha-boa-1'); await g.click('#cv-ok'); await g.wait_for_timeout(1800); return g
+        g1, g2, g3 = await convidado('José da Silva'), await convidado('Jose da  Silva'), await convidado('Maria')
+        if os.environ.get('FOTOS'): await g1.screenshot(path=os.path.join(os.environ['FOTOS'], 'conv2.png'))
+        u1, u2 = await g1.inner_text('#cv-login'), await g2.inner_text('#cv-login'); ok('convite cadastra com nome e senha, mesmo com nomes iguais', u1 == 'jose.da.silva' and u2.startswith('jose.da.silva') and u1 != u2, [u1, u2])
+        ok('convite respeita o limite de pessoas', 'limite de pessoas' in await g3.inner_text('#cv-erro'), await g3.inner_text('#cv-erro')); ok('conta de convidado começa vazia, com espaço menor', await ls(g1, 'propriedades') in (None, []) and sql("select max(limite_bytes) from raiox.contas where login like 'jose%'", ler=True) == 10485760)
+        await por(g1, 'pontos', [{'id': 'Z1', 'nome': 'X', 'lat': Y, 'lon': X, 'quando': '2026-01-02'}]); await sinc(g1); r = await sinc(g2); ok('um convidado não vê os dados do outro', not await ls(g2, 'pontos'), r)
+        ok('código antigo de uma pessoa só continua valendo uma vez', sql("select usado is not null and usos = 1 from raiox.convites where codigo_hash = raiox.hash('CODIGO1')", ler=True))
+        ok('sem erro de página', not er, er); await b.close()
     print('NUVEM:', 'tudo certo' if not FALHAS else 'FALHAS: ' + ', '.join(FALHAS)); sys.exit(1 if FALHAS else 0)
 asyncio.run(main())

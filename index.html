@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f2b22">
 <title>Raio-X da Terra — Campo</title>
@@ -759,12 +762,12 @@ body.idt-aberto .fabs,body.idt-aberto .sheet{display:none}#gps{cursor:pointer}
 .carpub .grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.carpub .item{background:#f7f5ef;border-radius:10px;padding:10px}.carpub .rot{font-size:11px;text-transform:uppercase;color:#687268}.carpub .val{font-size:16px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}.carpub label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}.carpub .erro{color:#9b2c2c;font-weight:700}@media(max-width:520px){.carpub .grade{grid-template-columns:1fr}}
 nav button{font-size:11.5px;padding-left:2px;padding-right:2px}
 select{font:inherit;min-height:46px;border:1px solid #d6d3d1;border-radius:10px;padding:0 10px;width:100%;background:#fff}
-#salvar-box,#uso-box{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(20,25,20,.55);z-index:2100;display:flex;align-items:center;justify-content:center;padding:16px}
-#salvar-box[hidden],#uso-box[hidden]{display:none}#salvar-box label,#uso-box label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}
+#salvar-box,#uso-box,#convite{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(20,25,20,.55);z-index:2100;display:flex;align-items:center;justify-content:center;padding:16px}
+#salvar-box[hidden],#uso-box[hidden],#convite[hidden]{display:none}#salvar-box label,#uso-box label,#convite label{display:block;font-weight:700;margin:12px 0 2px;font-size:14px}
 .prop-sub{font-size:13px;color:#44403c;margin-top:4px;overflow-wrap:anywhere}
 #impressao{display:none}
 @media print{html,body{height:auto;background:#fff}body>*{display:none!important}body>#impressao{display:block!important}}
-#b-olho[aria-pressed=true]{background:#fee2e2}#busca{position:absolute;left:10px;right:10px;top:10px;max-height:70%;overflow:auto;z-index:900;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 14px rgba(0,0,0,.4);-webkit-overflow-scrolling:touch}#busca[hidden]{display:none}.bus-cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;background:#fff}.bus-cab button{width:44px;min-height:44px;border:0;background:none;font-size:18px}.bus-i{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e7e5e4;background:none;padding:10px 4px;font-size:15px}.bus-i b{display:block}.bus-i small{color:#57534e;font-size:12.5px;font-weight:400;line-height:1.45}#bus-todo{width:100%;margin-top:8px}.fl{border-left:4px solid;padding:6px 10px;margin:6px 0;background:#f7f5ef;border-radius:0 8px 8px 0;font-size:14px}.fl span{display:block;font-size:11.5px;text-transform:uppercase;color:#57534e;letter-spacing:.02em}.ficha h4{margin:12px 0 4px;font-size:15px}.doc{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid #eee;font-size:14px}.doc input{width:20px;height:20px;flex:none;margin:0}#b-recolher.alca{min-height:44px}#b-atualizar{min-height:44px!important}#leg-uso{top:104px!important}#modo-padrao .linha input{flex:1;min-width:0}.mud{border-left:5px solid #94a3b8;background:#fff;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}.mud ul{margin:4px 0;padding-left:18px}.mud.verde{border-color:#2e8b57}.mud.amarelo{border-color:#c69200;background:#fffbeb}.mud.vermelho{border-color:#c0392b;background:#fef2f2}.mud summary{min-height:44px;display:flex;align-items:center}#t-hist[data-mud="1"]::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#c0392b;margin-left:4px;vertical-align:top}#nuvem label{display:block;margin-top:8px;font-size:14px}#nuvem form input{width:100%}#nuvem summary{min-height:44px;display:flex;align-items:center}#nuvem h3{margin-top:0}.sub-u{margin:0 0 6px 10px;border-left:3px solid #e7e5e4;padding-left:8px}.sub-u>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.sub-u>div label{flex:1;min-width:0}#camadas .sub-u button{width:auto;min-height:44px;font-size:13px;padding:0 9px}#leg-uso.chips{display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 80px);padding:5px}#leg-uso.chips[hidden]{display:none}#leg-uso.chips #leg-bt{width:100%}#leg-uso .lg-u{display:flex;align-items:center;gap:5px;width:auto;min-height:44px;border:1px solid #d6d3d1;border-radius:9px;background:#fff;padding:0 8px;font-size:13px;color:#1c1917}#leg-uso .lg-u i{margin:0}#leg-uso .lg-u[aria-pressed=false]{opacity:.45;text-decoration:line-through}.sv-nome span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(255,255,255,.9);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;color:#1c1917}.faz-u{width:auto;border:0;background:none;color:#c2410c;font-weight:700;padding:0;text-align:left}.copcar{width:auto;min-height:44px;font-size:14px;padding:0 12px}.copcar small{color:#78716c;white-space:nowrap}#uso-bloco .copcar small{display:none}.faixa .copcar{width:100%;margin-top:6px}.idt-item .copcar{margin-top:6px}.mud-de{margin:8px 0 -4px}[data-salvar-area]:disabled,#cf-salvar:disabled,.copcar:disabled{opacity:1;background:#ecfdf5;color:#166534;border-color:#86efac}.usos-q{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;margin-top:4px}.usos-q i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.acoes .larga{grid-column:1/-1;flex:1 1 100%}[data-uso-salvar]:disabled{opacity:1;background:#ecfdf5;color:#166534;border-color:#86efac}#modo-padrao #b-busca{flex:0 0 88px;width:88px;padding:0}#modo-padrao .linha label.btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center}#mais-op{border:0;padding:4px 2px 0;margin-top:4px}#mais-op summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:#44403c}
+#b-olho[aria-pressed=true]{background:#fee2e2}#busca{position:absolute;left:10px;right:10px;top:10px;max-height:70%;overflow:auto;z-index:900;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 14px rgba(0,0,0,.4);-webkit-overflow-scrolling:touch}#busca[hidden]{display:none}.bus-cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;background:#fff}.bus-cab button{width:44px;min-height:44px;border:0;background:none;font-size:18px}.bus-i{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e7e5e4;background:none;padding:10px 4px;font-size:15px}.bus-i b{display:block}.bus-i small{color:#57534e;font-size:12.5px;font-weight:400;line-height:1.45}#bus-todo{width:100%;margin-top:8px}.fl{border-left:4px solid;padding:6px 10px;margin:6px 0;background:#f7f5ef;border-radius:0 8px 8px 0;font-size:14px}.fl span{display:block;font-size:11.5px;text-transform:uppercase;color:#57534e;letter-spacing:.02em}.ficha h4{margin:12px 0 4px;font-size:15px}.doc{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid #eee;font-size:14px}.doc input{width:20px;height:20px;flex:none;margin:0}#b-recolher.alca{min-height:44px}#b-atualizar{min-height:44px!important}#leg-uso{top:104px!important}#modo-padrao .linha input{flex:1;min-width:0}.mud{border-left:5px solid #94a3b8;background:#fff;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}.mud ul{margin:4px 0;padding-left:18px}.mud.verde{border-color:#2e8b57}.mud.amarelo{border-color:#c69200;background:#fffbeb}.mud.vermelho{border-color:#c0392b;background:#fef2f2}.mud summary{min-height:44px;display:flex;align-items:center}#t-hist[data-mud="1"]::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#c0392b;margin-left:4px;vertical-align:top}#nuvem label{display:block;margin-top:8px;font-size:14px}#nuvem form input{width:100%}#nuvem summary{min-height:44px;display:flex;align-items:center}#nuvem h3{margin-top:0}.sub-u{margin:0 0 6px 10px;border-left:3px solid #e7e5e4;padding-left:8px}.sub-u>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.sub-u>div label{flex:1;min-width:0}#camadas .sub-u button{width:auto;min-height:44px;font-size:13px;padding:0 9px}#leg-uso.chips{display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 80px);padding:5px}#leg-uso.chips[hidden]{display:none}#leg-uso.chips #leg-bt{width:100%}#leg-uso .lg-u{display:flex;align-items:center;gap:5px;width:auto;min-height:44px;border:1px solid #d6d3d1;border-radius:9px;background:#fff;padding:0 8px;font-size:13px;color:#1c1917}#leg-uso .lg-u i{margin:0}#leg-uso .lg-u[aria-pressed=false]{opacity:.45;text-decoration:line-through}.sv-nome span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(255,255,255,.9);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;color:#1c1917}.faz-u{width:auto;border:0;background:none;color:#c2410c;font-weight:700;padding:0;text-align:left}.copcar{width:auto;min-height:44px;font-size:14px;padding:0 12px}.copcar small{color:#78716c;white-space:nowrap}#uso-bloco .copcar small{display:none}.faixa .copcar{width:100%;margin-top:6px}.idt-item .copcar{margin-top:6px}.mud-de{margin:8px 0 -4px}[data-salvar-area]:disabled,#cf-salvar:disabled,.copcar:disabled{opacity:1;background:#ecfdf5;color:#166534;border-color:#86efac}#convite .caixa button{width:100%;margin-top:8px}#cv-login{font-size:22px;font-weight:700;text-align:center;background:#ecfdf5;border-radius:9px;padding:10px;word-break:break-all}#convite .erro{color:#b91c1c;margin:6px 0 0}.usos-q{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;margin-top:4px}.usos-q i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.acoes .larga{grid-column:1/-1;flex:1 1 100%}[data-uso-salvar]:disabled{opacity:1;background:#ecfdf5;color:#166534;border-color:#86efac}#modo-padrao #b-busca{flex:0 0 88px;width:88px;padding:0}#modo-padrao .linha label.btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center}#mais-op{border:0;padding:4px 2px 0;margin-top:4px}#mais-op summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:#44403c}
 .cf-l{max-height:26vh;overflow:auto;margin:4px 0 8px;border:1px solid #e7e5e4;border-radius:10px}.cf-l button{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;border:0;border-top:1px solid #eee;border-radius:0;background:none;text-align:left;padding:6px 10px;font-size:14.5px;font-weight:500}.cf-l button:first-child{border-top:0}.cf-l button[aria-checked=true]{background:#ffedd5;font-weight:700}.cf-l button:disabled{opacity:.5}.cf-l span{flex:1;min-width:0;overflow-wrap:anywhere}.cf-l small{color:#57534e;white-space:nowrap}.cf-l i{width:14px;height:14px;flex:none;border:2px solid #44403c;background:#fde047}.cf-ponto{border-radius:50%}.cf-l i.cf-linha{height:0;border-width:2px 0 0;background:none}.cf-b{position:sticky;bottom:-12px;background:#fff;padding:2px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.cf-b button{min-height:46px;font-size:14px;width:auto;padding:0 6px}.cf-b .prim,.cf-b #cf-x:only-child{grid-column:1/3}
 .faixa{min-height:138px}.faixa>b{font-size:16px;display:block;padding-right:20px;overflow-wrap:anywhere}.faixa p{margin:5px 0 0!important;font-size:14px;line-height:1.4}.faixa .pt{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}.faixa .idt-bt{margin-top:10px}.faixa .r{color:#b91c1c}.idt-bt button{min-height:46px}.am{background:#f4ae24!important;color:#17221a!important;font-weight:700}#idt-novo{width:100%;min-height:44px;font-size:13.5px}
 .sit{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}.sit span{color:#fff;font-weight:700;border-radius:10px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.25}.sit small{display:block;font-weight:500;font-size:12px}
@@ -845,7 +848,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
     <div id="modo-padrao">
       <div class="linha"><input id="i-busca" placeholder="CAR, nome, processo ou coordenada" autocomplete="off" enterkeyhint="search" aria-label="Buscar por CAR, nome do imóvel, processo, lote ou coordenada"><button id="b-busca">Buscar</button></div>
       <div class="linha"><button id="b-aqui" class="prim">Onde estou</button><label class="btn">Abrir arquivo<input type="file" id="i-arq"></label></div>
-      <details id="mais-op"><summary>Mais opções</summary><div class="linha"><button id="b-ponto">Ponto no mapa</button><button id="b-desenhar">Desenhar área</button></div>
+      <details id="mais-op"><summary>Mais opções</summary><button id="instalar" hidden>Colocar o app na tela inicial</button><div class="linha"><button id="b-ponto">Ponto no mapa</button><button id="b-desenhar">Desenhar área</button></div>
       <p class="sub">Arquivos aceitos: KML, KMZ, GPX, GeoJSON, CSV e ZIP (shapefile ou feições do CAR). Você também pode tocar em qualquer lugar do mapa.</p></details>
       <div hidden><input id="i-car"><button id="b-car"></button><input id="i-fund"><button id="b-fund"></button><input id="i-coord"><button id="b-coord"></button></div>
     </div>
@@ -936,6 +939,11 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
   <label for="sv-municipio">Município (opcional)</label><input id="sv-municipio"><label for="sv-dono">Proprietário conhecido por você (opcional)</label><input id="sv-dono">
   <div class="linha"><button id="sv-cancelar">Cancelar</button><button id="sv-ok" class="prim">Salvar</button></div>
 </div></div>
+<div id="convite" hidden><div class="caixa" role="dialog" aria-labelledby="cv-tit"><b id="cv-tit">Bem-vindo ao teste do Raio-X da Terra</b>
+  <form id="cv-form"><p class="sub">Escreva seu nome e crie uma senha. O que você salvar fica no celular, com cópia na nuvem.</p>
+  <label for="cv-nome">Seu nome</label><input id="cv-nome" autocomplete="name" maxlength="50"><label for="cv-senha">Crie uma senha (mínimo 8)</label><input id="cv-senha" type="password" autocomplete="new-password">
+  <p class="erro" id="cv-erro" role="alert"></p><button class="prim" type="submit" id="cv-ok">Entrar</button><button type="button" id="cv-pular">Experimentar sem cadastro</button></form>
+  <div id="cv-fim" hidden><p>Tudo certo. Para entrar em outro aparelho, seu usuário é:</p><p id="cv-login"></p><button type="button" id="cv-instalar" class="prim" hidden>Colocar na tela inicial</button><button type="button" id="cv-comecar">Começar</button></div></div></div>
 <div id="uso-box" hidden><div class="caixa"><b id="ub-tit"></b>
   <label for="ub-nome">Nome</label><input id="ub-nome"><label for="ub-prop">Fazenda</label><select id="ub-prop"></select><p class="sub" id="ub-dica"></p>
   <div class="linha"><button id="ub-x">Cancelar</button><button id="ub-ok" class="prim">Salvar</button></div></div></div>
@@ -973,7 +981,7 @@ body.medicao-livre #camadas{top:65px;max-height:calc(100% - 160px)}
 (function () {
   'use strict';
   var R = window.RAIOX = window.RAIOX || {};
-  R.VERSAO = '0.16.0';
+  R.VERSAO = '0.17.0';
   R.RAIO = 1000;
 
   // ================================================================ FONTES
@@ -5905,6 +5913,34 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
     }
     (function volta() { voltas++; nvBaixar(n.token, conta, function (e) { if (e) { return fim(e); } nvEnviar(n.token, conta, function (e2, voltar) { if (e2) { return fim(e2); } if (voltar && voltas < 4) { return volta(); } fim(null); }); }); }());
   }
+  // ---- convite no próprio link (#convite=CÓDIGO): nome, senha e pronto
+  function usuarioDe(nome) {
+    var t = nome.normalize ? nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : nome;
+    t = t.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '').slice(0, 40); return t.length < 3 ? '' : t;
+  }
+  function abrirConvite() {
+    var m = /^#convite=([A-Za-z0-9-]{8,40})$/.exec(location.hash || ''), cod; if (!m) { return; }
+    cod = m[1]; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* o código só some da barra */ }
+    if (nvLer().token) { return aviso('Você já está cadastrado neste aparelho.', 5000); }
+    $('convite').hidden = false;
+    function erro(t) { $('cv-erro').textContent = t; $('cv-ok').disabled = false; }
+    $('cv-pular').onclick = $('cv-comecar').onclick = function () { $('convite').hidden = true; };
+    $('cv-form').onsubmit = function (ev) {
+      ev.preventDefault(); var u = usuarioDe($('cv-nome').value), s = $('cv-senha').value, vez = 0;
+      if (!u) { return erro('Escreva seu nome, com pelo menos 3 letras.'); }
+      if (s.length < 8) { return erro('A senha precisa de pelo menos 8 caracteres.'); }
+      if (semBase()) { return erro('Precisa de internet para o cadastro. Você pode experimentar sem ele.'); }
+      $('cv-ok').disabled = true; $('cv-erro').textContent = '';
+      (function tentar() {
+        vez++; nvPedir('ativar', { p_codigo: cod, p_login: vez === 1 ? u : u + (vez + Math.floor(Math.random() * 90) * (vez > 2 ? 1 : 0)), p_senha: s, p_aparelho: nvAparelho() }, function (e, r) {
+          if (e) { return erro('O cadastro não respondeu. Tente de novo ou experimente sem cadastro.'); }
+          if (r.erro === 'login_usado' && vez < 6) { return tentar(); }
+          if (r.erro) { return erro({ codigo: 'Este convite venceu ou já atingiu o limite de pessoas. Você pode experimentar sem cadastro.', senha_curta: 'A senha precisa ter de 8 a 72 caracteres.' }[r.erro] || 'Não foi possível cadastrar.'); }
+          $('cv-form').hidden = true; $('cv-fim').hidden = false; $('cv-login').textContent = r.login; $('cv-senha').value = ''; nvEntrou(r, true);
+        });
+      }());
+    };
+  }
   function nvEntrou(r, cod) {
     var n = nvLer();
     if (n.login && n.login !== r.login && !confirm('Este aparelho estava ligado à conta "' + n.login + '". Os dados que estão nele serão enviados também para "' + r.login + '". Continuar?')) { nvPedir('sair', { p_token: r.token, p_todos: false }, function () {}); return; }
@@ -5961,7 +5997,7 @@ mapa.setView([estado.gps.lat, estado.gps.lon], Math.max(mapa.getZoom(), 16)); id
   desenharPontos(); desenharFotos();
   var ult = lerLS(CH_CONS, [])[0];
   if (ult) { estado.atual = ult; $('resultado').innerHTML = htmlResultado(ult); ligarResultado(); desenharNoMapa(ult); mostrarMapaResultado(ult); }
-  aplicarVis(); carregarUsos(); pintarNuvem(); setTimeout(function () { sincronizar(false); }, 9000);
+  aplicarVis(); carregarUsos(); pintarNuvem(); abrirConvite(); setTimeout(function () { sincronizar(false); }, 9000);
   R.ui = { mapa: mapa, identificar: identificar, verNoMapa: verNoMapa, analisar: analisar, mostrar: mostrar, estado: estado, aba: aba, gerarMapa: gerarMapa, montarRelatorio: montarRelatorio, kmlDe: kmlDe, coletarExtras: coletarExtras,
     telaCheia: telaCheia, irPara: irPara, salvarConsulta: salvarConsulta, sincronizar: sincronizar, relatorioHTML: relatorioHTML, CSS_REL: CSS_REL };
 }());

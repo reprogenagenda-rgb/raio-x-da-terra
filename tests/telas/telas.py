@@ -24,8 +24,8 @@ async def main():
         async def resultado(): await g.wait_for_selector('#resultado .rsec', timeout=60000); await g.wait_for_selector('#progresso', state='hidden'); await esp(500)
         async def limpa_toque(): await g.evaluate("RAIOX.ui.mapa.closePopup()"); await fecha('[data-tema=tudo]'); await esp(200)
 
-        async def tira(n):
-            if os.environ.get('FOTOS'): await g.screenshot(path=os.path.join(os.environ['FOTOS'], n + '.png'))
+        async def tira(n, pg=None):
+            if os.environ.get('FOTOS'): await (pg or g).screenshot(path=os.path.join(os.environ['FOTOS'], n + '.png'))
 
         # ---- abrir e buscar
         ok('E01', await g.is_visible('#i-busca') and await g.is_visible('#b-aqui') and await g.is_visible('label:has(#i-arq)') and not er, er)
@@ -106,6 +106,9 @@ async def main():
         async with g.expect_download() as d: await g.click('#med-backup')
         j = json.load(open(await (await d.value).path(), encoding='utf-8')); ok('E38', j['formato'] == 'raiox-terra-backup' and j['propriedades'] and j['medidas'])
         a = await g.evaluate("JSON.stringify(['propriedades','medidas','pontos','notas'].map(k=>localStorage.getItem('raiox.v1.'+k)))"); await g.evaluate("localStorage.setItem('raiox.versao','\"0.1.0\"')"); await g.reload(); await esp(900); ok('E40', a == await g.evaluate("JSON.stringify(['propriedades','medidas','pontos','notas'].map(k=>localStorage.getItem('raiox.v1.'+k)))"))
+        q = await aparelho(b, B, url + '#convite=ABCD-EFGH-2345', er); v = await q.is_visible('#convite'); await tira('conv1', q); await q.fill('#cv-nome', 'José da Conceição'); await q.fill('#cv-senha', '123'); await q.click('#cv-ok'); t1 = await q.inner_text('#cv-erro'); await q.fill('#cv-senha', 'senha-boa-1'); await q.click('#cv-ok'); await q.wait_for_timeout(800); t2 = await q.inner_text('#cv-erro'); await q.click('#cv-pular')
+        ok('E44', v and '8 caracteres' in t1 and 'não respondeu' in t2 and not await q.is_visible('#convite') and '#' not in q.url and await q.is_visible('#i-busca'), [v, t1, t2, q.url])
+        cd = await q.context.new_cdp_session(q); mf = await cd.send('Page.getAppManifest'); ok('E45', mf['url'].endswith('manifest.webmanifest') and not mf['errors'] and 'Raio-X' in mf['data'], mf)
         ok('E01', not er, er); await b.close()
     for c in LISTA:
         if c not in FEITO: FALHAS.append(c); print('SEM TESTE', c, LISTA[c])
