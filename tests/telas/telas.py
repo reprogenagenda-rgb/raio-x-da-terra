@@ -81,6 +81,24 @@ async def main():
 
         # ---- cartão da fazenda e uso salvo
         await aba('Fazendas'); await esp(200); t = await txt('#props-lista'); ok('E24', all(x in t for x in ('Uso da terra', CAR, 'Dono Fictício', 'Pasto novo')), t); await g.click('[data-ver-faz]'); await esp(1100); c = await cores(); ok('E25', c.get('#0284c7') and c.get('#28d9e8'), c)
+        # ---- nome ao tocar e alfinete ao segurar
+        nome = lambda: g.evaluate("()=>{let e=document.querySelector('.nome-toque b');if(!e)return null;let r=e.getBoundingClientRect();return [e.innerText,r.x+r.width/2,r.bottom,r.height]}")
+        tela = lambda x, y: g.evaluate("p=>{let u=RAIOX.ui.mapa.latLngToContainerPoint([p[1],p[0]]),r=document.querySelector('#mapa').getBoundingClientRect();return [u.x+r.x,u.y+r.y]}", [X+x, Y+y])
+        await esp(900); await fecha('#leg-bt') if await g.is_visible('#leg-uso') else None; n0 = await nome(); d = await tela(.0075, .007); await tira('nome0'); await g.mouse.click(*d); await esp(900); n1 = await nome(); await tira('nome1')
+        ok('E46', n0 is None and n1 and len(n1[0]) > 3 and abs(n1[1]-d[0]) < 3 and 4 < d[1]-n1[2] < 24, [n0, n1, d])
+        await g.evaluate("RAIOX.ui.mapa.closePopup()"); n2 = await nome(); f = await tela(.0075, .0125); await g.mouse.click(*f); await esp(600); n3 = await nome(); ok('E46', n2 is None and n3 is None, [n2, n3]); await g.evaluate("RAIOX.ui.mapa.closePopup()")
+        await esp(400); await g.evaluate("RAIOX.ui.mapa.panBy([0,-190],{animate:false})"); f = await tela(.0075, .005); await g.mouse.click(*f); await esp(900); await tira('nome3'); c = await g.query_selector('.nome-cx'); ok('E46', c and await c.inner_text() == n1[0], ['nome coberto pela caixa', f]); await g.evaluate("RAIOX.ui.mapa.closePopup();RAIOX.ui.mapa.panBy([0,190],{animate:false})")
+        await g.evaluate("()=>{let u=RAIOX.ui;u.estado.rotacao=40;u.mapa.fire('move')}"); await g.mouse.click(206, 440); await esp(700); n4 = await nome(); await tira('nome2'); ok('E46', n4 and n4[3] < 45 and abs(n4[1]-206) < 4 and 4 < 440-n4[2] < 24, n4); await g.evaluate("RAIOX.ui.mapa.closePopup()")
+        cd = await g.context.new_cdp_session(g); dedo = lambda tp, *ps: cd.send('Input.dispatchTouchEvent', {'type': tp, 'touchPoints': [{'x': a, 'y': b} for a, b in ps]})
+        bola = lambda i: g.evaluate("i=>{let r=document.querySelectorAll('.rx-vertex')[i].getBoundingClientRect(),e=document.querySelectorAll('.rx-vertex em')[i].getBoundingClientRect();return [r.x,r.y,e.width,e.x+e.width/2,e.y+e.height/2]}", i)
+        for giro in (0, 40):
+            await aba('Medidas'); await g.click('[data-abrir-med=linha]'); await esp(500); await g.evaluate("r=>{let u=RAIOX.ui;u.estado.rotacao=r;u.mapa.fire('move')}", giro); await risca(((120, 300), (250, 420))); v = await bola(1); await tira('pino0-%d' % giro)
+            await dedo('touchStart', (v[0], v[1])); await esp(60); await dedo('touchMove', (v[0]+20, v[1]+15)); await dedo('touchMove', (v[0]+40, v[1]+30)); await esp(250)
+            pn = await g.evaluate("()=>{let e=document.querySelector('.rx-segura .rx-pino');if(!e)return null;let r=e.getBoundingClientRect();return [r.x+r.width/2,r.bottom,r.height]}"); await tira('pino1-%d' % giro); await dedo('touchEnd'); await esp(400); w = await bola(1); await tira('pino2-%d' % giro)
+            ok('E47', pn and abs(pn[0]-v[0]-40) < 3 and abs(pn[1]-(v[1]+30-52)) < 3 and pn[2] < 60 and v[2] <= 24 and not await g.query_selector('.rx-segura') and abs(w[3]-pn[0]) < 3 and abs(w[4]-pn[1]) < 3, [giro, v, pn, w])
+            n = await g.evaluate("RAIOX.ui.estado.vertices.length"); await dedo('touchStart', (w[0], w[1])); await dedo('touchEnd'); await esp(300); z = await bola(1); ok('E47', n == 2 and abs(z[0]-w[0]) < 1 and await g.evaluate("RAIOX.ui.estado.vertices.length") == 2, 'toque simples mexeu no ponto')
+            await g.click('#med-sair'); await esp(300)
+        await g.evaluate("()=>{let u=RAIOX.ui;u.estado.rotacao=0;u.mapa.fire('move')}")
         await g.evaluate("localStorage.removeItem('raiox.v1.consultas')"); await g.reload(); await esp(900); await g.evaluate("Object.defineProperty(navigator,'onLine',{get:()=>false,configurable:true})"); await aba('Consultas'); await g.click('[data-uabrir]'); await esp(1000); ok('E26', await g.evaluate("RAIOX.ui.estado.atual.uso.feicoes.length") == 4)
         await g.reload(); await esp(900); B.area = 300.0; B.atualizado = '2031-02-01T00:00:00Z'; await aba('Consultas'); await g.click('#usos-conferir'); await esp(2500); t = await txt('#usos-lista'); ok('E27', 'O CAR mudou' in t and '01/02/2031' in t and '300,00' in t, t)
 
@@ -96,7 +114,7 @@ async def main():
         # ---- desenho, campo e dados
         await g.evaluate("localStorage.setItem('raiox.v1.legmin','true')"); await g.reload(); await esp(900)
         await aba('Mapa'); await fecha('#mais-op summary'); await fecha('#b-desenhar'); await risca(((120, 250), (260, 250), (260, 380))); await g.click('#b-anal-area'); await resultado(); ok('E19', 'desenhada' in (await ls('consultas'))[0]['entrada']['origem'])
-        await aba('Campo'); n = len(await ls('pontos')); await g.click('#campo-bater'); await esp(400); ok('E35', len(await ls('pontos')) == n + 1)
+        await g.context.set_geolocation({'latitude': Y+.005, 'longitude': X+.0101, 'accuracy': 5}); await esp(500); await aba('Campo'); n = len(await ls('pontos')); await g.click('#campo-bater'); await esp(400); ok('E35', len(await ls('pontos')) == n + 1)
         await g.click('[data-ck][data-v=sim] >> nth=0'); await g.fill('#notas', 'Cerca caída'); await esp(200); await g.reload(); await esp(900); ok('E36', 'Cerca caída' in json.dumps(await ls('notas'), ensure_ascii=False) and 'sim' in json.dumps(await ls('vistoria')))
         await aba('Consultas')
         async with g.expect_download() as d: await g.click('#b-exportar')
