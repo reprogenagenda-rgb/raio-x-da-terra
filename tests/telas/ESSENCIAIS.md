@@ -68,3 +68,4 @@ Função nova entra aqui junto com o teste. Para tirar um item, só com pedido d
 - E52 Fundiária e Ambiental começam só com o que sobrepõe a propriedade, e mostram a região quando não há propriedade aberta
 - E53 Minhas propriedades abre só a escolhida, com tudo o que foi guardado
 - E54 Arquivo compartilhado por outro aplicativo abre direto na conferência
+- E55 Toque rápido fora da propriedade não consulta; segurar e soltar consulta; segurar e arrastar gira; dentro dela o toque rápido continua

@@ -137,6 +137,24 @@ async def main():
         ok('E48', lim and not esc1 and cont and 'Faça uma consulta' in vz and nc == 1 and re1 == 4 and re2, [d0, esc1, cont, vz[:40], nc, re1, re2])
         await f.click('nav >> text=Resultado'); await f.click('[data-fechar]'); await fe(400); ok('E48', await f.is_visible('#i-busca') and not await f.evaluate("!!RAIOX.ui.estado.atual"), 'fechar pelo Resultado')
         await f.evaluate("p=>RAIOX.ui.identificar(p[1],p[0])", [X+.0075, Y+.005]); await f.wait_for_selector('.faixa .idt-bt', timeout=20000); await fe(700); await f.evaluate("RAIOX.ui.mapa.closePopup()"); await fe(400); t = await f.inner_text('#b-fechar'); await f.click('#b-fechar'); await fe(400); ok('E48', 'Limpar mapa' in t and not await f.is_visible('#b-fechar'), t); await f.context.close()
+        # ---- segurar para consultar
+        f = await aparelho(b, B, url, er); fe = f.wait_for_timeout; pedidos = []; f.on('request', lambda r: pedidos.append(r.url) if 'geoserver' in r.url or 'iterpa' in r.url or 'incra' in r.url else None)
+        cd = await f.context.new_cdp_session(f); dd = lambda tp, *ps: cd.send('Input.dispatchTouchEvent', {'type': tp, 'touchPoints': [{'x': a, 'y': c} for a, c in ps]})
+        aberta = lambda: f.evaluate("!!document.querySelector('.pop-idt')"); onde = lambda: f.evaluate("(()=>{let i=RAIOX.ui.mapa._popup;return i&&i._latlng?[i._latlng.lng,i._latlng.lat]:null})()")
+        await f.fill('#i-busca', CAR); await f.click('#b-busca'); await f.wait_for_selector('#resultado .rsec', timeout=60000); await fe(900); await f.click('nav >> text=Mapa'); await fe(700)
+        pt = lambda x, y: f.evaluate("p=>{let u=RAIOX.ui.mapa.latLngToContainerPoint([p[1],p[0]]),r=document.querySelector('#mapa').getBoundingClientRect();return [u.x+r.x,u.y+r.y]}", [X+x, Y+y])
+        fora, dentro = await pt(.01, .016), await pt(.004, .005); n = len(pedidos)
+        await dd('touchStart', fora); await fe(60); await dd('touchEnd'); await fe(700); r1 = [await aberta(), len(pedidos) - n, await f.inner_text('#aviso')]
+        await dd('touchStart', dentro); await fe(60); await dd('touchEnd'); await fe(900); r2 = await aberta(); await dd('touchStart', fora); await fe(60); await dd('touchEnd'); await fe(600); r3 = await aberta(); await fe(400)
+        n = len(pedidos); await dd('touchStart', fora); await fe(720); await tira('segura1', f); an = await f.is_visible('#anel'); antes = await aberta(); await dd('touchEnd'); await fe(1200); w = await onde(); await tira('segura2', f); r4 = [an, antes, await aberta(), len(pedidos) - n, w, await f.is_visible('#anel')]
+        await f.evaluate("RAIOX.ui.mapa.closePopup()"); await fe(500); await dd('touchStart', (100, 420)); await fe(720); await dd('touchMove', (106, 424)); g0 = await f.evaluate("RAIOX.ui.estado.rotacao")
+        for k in range(1, 8): await dd('touchMove', (100+k*4, 420-k*18)); await fe(30)
+        g1 = await f.evaluate("RAIOX.ui.estado.rotacao"); await dd('touchEnd'); await fe(600); r5 = [g0, g1, await aberta()]
+        await f.evaluate("()=>{let u=RAIOX.ui;u.estado.rotacao=40;u.mapa.fire('move')}"); await dd('touchStart', (206, 300)); await fe(720); await dd('touchEnd'); await fe(900); w2 = await onde(); q = await f.evaluate("()=>{let e=[...document.querySelectorAll('.leaflet-overlay-pane path')].map(p=>p.getBoundingClientRect()).filter(r=>r.width<60&&Math.abs(r.x+r.width/2-206)<5&&Math.abs(r.y+r.height/2-300)<5);return e.length}")
+        await f.evaluate("()=>{let u=RAIOX.ui;u.mapa.closePopup();u.estado.rotacao=0;u.mapa.fire('move')}"); await fe(500); await dd('touchStart', (200, 350)); await fe(80)
+        for k in range(1, 6): await dd('touchMove', (200+k*12, 350)); await fe(25)
+        await fe(700); await dd('touchEnd'); await fe(500); r6 = await aberta()
+        ok('E55', not r1[0] and r1[1] == 0 and 'segure o dedo' in r1[2] and r2 and not r3 and r4[0] and not r4[1] and r4[2] and r4[3] > 0 and w and abs(w[0]-X-.01) < 3e-4 and abs(w[1]-Y-.016) < 3e-4 and not r4[5] and g0 == 0 and abs(g1) > 5 and not r5[2] and w2 and q and not r6, [r1, r2, r3, r4, r5, w2, q, r6]); await f.context.close()
         # ---- filtro em volta da propriedade
         B2 = Bases(); B2.vizinhos = [('B', ret(.015, .002, .028, .008)), ('C', ret(.0, .01, .02, .018)), ('D', ret(-.012, 0, -.00055, .01)), ('E', ret(.0245, -.012, .035, -.0045))]
         f = await aparelho(b, B2, url, er); fe = f.wait_for_timeout

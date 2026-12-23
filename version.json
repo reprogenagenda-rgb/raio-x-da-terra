@@ -1,1 +1,1 @@
-{"version":"0.20.0","changes":["A propriedade abre sozinha no mapa; escolha ver sobreposições, até 100 m ou tudo","Minhas propriedades: um toque abre só aquela, inteira","Receba KML pelo Compartilhar do celular","Botão Fechar área deixa o mapa livre"]}
+{"version":"0.21.0","changes":["Para consultar um lugar no mapa, segure o dedo e solte; toque rápido fora da área não abre mais nada","Dentro da propriedade aberta, o toque rápido continua igual"]}
